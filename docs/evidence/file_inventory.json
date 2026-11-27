@@ -1,7 +1,7 @@
 {
   "file_count": 134,
-  "total_bytes": 2959841,
-  "total_lines": 66997,
+  "total_bytes": 2960699,
+  "total_lines": 67012,
   "files": [
     {
       "path": ".editorconfig",
@@ -215,7 +215,7 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "bytes": 8128,
+      "bytes": 8141,
       "lines": 191,
       "binary": false
     },
@@ -473,7 +473,7 @@
     },
     {
       "path": "docs/evidence/timestamps/MANIFEST.sha256.bob.ots",
-      "bytes": 305,
+      "bytes": 445,
       "lines": 0,
       "binary": true
     },
@@ -485,7 +485,7 @@
     },
     {
       "path": "docs/evidence/timestamps/MANIFEST.sha256.tsr",
-      "bytes": 5995,
+      "bytes": 5996,
       "lines": 0,
       "binary": true
     },
@@ -641,8 +641,8 @@
     },
     {
       "path": "native/c/cbmc_harness.c",
-      "bytes": 3795,
-      "lines": 97,
+      "bytes": 4499,
+      "lines": 112,
       "binary": false
     },
     {
