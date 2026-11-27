@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Repository Hardening Index & Table of Contents (`docs/HARDENING_INDEX.md`)
 
-Complete audited inventory of all **134 tracked repository artifacts** (**66,985 source lines**, **2,959,176 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
+Complete audited inventory of all **134 tracked repository artifacts** (**66,997 source lines**, **2,959,841 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
 
 ## Table of Contents by Verification Surface
 
@@ -95,10 +95,10 @@ Complete audited inventory of all **134 tracked repository artifacts** (**66,985
 | `docs/evidence/comparator_6kernel.txt` | text | 54 | 4892 |
 | `docs/evidence/rust_drat_verification.txt` | text | 14 | 858 |
 | `docs/evidence/verify_axioms.txt` | text | 25 | 2390 |
-| `docs/evidence/timestamps/MANIFEST.sha256.alice.ots` | binary | — | 237 |
-| `docs/evidence/timestamps/MANIFEST.sha256.bob.ots` | binary | — | 445 |
+| `docs/evidence/timestamps/MANIFEST.sha256.alice.ots` | binary | — | 342 |
+| `docs/evidence/timestamps/MANIFEST.sha256.bob.ots` | binary | — | 305 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsq` | binary | — | 59 |
-| `docs/evidence/timestamps/MANIFEST.sha256.tsr` | binary | — | 5996 |
+| `docs/evidence/timestamps/MANIFEST.sha256.tsr` | binary | — | 5995 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsr.txt` | text | 19 | 507 |
 | `docs/media/social-preview.png` | binary | — | 87466 |
 | `docs/reviews/0001-internal-red-team-audit.md` | text | 31 | 4606 |
@@ -124,7 +124,7 @@ Complete audited inventory of all **134 tracked repository artifacts** (**66,985
 | `lean/QLDF/SpectrumClosures.lean` | text | 1603 | 99189 |
 | `lean/QLDF/SpectrumHadamard.lean` | text | 1406 | 81896 |
 | `native/asm/qldf_dot.asm` | text | 133 | 3937 |
-| `native/c/cbmc_harness.c` | text | 85 | 3094 |
+| `native/c/cbmc_harness.c` | text | 97 | 3795 |
 | `native/c/fuzz_qldf_dot.c` | text | 79 | 2719 |
 | `native/c/moonlab_verify.c` | text | 176 | 7977 |
 | `native/c/qgtl_manifold.c` | text | 115 | 4587 |

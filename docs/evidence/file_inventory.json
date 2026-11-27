@@ -1,7 +1,7 @@
 {
   "file_count": 134,
-  "total_bytes": 2959176,
-  "total_lines": 66985,
+  "total_bytes": 2959841,
+  "total_lines": 66997,
   "files": [
     {
       "path": ".editorconfig",
@@ -467,13 +467,13 @@
     },
     {
       "path": "docs/evidence/timestamps/MANIFEST.sha256.alice.ots",
-      "bytes": 237,
+      "bytes": 342,
       "lines": 0,
       "binary": true
     },
     {
       "path": "docs/evidence/timestamps/MANIFEST.sha256.bob.ots",
-      "bytes": 445,
+      "bytes": 305,
       "lines": 0,
       "binary": true
     },
@@ -485,7 +485,7 @@
     },
     {
       "path": "docs/evidence/timestamps/MANIFEST.sha256.tsr",
-      "bytes": 5996,
+      "bytes": 5995,
       "lines": 0,
       "binary": true
     },
@@ -641,8 +641,8 @@
     },
     {
       "path": "native/c/cbmc_harness.c",
-      "bytes": 3094,
-      "lines": 85,
+      "bytes": 3795,
+      "lines": 97,
       "binary": false
     },
     {
