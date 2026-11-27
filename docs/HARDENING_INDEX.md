@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Repository Hardening Index & Table of Contents (`docs/HARDENING_INDEX.md`)
 
-Complete audited inventory of all **138 tracked repository artifacts** (**67,005 source lines**, **2,961,428 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
+Complete audited inventory of all **138 tracked repository artifacts** (**67,005 source lines**, **2,961,499 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
 
 ## Table of Contents by Verification Surface
 
@@ -100,9 +100,9 @@ Complete audited inventory of all **138 tracked repository artifacts** (**67,005
 | `docs/evidence/rust_drat_verification.txt` | text | 14 | 858 |
 | `docs/evidence/verify_axioms.txt` | text | 25 | 2390 |
 | `docs/evidence/timestamps/MANIFEST.sha256.alice.ots` | binary | — | 272 |
-| `docs/evidence/timestamps/MANIFEST.sha256.bob.ots` | binary | — | 340 |
+| `docs/evidence/timestamps/MANIFEST.sha256.bob.ots` | binary | — | 410 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsq` | binary | — | 59 |
-| `docs/evidence/timestamps/MANIFEST.sha256.tsr` | binary | — | 5995 |
+| `docs/evidence/timestamps/MANIFEST.sha256.tsr` | binary | — | 5996 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsr.txt` | text | 19 | 507 |
 | `docs/media/social-preview.png` | binary | — | 87466 |
 | `docs/reviews/0001-internal-red-team-audit.md` | text | 31 | 4606 |

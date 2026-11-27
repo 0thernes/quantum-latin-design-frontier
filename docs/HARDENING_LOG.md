@@ -50,7 +50,7 @@ Every finding is classified strictly into **one** of the ten mutually exclusive 
    - **Fix:** Replaced with `---`, loaded `xurl`, added `\raggedbottom` and `\allowbreak`; achieved **0.00 pt overfull hboxes** across all 10 balanced pages.
 
 ### `issue` (Maintainability, Clarity, or Lint Quality)
-10. **`C1-ISS-01` (`scripts/generate_figures.py`):** Figure 1 (`fig1_spectrum_closure.pdf`) had minor title overlap and callout box clipping; unused `bars` variable and redundant `int(round(...))` flagged by `ruff`.
+10. **`C1-ISS-01` (`scripts/generate_figures.py`):** Figure 1 (`fig1_spectrum_roadmap.pdf`) had minor title overlap and callout box clipping; unused `bars` variable and redundant `int(round(...))` flagged by `ruff`.
     - **Fix:** Adjusted layout spacing and cleaned both `ruff` warnings (`F841`, `RUF046`).
 11. **`C1-ISS-02` (`scripts/export_drat.py`, `tests/test_qldf.py`):** Unused imports (`sys`, `Path`) flagged by `ruff`.
     - **Fix:** Removed unused imports.

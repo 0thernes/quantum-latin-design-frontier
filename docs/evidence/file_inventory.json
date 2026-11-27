@@ -1,6 +1,6 @@
 {
   "file_count": 138,
-  "total_bytes": 2961428,
+  "total_bytes": 2961499,
   "total_lines": 67005,
   "files": [
     {
@@ -497,7 +497,7 @@
     },
     {
       "path": "docs/evidence/timestamps/MANIFEST.sha256.bob.ots",
-      "bytes": 340,
+      "bytes": 410,
       "lines": 0,
       "binary": true
     },
@@ -509,7 +509,7 @@
     },
     {
       "path": "docs/evidence/timestamps/MANIFEST.sha256.tsr",
-      "bytes": 5995,
+      "bytes": 5996,
       "lines": 0,
       "binary": true
     },
