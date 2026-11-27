@@ -1,0 +1,27 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "Palomar.theorem_qls23_card_528",
+    "Palomar.theorem_qls7_card_41",
+    "Palomar.theorem_qls7_card_45",
+    "Palomar.theorem_d5_card_11",
+    "Palomar.theorem_d5_card_20",
+    "Palomar.theorem_qls7_real_o4_and_comp34",
+    "Palomar.theorem_bridge_isQLS",
+    "Palomar.theorem_spectrum_all_101",
+    "Palomar.theorem_mcisqls_7_family",
+    "Palomar.theorem_mcisqls_7_ratK",
+    "Palomar.theorem_mcisqls_7_genus0_curve",
+    "Palomar.theorem_mcisqls_8_complex",
+    "Palomar.theorem_mcisqls_9_golden",
+    "Palomar.theorem_mcisqls_multiplicative_closure",
+    "Palomar.theorem_mcoqls_obstructions_and_witnesses"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

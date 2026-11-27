@@ -1,0 +1,185 @@
+{
+  "entries": [
+    {
+      "key": "MustoVicary2016",
+      "eprint": "1504.02715",
+      "doi": "10.26421/QIC16.15-16-4",
+      "url": "",
+      "arxiv_status": 200,
+      "arxiv_final_url": "https://arxiv.org/abs/1504.02715",
+      "crossref": {
+        "status": 200,
+        "title": "Quantum Latin squares and unitary error bases",
+        "retracted": false,
+        "updates": 0
+      }
+    },
+    {
+      "key": "Rico2022",
+      "eprint": "2104.05122",
+      "doi": "10.1103/PhysRevLett.128.080507",
+      "url": "",
+      "arxiv_status": 200,
+      "arxiv_final_url": "https://arxiv.org/abs/2104.05122",
+      "crossref": {
+        "status": 200,
+        "title": "Thirty-six Entangled Officers of Euler: Quantum Solution to a Classically Impossible Problem",
+        "retracted": false,
+        "updates": 0
+      }
+    },
+    {
+      "key": "Goyeneche2018",
+      "eprint": "1708.05946",
+      "doi": "10.1103/PhysRevA.97.062326",
+      "url": "",
+      "arxiv_status": 200,
+      "arxiv_final_url": "https://arxiv.org/abs/1708.05946",
+      "crossref": {
+        "status": 200,
+        "title": "Entanglement and quantum combinatorial designs",
+        "retracted": false,
+        "updates": 0
+      }
+    },
+    {
+      "key": "Bjorck1990",
+      "eprint": "",
+      "doi": "10.1007/978-94-009-0687-7_10",
+      "url": "",
+      "crossref": {
+        "status": 200,
+        "title": "Premonition of Mathematical Logic in Aristotle\u2019s Prior Analytics",
+        "retracted": false,
+        "updates": 0
+      }
+    },
+    {
+      "key": "Petrescu1997",
+      "eprint": "",
+      "doi": "",
+      "url": ""
+    },
+    {
+      "key": "TadejZyczkowski2006",
+      "eprint": "quant-ph/0512154",
+      "doi": "10.1007/s11080-006-8220-2",
+      "url": "",
+      "arxiv_status": 200,
+      "arxiv_final_url": "https://arxiv.org/abs/quant-ph/0512154",
+      "crossref": {
+        "status": 200,
+        "title": "A Concise Guide to Complex Hadamard Matrices",
+        "retracted": false,
+        "updates": 0
+      }
+    },
+    {
+      "key": "Pacoszynska2023",
+      "eprint": "2106.03651",
+      "doi": "10.1103/PhysRevA.104.042423",
+      "url": "",
+      "arxiv_status": 200,
+      "arxiv_final_url": "https://arxiv.org/abs/2106.03651",
+      "crossref": {
+        "status": 200,
+        "title": "Genuinely quantum solutions of the game Sudoku and their cardinality",
+        "retracted": false,
+        "updates": 0
+      }
+    },
+    {
+      "key": "ProvostVallee1980",
+      "eprint": "",
+      "doi": "10.1007/BF02193559",
+      "url": "",
+      "crossref": {
+        "status": 200,
+        "title": "Riemannian structure on manifolds of quantum states",
+        "retracted": false,
+        "updates": 0
+      }
+    },
+    {
+      "key": "HallPaige1955",
+      "eprint": "",
+      "doi": "10.2140/pjm.1955.5.541",
+      "url": "",
+      "crossref": {
+        "status": 200,
+        "title": "Complete mappings of finite groups",
+        "retracted": false,
+        "updates": 0
+      }
+    },
+    {
+      "key": "Evans2018",
+      "eprint": "",
+      "doi": "10.1007/978-3-319-94430-2",
+      "url": "",
+      "crossref": {
+        "status": 200,
+        "title": "Orthogonal Latin Squares Based on Groups",
+        "retracted": false,
+        "updates": 0
+      }
+    },
+    {
+      "key": "deMoura2021Lean4",
+      "eprint": "",
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "url": "",
+      "crossref": {
+        "status": 200,
+        "title": "The Lean 4 Theorem Prover and Programming Language",
+        "retracted": false,
+        "updates": 0
+      }
+    },
+    {
+      "key": "Wetzler2014DRAT",
+      "eprint": "",
+      "doi": "10.1007/978-3-319-09284-3_31",
+      "url": "",
+      "crossref": {
+        "status": 200,
+        "title": "DRAT-trim: Efficient Checking and Trimming Using Expressive Clausal Proofs",
+        "retracted": false,
+        "updates": 0
+      }
+    },
+    {
+      "key": "ZhangLvCao2026QLS",
+      "eprint": "2607.19969v2",
+      "doi": "",
+      "url": "",
+      "arxiv_status": 200,
+      "arxiv_final_url": "https://arxiv.org/abs/2607.19969v2"
+    },
+    {
+      "key": "DasKumar2026",
+      "eprint": "2608.12607v1",
+      "doi": "",
+      "url": "",
+      "arxiv_status": 200,
+      "arxiv_final_url": "https://arxiv.org/abs/2608.12607v1"
+    },
+    {
+      "key": "ZhangCao2026MCISQLS",
+      "eprint": "2609.24653v1",
+      "doi": "",
+      "url": "",
+      "arxiv_status": 200,
+      "arxiv_final_url": "https://arxiv.org/abs/2609.24653v1"
+    },
+    {
+      "key": "LvZhangCao2026MCOQLS",
+      "eprint": "2609.29070v1",
+      "doi": "",
+      "url": "",
+      "arxiv_status": 200,
+      "arxiv_final_url": "https://arxiv.org/abs/2609.29070v1"
+    }
+  ],
+  "failures": 0
+}

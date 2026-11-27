@@ -1,0 +1,7 @@
+---
+description: Canonical agent rules for Quantum Latin Design Frontier (Build Standard v1.2.0)
+globs: "**/*"
+alwaysApply: true
+---
+See `@AGENTS.md` in the repository root for canonical instructions, verification commands,
+epistemic integrity rules, and Build Standard v1.2.0 Hard Rules R1-R8.

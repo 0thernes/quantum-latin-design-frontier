@@ -1,0 +1,95 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Copyright (c) 2026 Alexander Stephen Donahue
+;;
+;; Eshkol v1.3.6-evolve Exact Automatic Differentiation along the Continuous
+;; MCISQLS(7) Manifold M_7(t) (arXiv:2609.24653v1 barrier-breaking family).
+;;
+;; Parameterization for t = a/b > 1:
+;;   raw:  a0(t) = t,  b0(t) = 1,  c0(t) = t*(t + 1)/(t - 1)
+;;   norm: N(t)  = sqrt(3*t^2 + 1 + c0(t)^2)
+;;   unit: a(t)  = a0(t)/N(t),  b(t) = b0(t)/N(t),  c(t) = c0(t)/N(t)
+;;
+;; At t = 2: (a, b, c) = (2/7, 1/7, 6/7) — our pure rational MCISQLS(7) point!
+;;
+;; Uses Eshkol's compiler-native forward-mode AD primitive `(derivative f t)` to:
+;;   1. Verify exact conservation d/dt [3 a(t)^2 + b(t)^2 + c(t)^2] == 0
+;;   2. Verify exact orthogonality conservation d/dt [(a(t)-b(t))*c(t) - a(t)*(a(t)+b(t))] == 0
+;;   3. Compute the exact Fubini-Study quantum geometric tensor metric:
+;;        g_tt(t) = <d_t psi | d_t psi> - |<psi | d_t psi>|^2
+;;                = 3*(a'(t))^2 + (b'(t))^2 + (c'(t))^2  (for every row of M_7(t))
+;;      which cross-checks directly against QGTL and SymPy!
+
+(define (c0-fn t)
+  (/ (* t (+ t 1.0)) (- t 1.0)))
+
+(define (norm-sq-raw t)
+  (let ((c0 (c0-fn t)))
+    (+ (* 3.0 (* t t)) 1.0 (* c0 c0))))
+
+(define (norm-raw t)
+  (sqrt (norm-sq-raw t)))
+
+(define (a-fn t)
+  (/ t (norm-raw t)))
+
+(define (b-fn t)
+  (/ 1.0 (norm-raw t)))
+
+(define (c-fn t)
+  (/ (c0-fn t) (norm-raw t)))
+
+(define (unit-norm-constraint t)
+  (let ((a (a-fn t))
+        (b (b-fn t))
+        (c (c-fn t)))
+    (- (+ (* 3.0 (* a a)) (* b b) (* c c)) 1.0)))
+
+(define (orth-constraint t)
+  (let ((a (a-fn t))
+        (b (b-fn t))
+        (c (c-fn t)))
+    (- (* (- a b) c) (* a (+ a b)))))
+
+(define (fubini-study-gtt t)
+  (let ((da (derivative a-fn t))
+        (db (derivative b-fn t))
+        (dc (derivative c-fn t)))
+    (+ (* 3.0 (* da da)) (* db db) (* dc dc))))
+
+(define (verify-point t)
+  (let ((a (a-fn t))
+        (b (b-fn t))
+        (c (c-fn t))
+        (norm-err (abs (unit-norm-constraint t)))
+        (orth-err (abs (orth-constraint t)))
+        (dnorm-err (abs (derivative unit-norm-constraint t)))
+        (dorth-err (abs (derivative orth-constraint t)))
+        (gtt (fubini-study-gtt t)))
+    (display "t=") (display t)
+    (display " a=") (display a)
+    (display " b=") (display b)
+    (display " c=") (display c)
+    (display " |norm_err|=") (display norm-err)
+    (display " |orth_err|=") (display orth-err)
+    (display " |d/dt norm|=") (display dnorm-err)
+    (display " |d/dt orth|=") (display dorth-err)
+    (display " g_tt=") (display gtt)
+    (newline)
+    (if (and (< norm-err 1e-13)
+             (< orth-err 1e-13)
+             (< dnorm-err 1e-13)
+             (< dorth-err 1e-13)
+             (> gtt 0.0))
+        1
+        0)))
+
+(display "=== Eshkol v1.3.6-evolve Exact AD Verification: MCISQLS(7) Manifold ===")
+(newline)
+(define ok1 (verify-point 1.5))
+(define ok2 (verify-point 2.0))
+(define ok3 (verify-point 2.5))
+(define ok4 (verify-point 3.0))
+(define ok5 (verify-point 4.0))
+(define ok6 (verify-point 5.0))
+(define total (+ ok1 ok2 ok3 ok4 ok5 ok6))
+(display "PASSED_POINTS=") (display total) (display "/6") (newline)

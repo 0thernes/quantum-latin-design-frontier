@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: CC-BY-4.0
+cff-version: 1.2.0
+title: "Quantum Latin Design Frontier: Machine-Verified Closure of 101 QLS Cardinality Cases, Parity-Free MCISQLS Crystals, Genus-0 Quantum Geometric Manifold, and Exact MCOQLS Obstructions"
+message: "If you use this software, formal proofs, certificates, or preprint, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    email: "0_0@0thernes.art"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+repository-code: "https://github.com/0thernes/quantum-latin-design-frontier"
+url: "https://0thernes.github.io/quantum-latin-design-frontier/blueprint/"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-11-27"
+keywords:
+  - quantum-latin-squares
+  - quantum-combinatorial-designs
+  - lean4
+  - formal-verification
+  - complex-hadamard-matrices
+  - fubini-study-metric
+  - drat-certificates
+  - mutally-orthogonal-quantum-latin-squares

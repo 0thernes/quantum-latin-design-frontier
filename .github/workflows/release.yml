@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+# Report-only release checksum & provenance workflow (Build Standard v1.2.0 A11 / B37 / B38)
+name: Release Verification & SHA256SUMS
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  release-verify:
+    name: Verify Frozen Release Artifacts & Generate SHA256SUMS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify repository and data SHA-256 manifests
+        run: |
+          sha256sum -c MANIFEST.sha256
+          sha256sum -c data/MANIFEST.sha256
+      - name: Generate release SHA256SUMS for frozen distribution artifacts
+        run: |
+          sha256sum \
+            dist/Donahue_2026_quantum_latin_design_frontier.pdf \
+            dist/arxiv_submission.tar.gz \
+            MANIFEST.sha256 \
+            data/MANIFEST.sha256 \
+            docs/evidence/timestamps/MANIFEST.sha256.tsr \
+            docs/evidence/timestamps/MANIFEST.sha256.alice.ots \
+            docs/evidence/timestamps/MANIFEST.sha256.bob.ots \
+            > SHA256SUMS
+          cat SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - name: Upload SHA256SUMS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-sha256sums
+          path: SHA256SUMS
+      - name: Attest frozen PDF and arXiv tarball provenance (SLSA)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/Donahue_2026_quantum_latin_design_frontier.pdf
+            dist/arxiv_submission.tar.gz

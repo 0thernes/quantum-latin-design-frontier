@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+id: qldf-2026-donahue
+title: "Closing the Quantum Latin Square Cardinality Spectrum and Breaking Parity Obstructions for MCISQLS and MCOQLS"
+authors:
+  - name: "Alexander Stephen Donahue"
+    orcid: "0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+license: "Apache-2.0"
+lean_toolchain: "leanprover/lean4:v4.35.0"
+zero_mathlib: true
+challenge_module: "PalomarChallenge"
+solution_module: "PalomarSolution"
+comparator_config: "comparator.json"
+permitted_axioms:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+theorems:
+  - "Palomar.theorem_qls23_card_528"
+  - "Palomar.theorem_qls7_card_41"
+  - "Palomar.theorem_qls7_card_45"
+  - "Palomar.theorem_d5_card_11"
+  - "Palomar.theorem_d5_card_20"
+  - "Palomar.theorem_qls7_real_o4_and_comp34"
+  - "Palomar.theorem_bridge_isQLS"
+  - "Palomar.theorem_spectrum_all_101"
+  - "Palomar.theorem_mcisqls_7_family"
+  - "Palomar.theorem_mcisqls_7_ratK"
+  - "Palomar.theorem_mcisqls_7_genus0_curve"
+  - "Palomar.theorem_mcisqls_8_complex"
+  - "Palomar.theorem_mcisqls_9_golden"
+  - "Palomar.theorem_mcisqls_multiplicative_closure"
+  - "Palomar.theorem_mcoqls_obstructions_and_witnesses"
+open_problems_addressed:
+  - source: "arXiv:2607.19969v2"
+    description: "All 101 remaining open QLS cardinality values (v = 7, 9, 11, 23; Table 6)"
+  - source: "arXiv:2609.24653v1"
+    description: "Breaking the n = 2 (mod 4) barrier for MCISQLS(n) (n = 7, 8, 9 + multiplicative closure)"
+  - source: "arXiv:2609.29070v1"
+    description: "Exact obstructions (Z_{2k}, small groups) and threshold witnesses (F_9, Z_11) for MCOQLS(n) Construction 3.2"

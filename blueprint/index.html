@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright (c) 2026 Alexander Stephen Donahue -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Latin Design Frontier — Interactive 6-Kernel Formal Blueprint</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111c33;
+      --border: #263656;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --orange: #fbbf24;
+      --red: #f87171;
+      --focus: #fde047;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    header {
+      padding: 2rem 1.5rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    h1 { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .subtitle { color: var(--muted); max-width: 82ch; margin: 0 0 1rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #0f172a;
+    }
+    .badge.ok { border-color: var(--green); color: var(--green); }
+    .badge.info { border-color: var(--accent); color: var(--accent); }
+    .badge.warn { border-color: var(--orange); color: var(--orange); }
+    main { padding: 2rem 0 3rem; }
+    section { margin-bottom: 2.5rem; }
+    h2 {
+      font-size: 1.35rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--accent); }
+    .card code {
+      background: #09101f;
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+    .status-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background: #064e3b;
+      color: #a7f3d0;
+      margin-bottom: 0.4rem;
+    }
+    .explorer {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .metric-box {
+      background: #09101f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+    }
+    .metric-label { font-size: 0.78rem; color: var(--muted); }
+    .metric-val { font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; font-weight: 700; color: var(--green); }
+    canvas { width: 100%; height: 220px; background: #09101f; border-radius: 8px; border: 1px solid var(--border); display: block; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .filter-btn {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: #0284c7;
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Quantum Latin Design Frontier — Interactive Blueprint</h1>
+      <p class="subtitle">
+        Machine-verified dependency blueprint for all 15 Lean 4.35.0 6-kernel headline theorems across
+        <strong>arXiv:2607.19969v2</strong> (101/101 Table 6 QLS cases), <strong>arXiv:2609.24653v1</strong>
+        (parity-free MCISQLS crystals &amp; genus-0 Fubini–Study manifold), and <strong>arXiv:2609.29070v1</strong>
+        (exact MCOQLS obstruction horizon &amp; F<sub>9</sub>/Z<sub>11</sub> witnesses).
+      </p>
+      <div class="badges" role="list" aria-label="Verification status badges">
+        <span class="badge ok" role="listitem">Lean 4.35.0: 15/15 Theorems, 0 sorry, 0 Mathlib</span>
+        <span class="badge ok" role="listitem">6 Kernels: lean · leanchecker · lean4lean · nanoda · con-leche · con-ron</span>
+        <span class="badge info" role="listitem">DRAT: CaDiCaL 1.9.5 + Safe Rust Verifier</span>
+        <span class="badge warn" role="listitem">Research Preprint (Not Peer Reviewed; AI-Assisted)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="sec-theorems">
+      <h2 id="sec-theorems">1. 15 Machine-Verified Headline Theorems (Palomar 6-Kernel Suite)</h2>
+      <div class="filter-bar" role="group" aria-label="Filter theorems by research chain link">
+        <button class="filter-btn" data-filter="all" aria-pressed="true">All 15 Theorems</button>
+        <button class="filter-btn" data-filter="link1" aria-pressed="false">Chain Link 1: QLS Spectrum (8)</button>
+        <button class="filter-btn" data-filter="link2" aria-pressed="false">Chain Link 2: MCISQLS &amp; Genus-0 (6)</button>
+        <button class="filter-btn" data-filter="link3" aria-pressed="false">Chain Link 3: MCOQLS (1)</button>
+      </div>
+      <div id="theorem-grid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="sec-explorer">
+      <h2 id="sec-explorer">2. Interactive Genus-0 MCISQLS(7) Curve &amp; QGTL Fubini–Study Explorer</h2>
+      <div class="explorer">
+        <p style="margin-top:0;color:var(--muted);">
+          Explore the exact genus-0 rational parameterization discovered via Eshkol forward-mode AD:
+          <code>(a, b, c) = (t(t-1), t-1, t(t+1)) / (2t² - t + 1)</code> with exact Fubini–Study metric
+          <code>g_tt(t) = 4 / (2t² - t + 1)²</code> and projective geodesic arc length <code>L = 4π/√7 ≈ 4.7496416469</code>.
+        </p>
+        <div class="controls">
+          <label for="t-slider"><strong>Parameter t:</strong> <span id="t-readout">2.00</span></label>
+          <input id="t-slider" type="range" min="-4" max="5" step="0.05" value="2" style="flex:1;min-width:220px;" />
+          <button class="filter-btn" type="button" id="btn-t2">Snap t = 2 (2/7, 1/7, 6/7)</button>
+          <button class="filter-btn" type="button" id="btn-t3">Snap t = 3 (3/8, 1/8, 3/4)</button>
+          <button class="filter-btn" type="button" id="btn-peak">Snap Peak t = 0.25</button>
+        </div>
+        <canvas id="qgtl-canvas" width="960" height="220" role="img" aria-label="Plot of Fubini-Study metric g_tt(t) = 4/(2t^2 - t + 1)^2"></canvas>
+        <div class="metrics">
+          <div class="metric-box"><div class="metric-label">a(t) = t(t-1)/D</div><div class="metric-val" id="m-a">—</div></div>
+          <div class="metric-box"><div class="metric-label">b(t) = (t-1)/D</div><div class="metric-val" id="m-b">—</div></div>
+          <div class="metric-box"><div class="metric-label">c(t) = t(t+1)/D</div><div class="metric-val" id="m-c">—</div></div>
+          <div class="metric-box"><div class="metric-label">3a² + b² + c² (Exact Norm)</div><div class="metric-val" id="m-norm">—</div></div>
+          <div class="metric-box"><div class="metric-label">QGTL Metric g_tt(t)</div><div class="metric-val" id="m-gtt">—</div></div>
+          <div class="metric-box"><div class="metric-label">Berry Connection A_t</div><div class="metric-val">0.000000000000</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Author: <strong>Alexander Stephen Donahue</strong> (<a href="https://orcid.org/0009-0006-8168-9648">ORCID 0009-0006-8168-9648</a>, Independent Researcher, Spokane, WA, USA) ·
+      <a href="https://github.com/0thernes/quantum-latin-design-frontier">GitHub Repository</a> ·
+      Code Apache-2.0 / Paper &amp; Blueprint CC-BY-4.0.
+    </div>
+  </footer>
+
+  <script>
+    const THEOREMS = [
+      { id: "theorem_qls23_card_528", link: "link1", module: "QLDF.SpectrumHadamard", deps: ["phiHadamard_isQLS", "b23_mono"], field: "Q(sqrt(-23))", desc: "Closes v=23 (c=528, 1/1 Table 6 open) via circulant Bjorck B_23 with transposition (1 2)." },
+      { id: "theorem_qls7_card_41", link: "link1", module: "QLDF.SpectrumHadamard", deps: ["phiHadamard_isQLS"], field: "Q(sqrt(-7))", desc: "Exact QLS(7) of cardinality 41 via Bjorck B_7 Hadamard matrix." },
+      { id: "theorem_qls7_card_45", link: "link1", module: "QLDF.SpectrumHadamard", deps: ["phiHadamard_isQLS"], field: "Q(sqrt(-3))", desc: "Exact QLS(7) of cardinality 45 via Petrescu P_7(1) over Eisenstein integers." },
+      { id: "theorem_d5_card_11", link: "link1", module: "QLDF.SpectrumClosures", deps: ["diagExt_isQLS"], field: "Q(zeta_5)", desc: "Exact cyclotomic-5 punctured orthonormal array D_5(11) and QLS(5) diagonal extension." },
+      { id: "theorem_d5_card_20", link: "link1", module: "QLDF.SpectrumClosures", deps: ["cyclicSchurPunctured_isPunctured"], field: "C (80-digit)", desc: "Multiplicative-order Hankel-circulant punctured array D_5(20) closing v=9." },
+      { id: "theorem_qls7_real_o4_and_comp34", link: "link1", module: "QLDF.SpectrumClosures", deps: ["IsONB", "p4Apply"], field: "R / Q(i)", desc: "Real O(4) crystal (c=38,40,42) and Z_4-covariant comp(3,4) crystal (c=37,39) for v=7." },
+      { id: "theorem_bridge_isQLS", link: "link1", module: "QLDF.QuantumLatin", deps: ["IsQLS", "IsPuncturedArray"], field: "Any StarField K", desc: "General (k+1, k) QLS Bridge theorem for all k >= 1 with exact cardinality additivity." },
+      { id: "theorem_spectrum_all_101", link: "link1", module: "QLDF.SpectrumClosures", deps: ["theorem_bridge_isQLS"], field: "Nat arithmetic", desc: "Complete arithmetic closure of all 101 Table 6 open cases (19 + 13 + 68 + 1 = 101)." },
+      { id: "theorem_mcisqls_7_family", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["groupTensor_isMCISQLS"], field: "Any StarField K", desc: "Infinite continuous real MCISQLS(7) curve 3a^2+b^2+c^2=1, (a-b)c=a(a+b)." },
+      { id: "theorem_mcisqls_7_ratK", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["theorem_mcisqls_7_family"], field: "Q = RatK (0 hyps)", desc: "Concrete zero-hypothesis rational MCISQLS(7) at (2/7, 1/7, 6/7) over Q." },
+      { id: "theorem_mcisqls_7_genus0_curve", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["theorem_mcisqls_7_family"], field: "Any StarField K", desc: "Eshkol-discovered genus-0 rational parameterization (t(t-1), t-1, t(t+1))/(2t^2-t+1)." },
+      { id: "theorem_mcisqls_8_complex", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["groupTensor_isMCISQLS"], field: "Q(sqrt(5),sqrt(6),i)", desc: "First-ever MCISQLS(n) for n = 0 mod 4 (n=8, 9-qubit 1-uniform S=3 bits in Moonlab)." },
+      { id: "theorem_mcisqls_9_golden", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["groupTensor_isMCISQLS"], field: "Q(sqrt(5))", desc: "Golden-Ratio real MCISQLS(9) (n = 1 mod 4) on Z_3 x Z_3 in (1/6)Z[sqrt(5)]." },
+      { id: "theorem_mcisqls_multiplicative_closure", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["blockTensorMCISQLS_core"], field: "Any StarField K", desc: "Universal parity-free closure MCISQLS(n) x MCISQLS(m) x MCQLS(m) -> MCISQLS(nm)." },
+      { id: "theorem_mcoqls_obstructions_and_witnesses", link: "link3", module: "QLDF.MCOQLS", deps: ["zmod_even_no_orthomorphism"], field: "Finite groups", desc: "Infinite Z_{2k} obstruction, Z_3/Z_2^2/Z_5 UNSAT, and exact optimal F_9 & Z_11 SAT witnesses." }
+    ];
+
+    const grid = document.getElementById("theorem-grid");
+    function renderCards(filter) {
+      grid.innerHTML = "";
+      THEOREMS.filter(t => filter === "all" || t.link === filter).forEach(t => {
+        const el = document.createElement("article");
+        el.className = "card";
+        el.innerHTML = `
+          <span class="status-pill">6-KERNEL VERIFIED</span>
+          <h3><code>Solution.${t.id}</code></h3>
+          <p style="margin:0.35rem 0 0.5rem;font-size:0.92rem;">${t.desc}</p>
+          <div style="font-size:0.82rem;color:var(--muted);">
+            <strong>Module:</strong> <code>${t.module}</code><br/>
+            <strong>Field / Witness:</strong> <code>${t.field}</code><br/>
+            <strong>Depends on:</strong> ${t.deps.map(d => `<code>${d}</code>`).join(", ")}
+          </div>`;
+        grid.appendChild(el);
+      });
+    }
+    document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn[data-filter]").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        renderCards(btn.dataset.filter);
+      });
+    });
+    renderCards("all");
+
+    const slider = document.getElementById("t-slider");
+    const canvas = document.getElementById("qgtl-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function updateExplorer(t) {
+      document.getElementById("t-readout").textContent = t.toFixed(2);
+      const D = 2 * t * t - t + 1;
+      const a = (t * (t - 1)) / D;
+      const b = (t - 1) / D;
+      const c = (t * (t + 1)) / D;
+      const norm = 3 * a * a + b * b + c * c;
+      const gtt = 4 / (D * D);
+      document.getElementById("m-a").textContent = a.toFixed(8);
+      document.getElementById("m-b").textContent = b.toFixed(8);
+      document.getElementById("m-c").textContent = c.toFixed(8);
+      document.getElementById("m-norm").textContent = norm.toFixed(12);
+      document.getElementById("m-gtt").textContent = gtt.toFixed(8);
+
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 1;
+      for (let g = 1; g <= 5; g++) {
+        const y = H - 22 - (g / 5.6) * (H - 38);
+        ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(W - 15, y); ctx.stroke();
+      }
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 400; i++) {
+        const xVal = -4 + (9 * i) / 400;
+        const dVal = 2 * xVal * xVal - xVal + 1;
+        const yVal = 4 / (dVal * dVal);
+        const px = 40 + (i / 400) * (W - 55);
+        const py = H - 22 - (yVal / 5.6) * (H - 38);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      const curPx = 40 + ((t + 4) / 9) * (W - 55);
+      const curPy = H - 22 - (gtt / 5.6) * (H - 38);
+      ctx.fillStyle = "#fbbf24";
+      ctx.beginPath(); ctx.arc(curPx, curPy, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "12px ui-monospace, Consolas, monospace";
+      ctx.fillText("g_tt(t) = 4 / (2t^2 - t + 1)^2   |   Peak g_tt(0.25) = 256/49 = 5.2245   |   Total Arc Length L = 4*pi/sqrt(7)", 46, 18);
+    }
+
+    slider.addEventListener("input", () => updateExplorer(parseFloat(slider.value)));
+    document.getElementById("btn-t2").addEventListener("click", () => { slider.value = "2"; updateExplorer(2); });
+    document.getElementById("btn-t3").addEventListener("click", () => { slider.value = "3"; updateExplorer(3); });
+    document.getElementById("btn-peak").addEventListener("click", () => { slider.value = "0.25"; updateExplorer(0.25); });
+    updateExplorer(2);
+  </script>
+</body>
+</html>

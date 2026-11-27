@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: Apache-2.0
+# Build artifacts, local caches, and virtual environments (Rule A24: never commit binaries or build outputs)
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+
+# Lean 4 build outputs
+lean/.lake/
+
+# Native build outputs & caches
+native/bin/
+native/rust/target/
+native/zig/.zig-cache/
+native/zig/zig-out/
+*.exe
+*.obj
+*.o
+*.dll
+*.so
+*.dylib
+*.a
+
+# LaTeX intermediates
+paper/build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*~

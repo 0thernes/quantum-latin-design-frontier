@@ -1,0 +1,134 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+"""Comprehensive pytest + Hypothesis property & adversarial test suite for QLDF."""
+
+from __future__ import annotations
+
+import json
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
+from qldf.oracle import (
+    run_all_checks,
+    verify_mcisqls7_genus0_and_qgtl,
+    verify_mcisqls8_and_mcisqls9,
+    verify_mcoqls_witnesses,
+    verify_punctured_d5_and_table6,
+    verify_qls7_hadamards,
+    verify_qls23_card528,
+)
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_qls23_card528_exact() -> None:
+    res = verify_qls23_card528()
+    assert res["order"] == 23
+    assert res["cardinality"] == 528
+    assert res["exact"] is True
+
+
+def test_qls7_hadamards_exact() -> None:
+    res = verify_qls7_hadamards()
+    assert res["qls7_b7_card"] == 41
+    assert res["qls7_p7_card"] == 45
+
+
+def test_punctured_d5_and_table6_101() -> None:
+    res = verify_punctured_d5_and_table6()
+    assert res["d5_11_symbolic_exact"] is True
+    assert res["d5_20_unimodular_err_80dps"] < 1e-50
+    assert res["table6_closed"]["total"] == 101
+
+
+def test_mcisqls7_genus0_and_qgtl_exact() -> None:
+    res = verify_mcisqls7_genus0_and_qgtl()
+    assert res["genus"] == 0
+    assert res["formula_g_tt"] == "4 / (2*t^2 - t + 1)^2"
+    assert res["berry_connection"] == "0"
+    assert res["geodesic_arc_length_exact"] == "4*pi/sqrt(7)"
+    assert res["quadrature_error_100dps"] < 1e-90
+
+
+def test_mcisqls8_and_mcisqls9_exact() -> None:
+    res = verify_mcisqls8_and_mcisqls9()
+    assert res["mcisqls8_exact_sympy"] is True
+    assert res["mcisqls8_cardinality"] == 36
+    assert all(abs(s - 3.0) < 1e-12 for s in res["mcisqls8_tripartite_entropies_bits"])
+    assert res["mcisqls9_exact_sympy"] is True
+    assert res["mcisqls9_cardinality"] == 45
+
+
+def test_mcoqls_witnesses_f9_z11() -> None:
+    res = verify_mcoqls_witnesses()
+    assert res["f9_graph_span"] == 81
+    assert res["z11_graph_span"] == 121
+
+
+@given(
+    num=st.integers(min_value=-50, max_value=50),
+    den=st.integers(min_value=1, max_value=30),
+)
+@settings(max_examples=120)
+def test_property_genus0_rational_curve_all_rationals(num: int, den: int) -> None:
+    """Property test: EVERY rational t != 0, +-1 yields an EXACT rational MCISQLS(7)!"""
+    t = Fraction(num, den)
+    if t in (Fraction(0), Fraction(1), Fraction(-1)):
+        return
+    D = 2 * t * t - t + 1
+    assert D > 0
+    a, b, c = t * (t - 1) / D, (t - 1) / D, t * (t + 1) / D
+    assert 3 * a * a + b * b + c * c == 1
+    assert (a - b) * c == a * (a + b)
+    assert a != 0 and b != 0 and c != 0
+
+
+def test_adversarial_mutation_kills_mcisqls7() -> None:
+    """Negative test: flipping ANY single nonzero entry sign in M7(2/7, 1/7, 6/7) breaks ONB."""
+    a, b, c = Fraction(2, 7), Fraction(1, 7), Fraction(6, 7)
+    pat = [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 1, -2, -1, 3, 1],
+        [0, 1, 0, -3, -1, -1, 2],
+        [0, -2, 3, 0, 1, -1, 1],
+        [0, 1, -1, 1, 0, -2, 3],
+        [0, -3, -1, -1, 2, 0, 1],
+        [0, 1, -2, -1, 3, 1, 0],
+    ]
+    mp7 = {0: Fraction(0), 1: a, -1: -a, 2: b, -2: -b, 3: c, -3: -c}
+    M = [[mp7[pat[i][j]] for j in range(7)] for i in range(7)]
+    mutants_tested = 0
+    for r in range(1, 7):
+        for col in range(1, 7):
+            if M[r][col] == 0:
+                continue
+            mutants_tested += 1
+            M_mut = [row[:] for row in M]
+            M_mut[r][col] = -M_mut[r][col]
+            still_onb = all(
+                sum(M_mut[i][k] * M_mut[j][k] for k in range(7)) == (1 if i == j else 0)
+                for i in range(1, 7)
+                for j in range(1, 7)
+            )
+            assert not still_onb, f"Mutant at ({r},{col}) escaped!"
+    assert mutants_tested == 30
+
+
+def test_deterministic_oracle_output() -> None:
+    """Determinism test: two back-to-back runs produce byte-identical JSON."""
+    r1 = json.dumps(run_all_checks(write_json=False), sort_keys=True)
+    r2 = json.dumps(run_all_checks(write_json=False), sort_keys=True)
+    assert r1 == r2
+
+
+def test_drat_certificates_present_and_nonempty() -> None:
+    summary_path = ROOT / "certificates" / "summary.json"
+    if not summary_path.exists():
+        pytest.skip("certificates/summary.json not generated yet")
+    data = json.loads(summary_path.read_text(encoding="utf-8"))
+    unsat_groups = {r["group"] for r in data if r["status"] == "UNSAT"}
+    for required in ("Z_3", "Z_4", "Z_2 x Z_2", "Z_5", "Z_6", "Z_8"):
+        assert required in unsat_groups

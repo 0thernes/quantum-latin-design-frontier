@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0.0",
+  "chain_link_1_qls23": {
+    "order": 23,
+    "cardinality": 528,
+    "inner_products_checked": 24334,
+    "exact": true
+  },
+  "chain_link_1_qls7_hadamards": {
+    "qls7_b7_card": 41,
+    "qls7_p7_card": 45,
+    "exact": true
+  },
+  "chain_link_1_d5_and_table6": {
+    "d5_11_symbolic_exact": true,
+    "d5_11_orth_err_80dps": 6.00997751070106e-81,
+    "d5_11_ray_cardinality": 11,
+    "d5_20_unimodular_err_80dps": 1.0542197943230523e-81,
+    "table6_closed": {
+      "v7": 19,
+      "v9": 13,
+      "v11": 68,
+      "v23": 1,
+      "total": 101
+    }
+  },
+  "chain_link_2_mcisqls7_genus0_qgtl": {
+    "genus": 0,
+    "formula_g_tt": "4 / (2*t^2 - t + 1)^2",
+    "berry_connection": "0",
+    "geodesic_arc_length_exact": "4*pi/sqrt(7)",
+    "geodesic_arc_length_50dps": "4.7496416468949037951385011917974521199693387446601",
+    "quadrature_error_100dps": 0.0,
+    "rational_samples": [
+      {
+        "t": 2,
+        "a": "2/7",
+        "b": "1/7",
+        "c": "6/7"
+      },
+      {
+        "t": 3,
+        "a": "3/8",
+        "b": "1/8",
+        "c": "3/4"
+      },
+      {
+        "t": 4,
+        "a": "12/29",
+        "b": "3/29",
+        "c": "20/29"
+      },
+      {
+        "t": 5,
+        "a": "10/23",
+        "b": "2/23",
+        "c": "15/23"
+      },
+      {
+        "t": 7,
+        "a": "21/46",
+        "b": "3/46",
+        "c": "14/23"
+      }
+    ]
+  },
+  "chain_link_2_mcisqls8_mcisqls9": {
+    "mcisqls8_exact_sympy": true,
+    "mcisqls8_cardinality": 36,
+    "mcisqls8_tripartite_entropies_bits": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "mcisqls9_exact_sympy": true,
+    "mcisqls9_cardinality": 45
+  },
+  "chain_link_3_mcoqls_witnesses": {
+    "f9_theta": [
+      0,
+      3,
+      6,
+      2,
+      7,
+      4,
+      1,
+      8,
+      5
+    ],
+    "f9_eta": [
+      0,
+      2,
+      1,
+      6,
+      8,
+      7,
+      3,
+      5,
+      4
+    ],
+    "f9_graph_span": 81,
+    "z11_theta": [
+      0,
+      2,
+      1,
+      6,
+      8,
+      10,
+      3,
+      9,
+      4,
+      7,
+      5
+    ],
+    "z11_eta": [
+      0,
+      7,
+      3,
+      10,
+      6,
+      2,
+      9,
+      5,
+      1,
+      8,
+      4
+    ],
+    "z11_graph_span": 121
+  }
+}

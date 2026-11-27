@@ -1,0 +1,92 @@
+[
+  {
+    "group": "Z_3",
+    "order": 3,
+    "status": "UNSAT",
+    "vars": 27,
+    "clauses": 189,
+    "drat_steps": 191,
+    "cnf": "mcoqls_c32_z3.cnf",
+    "drat": "mcoqls_c32_z3.drat"
+  },
+  {
+    "group": "Z_4",
+    "order": 4,
+    "status": "UNSAT",
+    "vars": 48,
+    "clauses": 509,
+    "drat_steps": 472,
+    "cnf": "mcoqls_c32_z4.cnf",
+    "drat": "mcoqls_c32_z4.drat"
+  },
+  {
+    "group": "Z_2 x Z_2",
+    "order": 4,
+    "status": "UNSAT",
+    "vars": 48,
+    "clauses": 521,
+    "drat_steps": 484,
+    "cnf": "mcoqls_c32_z2xz2.cnf",
+    "drat": "mcoqls_c32_z2xz2.drat"
+  },
+  {
+    "group": "Z_5",
+    "order": 5,
+    "status": "UNSAT",
+    "vars": 75,
+    "clauses": 1128,
+    "drat_steps": 1009,
+    "cnf": "mcoqls_c32_z5.cnf",
+    "drat": "mcoqls_c32_z5.drat"
+  },
+  {
+    "group": "Z_6",
+    "order": 6,
+    "status": "UNSAT",
+    "vars": 108,
+    "clauses": 2175,
+    "drat_steps": 1919,
+    "cnf": "mcoqls_c32_z6.cnf",
+    "drat": "mcoqls_c32_z6.drat"
+  },
+  {
+    "group": "Z_7",
+    "order": 7,
+    "status": "UNSAT",
+    "vars": 147,
+    "clauses": 3811,
+    "drat_steps": 3176,
+    "cnf": "mcoqls_c32_z7.cnf",
+    "drat": "mcoqls_c32_z7.drat"
+  },
+  {
+    "group": "Z_8",
+    "order": 8,
+    "status": "UNSAT",
+    "vars": 192,
+    "clauses": 6213,
+    "drat_steps": 5314,
+    "cnf": "mcoqls_c32_z8.cnf",
+    "drat": "mcoqls_c32_z8.drat"
+  },
+  {
+    "group": "Z_2 x Z_4",
+    "order": 8,
+    "status": "UNSAT",
+    "vars": 192,
+    "clauses": 6225,
+    "drat_steps": 5386,
+    "cnf": "mcoqls_c32_z2xz4.cnf",
+    "drat": "mcoqls_c32_z2xz4.drat"
+  },
+  {
+    "group": "Z_2^3",
+    "order": 8,
+    "status": "UNSAT",
+    "vars": 192,
+    "clauses": 6273,
+    "drat_steps": 4952,
+    "cnf": "mcoqls_c32_z2x2x2.cnf",
+    "drat": "mcoqls_c32_z2x2x2.drat"
+  }
+]

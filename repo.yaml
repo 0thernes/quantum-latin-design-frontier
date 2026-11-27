@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=./repo-standard.schema.json
+# Project manifest for the Build Standard for LLMs v1.2.0.
+standard: "1.2.0"
+name: "quantum-latin-design-frontier"
+description: "Machine-verified closure of 101 QLS cardinality cases (arXiv:2607.19969v2), parity-free MCISQLS crystals & genus-0 Fubini-Study manifold (arXiv:2609.24653v1), and exact MCOQLS obstructions & witnesses (arXiv:2609.29070v1)."
+owner: "Alexander Stephen Donahue"
+year: 2026
+project_type: research
+stack: [python, rust, c-cpp, zig, other]
+flags:
+  public: true
+  package: true
+  visual: true
+  ui: true
+  native: true
+  ai: false
+  personal_data: false
+  service: false
+  deployed: true
+  api: false
+  perf: false
+  concurrent: false
+  numeric: true
+  experimental: true
+  ml: false
+  formal: true
+items:
+  A01: {status: done, evidence: "README.md"}
+  A02: {status: done, evidence: "README.md badge ribbon"}
+  A03: {status: done, evidence: "README.md & REPLICATION.md clean-clone quickstart"}
+  A04: {status: done, evidence: "README.md Usage Examples section & examples/quick_verify_mcisqls7.py"}
+  A05: {status: done, evidence: "docs/media/social-preview.png & paper/figures/*.pdf"}
+  A06: {status: done, evidence: "LICENSE (Apache-2.0) & LICENSE-PAPER (CC-BY-4.0)"}
+  A07: {status: done, evidence: "CHANGELOG.md"}
+  A08: {status: done, evidence: "VERSION (1.0.0), pyproject.toml, Cargo.toml, CITATION.cff, CHANGELOG.md, git tag v1.0.0"}
+  A09: {status: done, evidence: "tests/test_qldf.py, cargo test, zig build test, Lean AdversarialTests"}
+  A10: {status: done, evidence: ".github/workflows/ci.yml (report-only per R1)"}
+  A11: {status: done, evidence: ".github/workflows/release.yml (tags: v*) & GitHub Release v1.0.0"}
+  A12: {status: done, evidence: ".gitignore"}
+  A13: {status: done, evidence: ".gitattributes & .editorconfig"}
+  A14: {status: done, evidence: "CONTRIBUTING.md"}
+  A15: {status: done, evidence: "CODE_OF_CONDUCT.md"}
+  A16: {status: done, evidence: "SECURITY.md"}
+  A17: {status: done, evidence: "SUPPORT.md"}
+  A18: {status: done, evidence: ".github/ISSUE_TEMPLATE/{bug_report,math_finding}.md (no PR template per R4)"}
+  A19: {status: done, evidence: "GitHub About description & topics via gh repo edit"}
+  A20: {status: done, evidence: "docs/ (architecture.md, STATEMENT_FIDELITY.md, threat-model.md, faq.md, glossary.md, configuration.md, operations.md, run-log.md)"}
+  A21: {status: done, evidence: "docs/adr/0001-zero-mathlib-starfield.md & docs/adr/0002-genus0-rational-manifold.md"}
+  A22: {status: done, evidence: "CITATION.cff"}
+  A23: {status: done, evidence: "Clean commit history on main with Alexander Stephen Donahue identity"}
+  A24: {status: done, evidence: "Zero secrets, zero committed binaries or build outputs (.gitignore audited)"}
+  A25: {status: done, evidence: ".github/workflows/ci.yml ubuntu-latest + windows-latest + macos-latest"}
+  A26: {status: done, evidence: "docs/media/social-preview.png (1280x640)"}
+  A27: {status: done, evidence: "blueprint/index.html deployed to GitHub Pages via ci.yml deploy-blueprint"}
+  A28: {status: done, evidence: "pyproject.toml, native/rust/Cargo.toml, native/zig/build.zig, lean/lakefile.toml"}
+  A29: {status: done, evidence: "ROADMAP.md"}
+  A30: {status: done, evidence: ".github/labels.tsv (all 10 R7 finding-class labels) + gh label sync"}
+  A31: {status: done, evidence: "justfile with one-word reproduce/verify/lint/deploy/rollback commands"}
+  A32: {status: done, evidence: "AGENTS.md (canonical), CLAUDE.md, GEMINI.md, .cursor/rules/build-standard.mdc, llms.txt, llms-full.txt"}
+  A33: {status: done, evidence: ".env.example & docs/configuration.md"}
+  A34: {status: n/a, note: "Static mathematical verification suite, not a hosted service (service: false)"}
+  A35: {status: done, evidence: "docs/operations.md (Software Heritage mirror, 0thernes-research-archive mirror, git bundle backup)"}
+  A36: {status: done, evidence: "justfile deploy & rollback recipes + ci.yml deploy-blueprint"}
+  A37: {status: n/a, note: "Research proof repository makes mathematical existence/obstruction claims, not runtime speed/latency claims (perf: false)"}
+  A38: {status: done, evidence: "blueprint/index.html WCAG AA high-contrast semantic HTML + Okabe-Ito colorblind-safe PDF figures"}
+  A39: {status: done, evidence: "THIRD_PARTY_NOTICES.md + REUSE SPDX headers on all source files"}
+  A40: {status: n/a, note: "Repository neither ships nor calls AI models at runtime (ai: false); AI assistance during authoring is transparently disclosed in paper/main.tex and CLAIMS.md"}
+  A41: {status: done, evidence: "UPGRADING.md, CHANGELOG.md & ERRATA.md"}
+  A42: {status: done, evidence: "README.md Maintenance Status & SUPPORT.md"}
+  A43: {status: done, evidence: "examples/quick_verify_mcisqls7.py"}
+  A44: {status: done, evidence: "docs/faq.md & docs/glossary.md"}
+  A45: {status: n/a, note: "Zero personal data collected, stored, or processed (personal_data: false)"}
+  B01: {status: done, evidence: "justfile reproduce recipe & clean-clone GitHub Actions CI"}
+  B02: {status: done, evidence: "lean/lean-toolchain (v4.35.0), lean/lake-manifest.json, native/rust/Cargo.lock, pyproject.toml"}
+  B03: {status: done, evidence: "tests/test_qldf.py::test_deterministic_oracle_output + exact integer/symbolic checks"}
+  B04: {status: done, evidence: "CLAIMS.md strict 4-tier epistemic ledger"}
+  B05: {status: done, evidence: "Every Tier 1-3 claim paired with automated test in lean/, native/, and tests/"}
+  B06: {status: done, evidence: "lean/AdversarialTests.lean + native/rust bogus-DRAT test + negative comparator tamper test"}
+  B07: {status: done, evidence: "M9 row-5 sign bug & DRAT unit tests locked in native/c, native/zig, native/rust & tests/"}
+  B08: {status: done, evidence: "data/witnesses.json + certificates/summary.json + docs/evidence/verify_axioms.txt"}
+  B09: {status: n/a, note: "Repository does not expose a networked HTTP/RPC API (api: false); formal interfaces are checked by Palomar comparator and JSON Schema"}
+  B10: {status: done, evidence: "tests/test_qldf.py::test_property_genus0_rational_curve_all_rationals (Hypothesis 120 examples)"}
+  B11: {status: done, evidence: "Differential verification across Lean 4, NASM ASM, C11, C++20, Zig, Safe Rust, Eshkol, Moonlab, QGTL, SymPy"}
+  B12: {status: done, evidence: "python/qldf/oracle.py independent SymPy/Fraction/100-digit mpmath reference oracle"}
+  B13: {status: done, evidence: "native/c/qrng_search.c (10,000/10,000 kills) + tests/test_qldf.py (30/30 sign-flip kills) + AdversarialTests.lean"}
+  B14: {status: done, evidence: "Z_7 / Z_8 / Z_3xZ_3 group-covariance & genus-0 reparameterization invariance checks"}
+  B15: {status: done, evidence: "native/c/fuzz_qldf_dot.c libFuzzer harness + native/c/qrng_search.c CHSH 10k mutant fuzzer"}
+  B16: {status: done, evidence: ".github/workflows/ci.yml & justfile -fsanitize=address,undefined on C11/C++20 + Rust #![forbid(unsafe_code)]"}
+  B17: {status: done, evidence: "ruff check, cargo clippy --all-targets, lake build --wfail in ci.yml & justfile"}
+  B18: {status: done, evidence: "Lean 4.35.0 dependent type checker, cargo check, gcc/g++ -Wall -Wextra, Zig strict types"}
+  B19: {status: n/a, note: "All verification executables and proof scripts are strictly single-threaded deterministic (concurrent: false)"}
+  B20: {status: done, evidence: "100-digit mpmath (<1e-90), 80-digit D_5(11)/D_5(20), Eshkol AD (<=1.5e-16), QGTL (<1.8e-15), exact integer rings"}
+  B21: {status: n/a, note: "Static mathematical verification suite, not a hosted service (service: false); negative proof-tamper test runs in ci.yml"}
+  B22: {status: done, evidence: "15 headline theorems in Lean 4.35.0 verified across 6 independent kernels (lake comparator --paranoid)"}
+  B23: {status: n/a, note: "Static algebraic/combinatorial proof suite with no distributed state machine or protocol transitions (TLA+/Alloy not applicable); formal proof is checked via 6 Lean kernels (B22), CBMC (B25), and exhaustive SAT/DRAT"}
+  B24: {status: done, evidence: "Lean 4.35.0 zero-Mathlib proof terms + Safe Rust (#![forbid(unsafe_code)]) DRAT verifier"}
+  B25: {status: done, evidence: "native/c/cbmc_harness.c verified by CBMC (--bounds-check --pointer-check --signed-overflow-check) in ci.yml"}
+  B26: {status: n/a, note: "No speed/throughput benchmark claims made (perf: false)"}
+  B27: {status: n/a, note: "No runtime performance tracking claims made (perf: false)"}
+  B28: {status: done, evidence: "Fixed deterministic seed 20260719 in native/c/qrng_search.c (200,000 shots/setting)"}
+  B29: {status: done, evidence: "QRNG CHSH Bell test S = 2.830830 >> 2.0 (>150 sigma classical violation)"}
+  B30: {status: done, evidence: "Exact algebraic proofs & closed-form errors reported in paper/main.tex & data/witnesses.json"}
+  B31: {status: n/a, note: "No multi-hypothesis statistical discovery sweep performed; proofs are exact algebraic / SAT-UNSAT"}
+  B32: {status: n/a, note: "Pure mathematical proof & exact certificate construction rather than empirical trial"}
+  B33: {status: n/a, note: "No ML models trained or evaluated (ml: false)"}
+  B34: {status: n/a, note: "No runtime AI model calls (ai: false); citation & axiom integrity audited via scripts/check_citations.py & check_readme_axioms.py"}
+  B35: {status: done, evidence: "Zero unsafe Rust (#![forbid(unsafe_code)]), zero external Lean deps, pinned toolchains, ci.yml audits"}
+  B36: {status: done, evidence: "docs/threat-model.md"}
+  B37: {status: done, evidence: ".github/workflows/release.yml SHA256SUMS + MANIFEST.sha256 + DigiCert RFC 3161 .tsr + OpenTimestamps .ots"}
+  B38: {status: done, evidence: "actions/attest-build-provenance@v2 SLSA attestation on frozen PDF & arXiv tarball in ci.yml & release.yml"}
+  B39: {status: done, evidence: "data/MANIFEST.sha256 (witnesses.json & certificates/*) verified in ci.yml & release.yml"}
+  B40: {status: done, evidence: "docs/run-log.md + docs/evidence/* verbatim logs + docs/HARDENING_INDEX.md + docs/HARDENING_LOG.md"}
+  B41: {status: done, evidence: "LIMITATIONS.md + docs/MEGA_ATLAS_CROSSWALK.md + paper/main.tex Section 7"}
+  B42: {status: done, evidence: "CLAIMS.md, LIMITATIONS.md & Lean AdversarialTests.lean explicit falsification conditions"}
+  B43: {status: done, evidence: "REPLICATION.md exact step-by-step clean-clone protocol"}
+  B44: {status: done, evidence: "REPLICATION.md Replication Log (author clean-room + cross-platform CI; external replications open)"}
+  B45: {status: done, evidence: "docs/reviews/0001-internal-red-team-audit.md (3-cycle adversarial red-team review)"}

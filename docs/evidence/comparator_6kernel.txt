@@ -1,0 +1,54 @@
+Resolving dependencies
+Building PalomarChallenge
+⚠ [9/10] Replayed PalomarChallenge
+warning: PalomarChallenge.lean:22:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:23:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:24:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:25:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:26:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:27:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:28:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:29:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:30:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:31:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:32:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:33:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:34:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:35:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:36:8: declaration uses `sorry`
+Build completed successfully (10 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Palomar.theorem_qls23_card_528, Palomar.theorem_qls7_card_41, Palomar.theorem_qls7_card_45, Palomar.theorem_d5_card_11, Palomar.theorem_d5_card_20, Palomar.theorem_qls7_real_o4_and_comp34, Palomar.theorem_bridge_isQLS, Palomar.theorem_spectrum_all_101, Palomar.theorem_mcisqls_7_family, Palomar.theorem_mcisqls_7_ratK, Palomar.theorem_mcisqls_7_genus0_curve, Palomar.theorem_mcisqls_8_complex, Palomar.theorem_mcisqls_9_golden, Palomar.theorem_mcisqls_multiplicative_closure, Palomar.theorem_mcoqls_obstructions_and_witnesses, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PalomarChallenge
+Building PalomarSolution
+Build completed successfully (11 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Palomar.theorem_qls23_card_528, Palomar.theorem_qls7_card_41, Palomar.theorem_qls7_card_45, Palomar.theorem_d5_card_11, Palomar.theorem_d5_card_20, Palomar.theorem_qls7_real_o4_and_comp34, Palomar.theorem_bridge_isQLS, Palomar.theorem_spectrum_all_101, Palomar.theorem_mcisqls_7_family, Palomar.theorem_mcisqls_7_ratK, Palomar.theorem_mcisqls_7_genus0_curve, Palomar.theorem_mcisqls_8_complex, Palomar.theorem_mcisqls_9_golden, Palomar.theorem_mcisqls_multiplicative_closure, Palomar.theorem_mcoqls_obstructions_and_witnesses, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PalomarSolution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.QLDF.SpectrumHadamard.0.QLDF.SpectrumHadamard.b23_c13: lean4lean took 1001
+[anonymous]:thmDecl _private.QLDF.SpectrumHadamard.0.QLDF.SpectrumHadamard.b23_c15: lean4lean took 1083
+[anonymous]:thmDecl QLDF.SpectrumHadamard.b23_inv_id: lean4lean took 1802
+[anonymous]:thmDecl QLDF.MCISQLSCrystals.m8_orth_int: lean4lean took 1780
+[anonymous]:thmDecl QLDF.SpectrumHadamard.b23_row_counts_perm: lean4lean took 1207
+[anonymous]:thmDecl _private.QLDF.SpectrumHadamard.0.QLDF.SpectrumHadamard.b23_c5: lean4lean took 1018
+[anonymous]:thmDecl _private.QLDF.SpectrumHadamard.0.QLDF.SpectrumHadamard.b23_c9: lean4lean took 1081
+[anonymous]:thmDecl _private.QLDF.SpectrumHadamard.0.QLDF.SpectrumHadamard.b23_c8: lean4lean took 1021
+[anonymous]:thmDecl _private.QLDF.SpectrumHadamard.0.QLDF.SpectrumHadamard.b23_c6: lean4lean took 1047
+[anonymous]:thmDecl _private.QLDF.SpectrumHadamard.0.QLDF.SpectrumHadamard.b23_c3: lean4lean took 1023
+[anonymous]:thmDecl _private.QLDF.SpectrumHadamard.0.QLDF.SpectrumHadamard.b23_c12: lean4lean took 1039
+[anonymous]:thmDecl QLDF.SpectrumHadamard.b23_col_counts_raw: lean4lean took 1888
+[anonymous]:thmDecl QLDF.SpectrumHadamard.b23_norm_bounds: lean4lean took 3675
+[anonymous]:thmDecl QLDF.SpectrumHadamard.b23_col_counts: lean4lean took 1486
+[anonymous]:thmDecl QLDF.SpectrumHadamard.b23_row_counts: lean4lean took 1246
+checked 4257 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 4260 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 4260 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

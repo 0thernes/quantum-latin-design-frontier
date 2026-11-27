@@ -1,0 +1,16 @@
+# Quantum Latin Design Frontier
+> Machine-verified closure of 101 QLS cardinality cases (arXiv:2607.19969v2), parity-free MCISQLS crystals & genus-0 rational Fubini-Study manifold (arXiv:2609.24653v1), and exact MCOQLS obstructions & witnesses (arXiv:2609.29070v1).
+
+- [Canonical Agent Instructions](AGENTS.md)
+- [Claims and Epistemic Boundaries](CLAIMS.md)
+- [Limitations and Open Questions](LIMITATIONS.md)
+- [Replication Guide](REPLICATION.md)
+- [Statement Fidelity Audit](docs/STATEMENT_FIDELITY.md)
+- [Architecture Overview](docs/architecture.md)
+- [Configuration & Toolchains](docs/configuration.md)
+- [Operations & Mirrors](docs/operations.md)
+- [Glossary & 10-Class Taxonomy](docs/glossary.md)
+- [Formal Statement Contract (Lean 4.35.0)](lean/Challenge.lean)
+- [Verified Proof Solutions (Lean 4.35.0)](lean/Solution.lean)
+- [Interactive Dependency Blueprint](blueprint/index.html)
+- [Build Standard v1.2.0 Manifest](repo.yaml)

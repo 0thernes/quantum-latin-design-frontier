@@ -1,0 +1,835 @@
+{
+  "file_count": 138,
+  "total_bytes": 2961428,
+  "total_lines": 67005,
+  "files": [
+    {
+      "path": ".editorconfig",
+      "bytes": 282,
+      "lines": 19,
+      "binary": false
+    },
+    {
+      "path": ".env.example",
+      "bytes": 466,
+      "lines": 12,
+      "binary": false
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 178,
+      "lines": 10,
+      "binary": false
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 567,
+      "lines": 43,
+      "binary": false
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 3526,
+      "lines": 39,
+      "binary": false
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 2316,
+      "lines": 15,
+      "binary": false
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 1035,
+      "lines": 25,
+      "binary": false
+    },
+    {
+      "path": "CLAIMS.md",
+      "bytes": 5658,
+      "lines": 62,
+      "binary": false
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 11,
+      "lines": 1,
+      "binary": false
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "bytes": 987,
+      "lines": 21,
+      "binary": false
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 1371,
+      "lines": 26,
+      "binary": false
+    },
+    {
+      "path": "ERRATA.md",
+      "bytes": 635,
+      "lines": 12,
+      "binary": false
+    },
+    {
+      "path": "GEMINI.md",
+      "bytes": 13,
+      "lines": 1,
+      "binary": false
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 10480,
+      "lines": 187,
+      "binary": false
+    },
+    {
+      "path": "LICENSE-PAPER",
+      "bytes": 1102,
+      "lines": 22,
+      "binary": false
+    },
+    {
+      "path": "LIMITATIONS.md",
+      "bytes": 3323,
+      "lines": 42,
+      "binary": false
+    },
+    {
+      "path": "README.md",
+      "bytes": 12406,
+      "lines": 162,
+      "binary": false
+    },
+    {
+      "path": "REPLICATION.md",
+      "bytes": 4016,
+      "lines": 89,
+      "binary": false
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 2130,
+      "lines": 16,
+      "binary": false
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 1328,
+      "lines": 26,
+      "binary": false
+    },
+    {
+      "path": "SUPPORT.md",
+      "bytes": 549,
+      "lines": 9,
+      "binary": false
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 2084,
+      "lines": 20,
+      "binary": false
+    },
+    {
+      "path": "UPGRADING.md",
+      "bytes": 1579,
+      "lines": 21,
+      "binary": false
+    },
+    {
+      "path": "VERSION",
+      "bytes": 6,
+      "lines": 1,
+      "binary": false
+    },
+    {
+      "path": "a.out.exe.tmp.o",
+      "bytes": 557488,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "justfile",
+      "bytes": 2503,
+      "lines": 55,
+      "binary": false
+    },
+    {
+      "path": "llms-full.txt",
+      "bytes": 31312,
+      "lines": 410,
+      "binary": false
+    },
+    {
+      "path": "llms.txt",
+      "bytes": 935,
+      "lines": 16,
+      "binary": false
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 961,
+      "lines": 44,
+      "binary": false
+    },
+    {
+      "path": "repo-standard.schema.json",
+      "bytes": 5417,
+      "lines": 245,
+      "binary": false
+    },
+    {
+      "path": "repo.yaml",
+      "bytes": 10607,
+      "lines": 118,
+      "binary": false
+    },
+    {
+      "path": ".cursor/rules/build-standard.mdc",
+      "bytes": 295,
+      "lines": 7,
+      "binary": false
+    },
+    {
+      "path": ".github/labels.tsv",
+      "bytes": 1163,
+      "lines": 17,
+      "binary": false
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "bytes": 335,
+      "lines": 19,
+      "binary": false
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/math_finding.md",
+      "bytes": 606,
+      "lines": 23,
+      "binary": false
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 8128,
+      "lines": 191,
+      "binary": false
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "bytes": 1642,
+      "lines": 50,
+      "binary": false
+    },
+    {
+      "path": ".hypothesis/.gitignore",
+      "bytes": 429,
+      "lines": 9,
+      "binary": false
+    },
+    {
+      "path": ".hypothesis/constants/3c4b6564f695498c",
+      "bytes": 806,
+      "lines": 4,
+      "binary": false
+    },
+    {
+      "path": ".hypothesis/constants/6d56298c362d940e",
+      "bytes": 748,
+      "lines": 4,
+      "binary": false
+    },
+    {
+      "path": ".hypothesis/constants/96eabf307f8680f8",
+      "bytes": 136,
+      "lines": 4,
+      "binary": false
+    },
+    {
+      "path": "blueprint/index.html",
+      "bytes": 16169,
+      "lines": 306,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z2x2x2.cnf",
+      "bytes": 89506,
+      "lines": 6274,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z2x2x2.drat",
+      "bytes": 87561,
+      "lines": 4952,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z2xz2.cnf",
+      "bytes": 6277,
+      "lines": 522,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z2xz2.drat",
+      "bytes": 6520,
+      "lines": 484,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z2xz4.cnf",
+      "bytes": 85002,
+      "lines": 6226,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z2xz4.drat",
+      "bytes": 86491,
+      "lines": 5386,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z3.cnf",
+      "bytes": 2145,
+      "lines": 190,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z3.drat",
+      "bytes": 2404,
+      "lines": 191,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z4.cnf",
+      "bytes": 6017,
+      "lines": 510,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z4.drat",
+      "bytes": 6422,
+      "lines": 472,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z5.cnf",
+      "bytes": 13774,
+      "lines": 1129,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z5.drat",
+      "bytes": 13895,
+      "lines": 1009,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z6.cnf",
+      "bytes": 26783,
+      "lines": 2176,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z6.drat",
+      "bytes": 27510,
+      "lines": 1919,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z7.cnf",
+      "bytes": 47979,
+      "lines": 3812,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z7.drat",
+      "bytes": 45560,
+      "lines": 3176,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z8.cnf",
+      "bytes": 83872,
+      "lines": 6214,
+      "binary": false
+    },
+    {
+      "path": "certificates/mcoqls_c32_z8.drat",
+      "bytes": 84021,
+      "lines": 5314,
+      "binary": false
+    },
+    {
+      "path": "certificates/summary.json",
+      "bytes": 1782,
+      "lines": 92,
+      "binary": false
+    },
+    {
+      "path": "data/MANIFEST.sha256",
+      "bytes": 1953,
+      "lines": 20,
+      "binary": false
+    },
+    {
+      "path": "data/witnesses.json",
+      "bytes": 2213,
+      "lines": 130,
+      "binary": false
+    },
+    {
+      "path": "dist/Donahue_2026_quantum_latin_design_frontier.pdf",
+      "bytes": 337319,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "dist/arxiv_submission.tar.gz",
+      "bytes": 187664,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "docs/HARDENING_LOG.md",
+      "bytes": 19419,
+      "lines": 164,
+      "binary": false
+    },
+    {
+      "path": "docs/MEGA_ATLAS_CROSSWALK.md",
+      "bytes": 1957,
+      "lines": 23,
+      "binary": false
+    },
+    {
+      "path": "docs/STATEMENT_FIDELITY.md",
+      "bytes": 5905,
+      "lines": 52,
+      "binary": false
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 4672,
+      "lines": 62,
+      "binary": false
+    },
+    {
+      "path": "docs/configuration.md",
+      "bytes": 2538,
+      "lines": 33,
+      "binary": false
+    },
+    {
+      "path": "docs/faq.md",
+      "bytes": 2714,
+      "lines": 34,
+      "binary": false
+    },
+    {
+      "path": "docs/glossary.md",
+      "bytes": 3785,
+      "lines": 35,
+      "binary": false
+    },
+    {
+      "path": "docs/operations.md",
+      "bytes": 2446,
+      "lines": 35,
+      "binary": false
+    },
+    {
+      "path": "docs/run-log.md",
+      "bytes": 3257,
+      "lines": 20,
+      "binary": false
+    },
+    {
+      "path": "docs/threat-model.md",
+      "bytes": 3050,
+      "lines": 25,
+      "binary": false
+    },
+    {
+      "path": "docs/adr/0001-zero-mathlib-starfield.md",
+      "bytes": 2069,
+      "lines": 37,
+      "binary": false
+    },
+    {
+      "path": "docs/adr/0002-genus0-rational-manifold.md",
+      "bytes": 1608,
+      "lines": 31,
+      "binary": false
+    },
+    {
+      "path": "docs/evidence/citation_audit.json",
+      "bytes": 4741,
+      "lines": 185,
+      "binary": false
+    },
+    {
+      "path": "docs/evidence/comparator_6kernel.txt",
+      "bytes": 4892,
+      "lines": 54,
+      "binary": false
+    },
+    {
+      "path": "docs/evidence/rust_drat_verification.txt",
+      "bytes": 858,
+      "lines": 14,
+      "binary": false
+    },
+    {
+      "path": "docs/evidence/verify_axioms.txt",
+      "bytes": 2390,
+      "lines": 25,
+      "binary": false
+    },
+    {
+      "path": "docs/evidence/timestamps/MANIFEST.sha256.alice.ots",
+      "bytes": 272,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "docs/evidence/timestamps/MANIFEST.sha256.bob.ots",
+      "bytes": 340,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "docs/evidence/timestamps/MANIFEST.sha256.tsq",
+      "bytes": 59,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "docs/evidence/timestamps/MANIFEST.sha256.tsr",
+      "bytes": 5995,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "docs/evidence/timestamps/MANIFEST.sha256.tsr.txt",
+      "bytes": 507,
+      "lines": 19,
+      "binary": false
+    },
+    {
+      "path": "docs/media/social-preview.png",
+      "bytes": 87466,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "docs/reviews/0001-internal-red-team-audit.md",
+      "bytes": 4606,
+      "lines": 31,
+      "binary": false
+    },
+    {
+      "path": "eshkol/mcisqls7_manifold.esk",
+      "bytes": 3140,
+      "lines": 95,
+      "binary": false
+    },
+    {
+      "path": "examples/quick_verify_mcisqls7.py",
+      "bytes": 1517,
+      "lines": 40,
+      "binary": false
+    },
+    {
+      "path": "lean/AdversarialTests.lean",
+      "bytes": 12376,
+      "lines": 221,
+      "binary": false
+    },
+    {
+      "path": "lean/Challenge.lean",
+      "bytes": 9506,
+      "lines": 190,
+      "binary": false
+    },
+    {
+      "path": "lean/NonVacuity.lean",
+      "bytes": 46004,
+      "lines": 817,
+      "binary": false
+    },
+    {
+      "path": "lean/PalomarChallenge.lean",
+      "bytes": 1645,
+      "lines": 40,
+      "binary": false
+    },
+    {
+      "path": "lean/PalomarSolution.lean",
+      "bytes": 1842,
+      "lines": 38,
+      "binary": false
+    },
+    {
+      "path": "lean/QLDF.lean",
+      "bytes": 287,
+      "lines": 10,
+      "binary": false
+    },
+    {
+      "path": "lean/Solution.lean",
+      "bytes": 3017,
+      "lines": 80,
+      "binary": false
+    },
+    {
+      "path": "lean/VerifyAxioms.lean",
+      "bytes": 1785,
+      "lines": 41,
+      "binary": false
+    },
+    {
+      "path": "lean/comparator.json",
+      "bytes": 838,
+      "lines": 27,
+      "binary": false
+    },
+    {
+      "path": "lean/formalization.yaml",
+      "bytes": 1697,
+      "lines": 42,
+      "binary": false
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 136,
+      "lines": 6,
+      "binary": false
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 539,
+      "lines": 31,
+      "binary": false
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "lines": 1,
+      "binary": false
+    },
+    {
+      "path": "lean/QLDF/Algebra.lean",
+      "bytes": 19506,
+      "lines": 547,
+      "binary": false
+    },
+    {
+      "path": "lean/QLDF/MCISQLSCrystals.lean",
+      "bytes": 85885,
+      "lines": 1682,
+      "binary": false
+    },
+    {
+      "path": "lean/QLDF/MCOQLS.lean",
+      "bytes": 38534,
+      "lines": 773,
+      "binary": false
+    },
+    {
+      "path": "lean/QLDF/QuantumLatin.lean",
+      "bytes": 55335,
+      "lines": 1088,
+      "binary": false
+    },
+    {
+      "path": "lean/QLDF/SpectrumClosures.lean",
+      "bytes": 99189,
+      "lines": 1603,
+      "binary": false
+    },
+    {
+      "path": "lean/QLDF/SpectrumHadamard.lean",
+      "bytes": 81896,
+      "lines": 1406,
+      "binary": false
+    },
+    {
+      "path": "native/asm/qldf_dot.asm",
+      "bytes": 3937,
+      "lines": 133,
+      "binary": false
+    },
+    {
+      "path": "native/c/cbmc_harness.c",
+      "bytes": 3232,
+      "lines": 88,
+      "binary": false
+    },
+    {
+      "path": "native/c/fuzz_qldf_dot.c",
+      "bytes": 2719,
+      "lines": 79,
+      "binary": false
+    },
+    {
+      "path": "native/c/moonlab_verify.c",
+      "bytes": 7977,
+      "lines": 176,
+      "binary": false
+    },
+    {
+      "path": "native/c/qgtl_manifold.c",
+      "bytes": 4587,
+      "lines": 115,
+      "binary": false
+    },
+    {
+      "path": "native/c/qldf_verify.c",
+      "bytes": 18255,
+      "lines": 455,
+      "binary": false
+    },
+    {
+      "path": "native/c/qrng_search.c",
+      "bytes": 4526,
+      "lines": 118,
+      "binary": false
+    },
+    {
+      "path": "native/cpp/qldf_verify.cpp",
+      "bytes": 7913,
+      "lines": 167,
+      "binary": false
+    },
+    {
+      "path": "native/rust/Cargo.lock",
+      "bytes": 160,
+      "lines": 7,
+      "binary": false
+    },
+    {
+      "path": "native/rust/Cargo.toml",
+      "bytes": 288,
+      "lines": 11,
+      "binary": false
+    },
+    {
+      "path": "native/rust/src/main.rs",
+      "bytes": 14850,
+      "lines": 431,
+      "binary": false
+    },
+    {
+      "path": "native/zig/build.zig",
+      "bytes": 936,
+      "lines": 27,
+      "binary": false
+    },
+    {
+      "path": "native/zig/src/main.zig",
+      "bytes": 6172,
+      "lines": 187,
+      "binary": false
+    },
+    {
+      "path": "paper/main.tex",
+      "bytes": 35755,
+      "lines": 592,
+      "binary": false
+    },
+    {
+      "path": "paper/references.bib",
+      "bytes": 6079,
+      "lines": 182,
+      "binary": false
+    },
+    {
+      "path": "paper/figures/fig1_spectrum_roadmap.pdf",
+      "bytes": 45828,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "paper/figures/fig2_mcisqls7_manifold_qgtl.pdf",
+      "bytes": 73713,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "paper/figures/fig3_crystal_atlas.pdf",
+      "bytes": 36307,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "paper/figures/fig4_mcoqls_obstructions.pdf",
+      "bytes": 31037,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "python/qldf/__init__.py",
+      "bytes": 185,
+      "lines": 5,
+      "binary": false
+    },
+    {
+      "path": "python/qldf/oracle.py",
+      "bytes": 21598,
+      "lines": 494,
+      "binary": false
+    },
+    {
+      "path": "scripts/audit_repo_consistency.py",
+      "bytes": 6992,
+      "lines": 200,
+      "binary": false
+    },
+    {
+      "path": "scripts/check_citations.py",
+      "bytes": 4176,
+      "lines": 116,
+      "binary": false
+    },
+    {
+      "path": "scripts/check_readme_axioms.py",
+      "bytes": 2704,
+      "lines": 71,
+      "binary": false
+    },
+    {
+      "path": "scripts/export_drat.py",
+      "bytes": 8128,
+      "lines": 231,
+      "binary": false
+    },
+    {
+      "path": "scripts/finalize_manifests.py",
+      "bytes": 9114,
+      "lines": 213,
+      "binary": false
+    },
+    {
+      "path": "scripts/generate_figures.py",
+      "bytes": 17799,
+      "lines": 425,
+      "binary": false
+    },
+    {
+      "path": "scripts/stamp_timestamps.py",
+      "bytes": 3198,
+      "lines": 90,
+      "binary": false
+    },
+    {
+      "path": "tests/test_qldf.py",
+      "bytes": 4620,
+      "lines": 134,
+      "binary": false
+    }
+  ]
+}

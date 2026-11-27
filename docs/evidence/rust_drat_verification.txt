@@ -1,0 +1,14 @@
+=== QLDF Safe Rust (#![forbid(unsafe_code)]) Differential Oracle & DRAT Checker ===
+[PASS] QLS(23) c=528 (Rust exact i128): all 24,334 inner products & card=528 exact
+[PASS] MCISQLS(7) genus-0 rational family t in {2,3,4,5,7,11,17,23} (Rust exact i128)
+[PASS] DRAT UNSAT verified (4952 steps): mcoqls_c32_z2x2x2.drat
+[PASS] DRAT UNSAT verified (484 steps): mcoqls_c32_z2xz2.drat
+[PASS] DRAT UNSAT verified (5386 steps): mcoqls_c32_z2xz4.drat
+[PASS] DRAT UNSAT verified (191 steps): mcoqls_c32_z3.drat
+[PASS] DRAT UNSAT verified (472 steps): mcoqls_c32_z4.drat
+[PASS] DRAT UNSAT verified (1009 steps): mcoqls_c32_z5.drat
+[PASS] DRAT UNSAT verified (1919 steps): mcoqls_c32_z6.drat
+[PASS] DRAT UNSAT verified (3176 steps): mcoqls_c32_z7.drat
+[PASS] DRAT UNSAT verified (5314 steps): mcoqls_c32_z8.drat
+DRAT certificates checked: 9
+ALL RUST EXACT CHECKS PASSED
