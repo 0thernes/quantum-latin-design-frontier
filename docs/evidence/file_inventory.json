@@ -1,7 +1,7 @@
 {
-  "file_count": 138,
-  "total_bytes": 2961499,
-  "total_lines": 67005,
+  "file_count": 134,
+  "total_bytes": 2959176,
+  "total_lines": 66985,
   "files": [
     {
       "path": ".editorconfig",
@@ -23,8 +23,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 567,
-      "lines": 43,
+      "bytes": 657,
+      "lines": 47,
       "binary": false
     },
     {
@@ -223,30 +223,6 @@
       "path": ".github/workflows/release.yml",
       "bytes": 1642,
       "lines": 50,
-      "binary": false
-    },
-    {
-      "path": ".hypothesis/.gitignore",
-      "bytes": 429,
-      "lines": 9,
-      "binary": false
-    },
-    {
-      "path": ".hypothesis/constants/3c4b6564f695498c",
-      "bytes": 806,
-      "lines": 4,
-      "binary": false
-    },
-    {
-      "path": ".hypothesis/constants/6d56298c362d940e",
-      "bytes": 748,
-      "lines": 4,
-      "binary": false
-    },
-    {
-      "path": ".hypothesis/constants/96eabf307f8680f8",
-      "bytes": 136,
-      "lines": 4,
       "binary": false
     },
     {
@@ -491,13 +467,13 @@
     },
     {
       "path": "docs/evidence/timestamps/MANIFEST.sha256.alice.ots",
-      "bytes": 272,
+      "bytes": 237,
       "lines": 0,
       "binary": true
     },
     {
       "path": "docs/evidence/timestamps/MANIFEST.sha256.bob.ots",
-      "bytes": 410,
+      "bytes": 445,
       "lines": 0,
       "binary": true
     },
@@ -665,8 +641,8 @@
     },
     {
       "path": "native/c/cbmc_harness.c",
-      "bytes": 3232,
-      "lines": 88,
+      "bytes": 3094,
+      "lines": 85,
       "binary": false
     },
     {
@@ -785,8 +761,8 @@
     },
     {
       "path": "scripts/audit_repo_consistency.py",
-      "bytes": 6992,
-      "lines": 200,
+      "bytes": 7011,
+      "lines": 201,
       "binary": false
     },
     {
@@ -809,8 +785,8 @@
     },
     {
       "path": "scripts/finalize_manifests.py",
-      "bytes": 9114,
-      "lines": 213,
+      "bytes": 8939,
+      "lines": 212,
       "binary": false
     },
     {

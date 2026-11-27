@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Repository Hardening Index & Table of Contents (`docs/HARDENING_INDEX.md`)
 
-Complete audited inventory of all **138 tracked repository artifacts** (**67,005 source lines**, **2,961,499 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
+Complete audited inventory of all **134 tracked repository artifacts** (**66,985 source lines**, **2,959,176 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
 
 ## Table of Contents by Verification Surface
 
@@ -21,7 +21,7 @@ Complete audited inventory of all **138 tracked repository artifacts** (**67,005
 | `.editorconfig` | text | 19 | 282 |
 | `.env.example` | text | 12 | 466 |
 | `.gitattributes` | text | 10 | 178 |
-| `.gitignore` | text | 43 | 567 |
+| `.gitignore` | text | 47 | 657 |
 | `AGENTS.md` | text | 39 | 3526 |
 | `CHANGELOG.md` | text | 15 | 2316 |
 | `CITATION.cff` | text | 25 | 1035 |
@@ -55,10 +55,6 @@ Complete audited inventory of all **138 tracked repository artifacts** (**67,005
 | `.github/ISSUE_TEMPLATE/math_finding.md` | text | 23 | 606 |
 | `.github/workflows/ci.yml` | text | 191 | 8128 |
 | `.github/workflows/release.yml` | text | 50 | 1642 |
-| `.hypothesis/.gitignore` | text | 9 | 429 |
-| `.hypothesis/constants/3c4b6564f695498c` | text | 4 | 806 |
-| `.hypothesis/constants/6d56298c362d940e` | text | 4 | 748 |
-| `.hypothesis/constants/96eabf307f8680f8` | text | 4 | 136 |
 | `blueprint/index.html` | text | 306 | 16169 |
 | `certificates/mcoqls_c32_z2x2x2.cnf` | text | 6274 | 89506 |
 | `certificates/mcoqls_c32_z2x2x2.drat` | text | 4952 | 87561 |
@@ -99,8 +95,8 @@ Complete audited inventory of all **138 tracked repository artifacts** (**67,005
 | `docs/evidence/comparator_6kernel.txt` | text | 54 | 4892 |
 | `docs/evidence/rust_drat_verification.txt` | text | 14 | 858 |
 | `docs/evidence/verify_axioms.txt` | text | 25 | 2390 |
-| `docs/evidence/timestamps/MANIFEST.sha256.alice.ots` | binary | — | 272 |
-| `docs/evidence/timestamps/MANIFEST.sha256.bob.ots` | binary | — | 410 |
+| `docs/evidence/timestamps/MANIFEST.sha256.alice.ots` | binary | — | 237 |
+| `docs/evidence/timestamps/MANIFEST.sha256.bob.ots` | binary | — | 445 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsq` | binary | — | 59 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsr` | binary | — | 5996 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsr.txt` | text | 19 | 507 |
@@ -128,7 +124,7 @@ Complete audited inventory of all **138 tracked repository artifacts** (**67,005
 | `lean/QLDF/SpectrumClosures.lean` | text | 1603 | 99189 |
 | `lean/QLDF/SpectrumHadamard.lean` | text | 1406 | 81896 |
 | `native/asm/qldf_dot.asm` | text | 133 | 3937 |
-| `native/c/cbmc_harness.c` | text | 88 | 3232 |
+| `native/c/cbmc_harness.c` | text | 85 | 3094 |
 | `native/c/fuzz_qldf_dot.c` | text | 79 | 2719 |
 | `native/c/moonlab_verify.c` | text | 176 | 7977 |
 | `native/c/qgtl_manifold.c` | text | 115 | 4587 |
@@ -148,11 +144,11 @@ Complete audited inventory of all **138 tracked repository artifacts** (**67,005
 | `paper/figures/fig4_mcoqls_obstructions.pdf` | binary | — | 31037 |
 | `python/qldf/__init__.py` | text | 5 | 185 |
 | `python/qldf/oracle.py` | text | 494 | 21598 |
-| `scripts/audit_repo_consistency.py` | text | 200 | 6992 |
+| `scripts/audit_repo_consistency.py` | text | 201 | 7011 |
 | `scripts/check_citations.py` | text | 116 | 4176 |
 | `scripts/check_readme_axioms.py` | text | 71 | 2704 |
 | `scripts/export_drat.py` | text | 231 | 8128 |
-| `scripts/finalize_manifests.py` | text | 213 | 9114 |
+| `scripts/finalize_manifests.py` | text | 212 | 8939 |
 | `scripts/generate_figures.py` | text | 425 | 17799 |
 | `scripts/stamp_timestamps.py` | text | 90 | 3198 |
 | `tests/test_qldf.py` | text | 134 | 4620 |

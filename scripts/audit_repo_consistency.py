@@ -26,6 +26,7 @@ SKIP_DIRS = {
     "__pycache__",
     ".pytest_cache",
     ".ruff_cache",
+    ".hypothesis",
     "qldf.egg-info",
 }
 BINARY_EXTS = {

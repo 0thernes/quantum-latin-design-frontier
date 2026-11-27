@@ -36,6 +36,10 @@ paper/build/
 *.synctex.gz
 *.toc
 
+# Local env secrets (never commit .env; explicitly keep .env.example)
+.env
+!.env.example
+
 # OS & editor junk
 .DS_Store
 Thumbs.db

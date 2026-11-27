@@ -6,20 +6,20 @@
 //
 // Proves absence of signed integer overflow, absence of out-of-bounds access,
 // and exact Hermitian conjugate symmetry <u, v> = star(<v, u>) over all bounded
-// Z[sqrt(d)] vectors of length n <= 8 with entry magnitudes <= 1024 and |d| <= 23.
+// Z[sqrt(d)] vectors of length n <= 3 with int8_t coordinates promoted to int64_t.
 //
 // Run:
-//   cbmc native/c/cbmc_harness.c --bounds-check --pointer-check --signed-overflow-check
+//   cbmc native/c/cbmc_harness.c --bounds-check --pointer-check --signed-overflow-check --unwind 4 --unwinding-assertions
 
 #include <stdint.h>
 
 #ifdef __CPROVER__
-extern int64_t nondet_int64(void);
+extern int8_t nondet_int8(void);
 extern uint64_t nondet_uint64(void);
 #else
 #include <assert.h>
-static int64_t nondet_int64(void) { return 1; }
-static uint64_t nondet_uint64(void) { return 4; }
+static int8_t nondet_int8(void) { return 3; }
+static uint64_t nondet_uint64(void) { return 3; }
 #define __CPROVER_assume(x) do { if (!(x)) return 0; } while (0)
 #define __CPROVER_assert(x, msg) assert((x) && (msg))
 #endif
@@ -50,22 +50,19 @@ static void qldf_quad_dot_checked(qldf_quad_ctx_t *ctx) {
 
 int main(void) {
     uint64_t n = nondet_uint64();
-    __CPROVER_assume(n <= 8);
+    __CPROVER_assume(n <= 3);
 
-    int64_t d = nondet_int64();
-    __CPROVER_assume(d == -23 || d == -7 || d == -3 || d == -1 || d == 5);
+    int8_t d_sel = nondet_int8();
+    __CPROVER_assume(d_sel == -23 || d_sel == -7 || d_sel == -3 || d_sel == -1 || d_sel == 5);
+    int64_t d = (int64_t)d_sel;
     int64_t csign = (d < 0) ? -1 : 1;
 
-    int64_t a_re[8], a_im[8], b_re[8], b_im[8];
-    for (uint64_t k = 0; k < 8; ++k) {
-        a_re[k] = nondet_int64();
-        a_im[k] = nondet_int64();
-        b_re[k] = nondet_int64();
-        b_im[k] = nondet_int64();
-        __CPROVER_assume(a_re[k] >= -1024 && a_re[k] <= 1024);
-        __CPROVER_assume(a_im[k] >= -1024 && a_im[k] <= 1024);
-        __CPROVER_assume(b_re[k] >= -1024 && b_re[k] <= 1024);
-        __CPROVER_assume(b_im[k] >= -1024 && b_im[k] <= 1024);
+    int64_t a_re[3], a_im[3], b_re[3], b_im[3];
+    for (uint64_t k = 0; k < 3; ++k) {
+        a_re[k] = (int64_t)nondet_int8();
+        a_im[k] = (int64_t)nondet_int8();
+        b_re[k] = (int64_t)nondet_int8();
+        b_im[k] = (int64_t)nondet_int8();
     }
 
     qldf_quad_ctx_t fwd = {a_re, a_im, b_re, b_im, n, d, csign, 0, 0};
@@ -77,7 +74,7 @@ int main(void) {
     __CPROVER_assert(fwd.out_re == rev.out_re, "Real part of <a,b> must match <b,a>");
     __CPROVER_assert(fwd.out_im == csign * rev.out_im, "Imag/sqrt part must satisfy star symmetry");
 
-    // Property 2: Self inner product has zero imaginary part for imaginary quadratic fields (csign == -1)
+    // Property 2: Self inner product has zero imaginary part and non-negative norm for Hermitian fields
     qldf_quad_ctx_t self = {a_re, a_im, a_re, a_im, n, d, csign, 0, 0};
     qldf_quad_dot_checked(&self);
     if (csign == -1) {

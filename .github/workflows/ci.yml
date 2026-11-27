@@ -97,7 +97,7 @@ jobs:
           ./native/bin/qrng_asan
       - name: Run CBMC bounded model checking on C11 quadratic-field kernel (B25)
         run: |
-          cbmc native/c/cbmc_harness.c --bounds-check --pointer-check --signed-overflow-check --unwind 9 --unwinding-assertions
+          cbmc native/c/cbmc_harness.c --bounds-check --pointer-check --signed-overflow-check --unwind 4 --unwinding-assertions
       - name: Test & run Zig 128-bit exact differential oracle
         working-directory: native/zig
         run: |

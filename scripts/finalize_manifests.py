@@ -26,6 +26,7 @@ SKIP_DIRS = {
     "__pycache__",
     ".pytest_cache",
     ".ruff_cache",
+    ".hypothesis",
     "qldf.egg-info",
 }
 BINARY_EXTS = {
@@ -180,19 +181,17 @@ def main() -> None:
         idx_lines.append(f"| `{item['path']}` | {kind} | {lstr} | {item['bytes']} |\n")
     write_lf(ROOT / "docs/HARDENING_INDEX.md", "".join(idx_lines))
 
-    # 5. Regenerate root MANIFEST.sha256 over all frozen proof, code, data, paper, and evidence files
+    # 5. Regenerate root MANIFEST.sha256 strictly over git-tracked files (never git-ignored caches!)
     print("[5/6] Regenerating root MANIFEST.sha256...")
-    manifest_paths: list[str] = []
-    for dp, dn, fn in os.walk(ROOT):
-        dn[:] = sorted(d for d in dn if d not in SKIP_DIRS)
-        for f in sorted(fn):
-            p = Path(dp) / f
-            rel = p.relative_to(ROOT).as_posix()
-            # Exclude MANIFEST.sha256 itself and timestamp receipts (which sign MANIFEST.sha256!)
-            if rel == "MANIFEST.sha256" or rel.startswith("docs/evidence/timestamps/"):
-                continue
-            manifest_paths.append(rel)
-    manifest_paths.sort()
+    tracked_raw = run_capture(["git", "ls-files"], ROOT)
+    manifest_paths = sorted(
+        rel
+        for rel in (line.strip() for line in tracked_raw.splitlines())
+        if rel
+        and rel != "MANIFEST.sha256"
+        and not rel.startswith("docs/evidence/timestamps/")
+        and (ROOT / rel).is_file()
+    )
     m_lines = [f"{sha256_file(ROOT / rel)}  {rel}\n" for rel in manifest_paths]
     write_lf(ROOT / "MANIFEST.sha256", "".join(m_lines))
     print(f"Wrote {len(manifest_paths)} SHA-256 digests to MANIFEST.sha256 and {len(data_targets)} to data/MANIFEST.sha256.")
