@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Repository Hardening Index & Table of Contents (`docs/HARDENING_INDEX.md`)
 
-Complete audited inventory of all **134 tracked repository artifacts** (**67,012 source lines**, **2,960,699 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
+Complete audited inventory of all **134 tracked repository artifacts** (**67,001 source lines**, **2,960,220 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
 
 ## Table of Contents by Verification Surface
 
@@ -53,7 +53,7 @@ Complete audited inventory of all **134 tracked repository artifacts** (**67,012
 | `.github/labels.tsv` | text | 17 | 1163 |
 | `.github/ISSUE_TEMPLATE/bug_report.md` | text | 19 | 335 |
 | `.github/ISSUE_TEMPLATE/math_finding.md` | text | 23 | 606 |
-| `.github/workflows/ci.yml` | text | 191 | 8141 |
+| `.github/workflows/ci.yml` | text | 191 | 8140 |
 | `.github/workflows/release.yml` | text | 50 | 1642 |
 | `blueprint/index.html` | text | 306 | 16169 |
 | `certificates/mcoqls_c32_z2x2x2.cnf` | text | 6274 | 89506 |
@@ -95,10 +95,10 @@ Complete audited inventory of all **134 tracked repository artifacts** (**67,012
 | `docs/evidence/comparator_6kernel.txt` | text | 54 | 4892 |
 | `docs/evidence/rust_drat_verification.txt` | text | 14 | 858 |
 | `docs/evidence/verify_axioms.txt` | text | 25 | 2390 |
-| `docs/evidence/timestamps/MANIFEST.sha256.alice.ots` | binary | — | 342 |
-| `docs/evidence/timestamps/MANIFEST.sha256.bob.ots` | binary | — | 445 |
+| `docs/evidence/timestamps/MANIFEST.sha256.alice.ots` | binary | — | 307 |
+| `docs/evidence/timestamps/MANIFEST.sha256.bob.ots` | binary | — | 340 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsq` | binary | — | 59 |
-| `docs/evidence/timestamps/MANIFEST.sha256.tsr` | binary | — | 5996 |
+| `docs/evidence/timestamps/MANIFEST.sha256.tsr` | binary | — | 5995 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsr.txt` | text | 19 | 507 |
 | `docs/media/social-preview.png` | binary | — | 87466 |
 | `docs/reviews/0001-internal-red-team-audit.md` | text | 31 | 4606 |
@@ -124,7 +124,7 @@ Complete audited inventory of all **134 tracked repository artifacts** (**67,012
 | `lean/QLDF/SpectrumClosures.lean` | text | 1603 | 99189 |
 | `lean/QLDF/SpectrumHadamard.lean` | text | 1406 | 81896 |
 | `native/asm/qldf_dot.asm` | text | 133 | 3937 |
-| `native/c/cbmc_harness.c` | text | 112 | 4499 |
+| `native/c/cbmc_harness.c` | text | 101 | 4162 |
 | `native/c/fuzz_qldf_dot.c` | text | 79 | 2719 |
 | `native/c/moonlab_verify.c` | text | 176 | 7977 |
 | `native/c/qgtl_manifold.c` | text | 115 | 4587 |
