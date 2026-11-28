@@ -1,9 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Alexander Stephen Donahue
 
-import Solution
-import NonVacuity
-import AdversarialTests
+module
+
+public import Solution
+public import NonVacuity
+public import AdversarialTests
 
 /-!
 # Axiom Audit (`VerifyAxioms.lean`)
