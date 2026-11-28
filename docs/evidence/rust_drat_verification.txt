@@ -1,6 +1,8 @@
 === QLDF Safe Rust (#![forbid(unsafe_code)]) Differential Oracle & DRAT Checker ===
 [PASS] QLS(23) c=528 (Rust exact i128): all 24,334 inner products & card=528 exact
 [PASS] MCISQLS(7) genus-0 rational family t in {2,3,4,5,7,11,17,23} (Rust exact i128)
+[PASS] MCISQLS(11) flat +-1/3 pure-rational crystal over Q (Rust exact i128)
+[PASS] MCOQLS C3.2 non-abelian Heis(F_3) witness (|G|=27, |<Gamma>|=729) (Rust exact)
 [PASS] DRAT UNSAT verified (4952 steps): mcoqls_c32_z2x2x2.drat
 [PASS] DRAT UNSAT verified (484 steps): mcoqls_c32_z2xz2.drat
 [PASS] DRAT UNSAT verified (5386 steps): mcoqls_c32_z2xz4.drat

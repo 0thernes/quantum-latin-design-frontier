@@ -8,11 +8,11 @@ readers, reviewers, and automated auditors can verify the exact trust boundary o
 
 ## Tier 1 — Machine-Checked in Lean 4.35.0 Across 6 Independent Kernels
 
-All 15 headline theorems in [`lean/Challenge.lean`](lean/Challenge.lean) / [`lean/Solution.lean`](lean/Solution.lean)
+All 17 headline theorems in [`lean/Challenge.lean`](lean/Challenge.lean) / [`lean/Solution.lean`](lean/Solution.lean)
 are verified with **zero `sorry`**, **zero `admit`**, **zero custom axioms**, **zero Mathlib**,
 and axioms strictly within `[propext, Classical.choice, Quot.sound]` across all 6 kernels
 (`lean`, `leanchecker --paranoid`, `lean4lean`, `nanoda_bin`, `con-leche`, `con-ron`), backed by
-7 constructive algebraic-field non-vacuity witnesses ([`lean/NonVacuity.lean`](lean/NonVacuity.lean))
+8 constructive algebraic-field non-vacuity witnesses ([`lean/NonVacuity.lean`](lean/NonVacuity.lean), now including the 4-step quadratic `StarField` tower `Q5baI = ℚ(√5, b, a, i)` for `D_5(11)`)
 and 3 adversarial sharpness/mutation-kill theorems ([`lean/AdversarialTests.lean`](lean/AdversarialTests.lean)):
 
 1. **Chain Link 1 — QLS Cardinality Spectrum (`arXiv:2607.19969v2`, Table 6):**
@@ -28,9 +28,11 @@ and 3 adversarial sharpness/mutation-kill theorems ([`lean/AdversarialTests.lean
    - `theorem_mcisqls_7_genus0_curve`: Exact genus-0 rational parameterization `(t(t-1), t-1, t(t+1)) / (2t² - t + 1)` over ANY `StarField K` for all real `t ∉ {0, ±1}` (discovered via Eshkol AD).
    - `theorem_mcisqls_8_complex`: First-ever `MCISQLS(n)` with `n ≡ 0 (mod 4)` (`n = 8` on `ℤ_8`, `(1/6)ℤ[i,√5,√6]`, `ℚ(√5, √6, i)` non-vacuity witness).
    - `theorem_mcisqls_9_golden`: Exact real Golden-Ratio `MCISQLS(9)` (`n ≡ 1 (mod 4)` on `ℤ_3 × ℤ_3`, `(1/6)ℤ[√5]`, `ℚ(√5)` non-vacuity witness).
+   - `theorem_mcisqls_11_flat`: First-ever primitive prime `MCISQLS(11)` (`n ≡ 3 (mod 4)`) with flat pure-rational `±1/3` entries over `ℚ = RatK` (`card = 66`, zero square roots, matrix-symmetric and `ℤ_11`-involution-symmetric).
    - `theorem_mcisqls_multiplicative_closure`: Universal parity-free closure `MCISQLS(n) × MCISQLS(m) × MCQLS(m) → MCISQLS(n · m)`.
-3. **Chain Link 3 — Exact `MCOQLS` Obstructions & Threshold Witnesses (`arXiv:2609.29070v1`):**
+3. **Chain Link 3 — Exact Abelian & Non-Abelian `MCOQLS` Frontiers (`arXiv:2609.29070v1`):**
    - `theorem_mcoqls_obstructions_and_witnesses`: Infinite obstruction on ALL even cyclic groups `ℤ_{2k}` (`k ≥ 1`), kernel-checked Construction 3.2 UNSAT on `ℤ_3, ℤ_2 × ℤ_2, ℤ_5`, and kernel-checked exact SAT witnesses on `𝔽_9 = ℤ_3 × ℤ_3` and `ℤ_11`.
+   - `theorem_mcoqls_nonabelian_frontier`: Universal two-sided FPF-automorphism theorem (`aut_isOrthomorphism_iff_fpf`), complete kernel-checked Construction 3.2 obstructions on ALL 7 non-abelian groups of order `≤ 12` (`S_3, D_4, Q_8, D_5, A_4, D_6, Dic_3`) plus the Frobenius group `F_21 = ℤ_7 ⋊ ℤ_3`, AND the first-ever non-abelian Construction 3.2 witness on the Heisenberg group `Heis(𝔽_3)` of order `27` with full-rank graph `|⟨Γ(θ)⟩| = 729 = 27²`.
 
 ## Tier 2 — SAT/DRAT Machine-Checkable Certificates (CaDiCaL 1.9.5 + Independent Safe Rust Verifier)
 
@@ -50,13 +52,14 @@ and 3 adversarial sharpness/mutation-kill theorems ([`lean/AdversarialTests.lean
   verification (`M8` unitarity `2.22 × 10⁻¹⁶`, `S(A) = S(B) = S(C) = 3.000000000000` bits).
 - **QRNG (`native/c/qrng_search.c`):** CHSH Bell witness (`S = 2.830830 > 2.0`) driving 10,000 adversarial
   mutations against `MCISQLS(7)` (`10,000 / 10,000` killed, `0` escapes).
-- **Exact Integer/Algebraic Polyglot Oracles:** x86-64 NASM Assembly + C11 (`5/5`), C++20 (`2/2`),
-  Zig 128-bit (`3/3`), and Safe Rust (`4/4` unit tests + exact oracle + DRAT checker).
+- **Exact Integer/Algebraic Polyglot Oracles:** x86-64 NASM Assembly + C11 (`7/7`, including `MCISQLS(11)` & `Heis(𝔽_3)`), C++20 (`2/2`),
+  Zig 128-bit (`5/5` + unit tests), and Safe Rust (`5/5` unit tests + exact `i128`/Heis(𝔽_3) oracle + DRAT checker).
 - **80-digit `mpmath` / SymPy check for `D_5(11)` and `D_5(20)`:** Confirms concrete `ℂ` solutions with
-  unimodular residual `< 10⁻⁵⁰`.
+  unimodular residual `< 10⁻⁵⁰` (`D_5(11)` also constructively inhabited in Lean via `NonVacuity.nonvacuity_d5_card_11`).
 
 ## Tier 4 — Explicitly Unclaimed / Open Questions
 
 - **0 / 1,900** Mega-Atlas grand open problems are claimed retired (`docs/MEGA_ATLAS_CROSSWALK.md`).
-- Primitive prime `MCISQLS(p)` crystals for `p ≥ 11` (outside multiplicative closure of `{7, 8, 9, 4k+2}`) remain open.
-- Non-abelian finite groups for `MCOQLS` Construction 3.2 remain open for future study.
+- Primitive prime `MCISQLS(p)` crystals for `p ≥ 13` (outside multiplicative closure of `{7, 8, 9, 11, 4k+2}`) remain open.
+- Concrete Lean `NonVacuity` algebraic tower for `D_5(20)` remains open (`D_5(11)` is closed in `v1.1.0`).
+- Non-abelian finite groups for `MCOQLS` Construction 3.2 at intermediate orders `14 ≤ |G| ≤ 26` remain open (all orders `≤ 12` and `F_21` are proved UNSAT, and `Heis(𝔽_3)` of order `27` is proved SAT in `v1.1.0`).

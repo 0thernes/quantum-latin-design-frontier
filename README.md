@@ -9,7 +9,7 @@
 [![Build Standard v1.2.0](https://img.shields.io/badge/Build_Standard-v1.2.0-0EA5E9.svg)](repo.yaml)
 [![Interactive Blueprint](https://img.shields.io/badge/Blueprint-Live_WCAG_AA-8B5CF6.svg)](https://0thernes.github.io/quantum-latin-design-frontier/blueprint/)
 
-> **Machine-verified resolution of three linked 2026 open frontiers in Quantum Combinatorial Design Theory:** complete closure of all 101 remaining Table 6 QLS cardinality cases (`arXiv:2607.19969v2`), parity-free `MCISQLS(n)` crystals & Eshkol-discovered genus-0 Fubini–Study manifold (`arXiv:2609.24653v1`), and exact `MCOQLS` Construction 3.2 obstruction horizon & threshold witnesses (`arXiv:2609.29070v1`).
+> **Machine-verified resolution of three linked 2026 open frontiers in Quantum Combinatorial Design Theory (`v1.1.0`):** complete closure of all 101 remaining Table 6 QLS cardinality cases + constructive `D_5(11)` tower (`arXiv:2607.19969v2`), parity-free `MCISQLS(n)` crystals (`n = 7, 8, 9, 11`) & Eshkol-discovered genus-0 Fubini–Study manifold (`arXiv:2609.24653v1`), and exact abelian + non-abelian `MCOQLS` Construction 3.2 obstruction horizons & witnesses including `𝔽_9`, `ℤ_11`, and `Heis(𝔽_3)` (`arXiv:2609.29070v1`).
 
 ![Quantum Latin Design Frontier Summary Banner](docs/media/social-preview.png)
 
@@ -21,15 +21,15 @@
 
 | Chain Link | Upstream 2026 Frontier | Resolution & Novel Discovery | Verification Tier |
 | --- | --- | --- | --- |
-| **Link 1** | `arXiv:2607.19969v2` Table 6 (Zhang–Lv–Cao) + `arXiv:2608.12607v1` (Das–Kumar) | **All `101 / 101` open QLS cardinality cases closed** (`v=7`: 19/19, `v=9`: 13/13, `v=11`: 68/68, `v=23`: 1/1 via `B_23` `c=528`), establishing `Spec(QLS(v)) = [v, v²] \ {v + 1}` for **every** `v ≥ 6`. | **Tier 1** (Lean 4.35.0 6-kernel) + **Tier 3** (NASM/C11/C++20/Zig/Rust/SymPy/80-digit mpmath) |
-| **Link 2** | `arXiv:2609.24653v1` (Zhang–Cao `n ≡ 2 mod 4` barrier for `MCISQLS(n)`) | **Barrier broken across ALL residue classes mod 4:** exact crystals at `n=7` (`ℚ`), `n=8` (`(1/6)ℤ[i,√5,√6]`, 9-qubit 1-uniform `S(A)=S(B)=S(C)=3` bits), `n=9` (`(1/6)ℤ[√5]` on `ℤ_3×ℤ_3`), universal parity-free multiplicative closure, AND **Eshkol AD discovery** that `MCISQLS(7)` is a **genus-0 rational curve** `(t(t-1), t-1, t(t+1))/(2t²-t+1)` with exact Fubini–Study metric `g_tt(t) = 4/(2t²-t+1)²`, Berry connection `A_t ≡ 0`, and projective geodesic arc length `L = 4π/√7`. | **Tier 1** (Lean 4.35.0 6-kernel) + **Tier 3** (Eshkol AD, Moonlab 9-qubit, QGTL, QRNG CHSH, NASM/C11/C++20/Zig/Rust/SymPy/100-digit mpmath) |
-| **Link 3** | `arXiv:2609.29070v1` (Lv–Zhang–Cao `MCOQLS` Construction 3.2) | **Exact obstruction horizon & minimal threshold:** infinite `ℤ_{2k}` UNSAT theorem, exhaustive UNSAT across ALL 9 finite abelian groups of order `3..8` (`ℤ_3..ℤ_2³`, 22,903 DRAT proof steps verified), and optimal kernel-checked SAT witnesses on `𝔽_9 = ℤ_3×ℤ_3` (`|⟨Γ⟩|=81`) and `ℤ_11` (`|⟨Γ⟩|=121`). | **Tier 1** (Lean 4.35.0 6-kernel for `ℤ_{2k}, ℤ_3, ℤ_2², ℤ_5, 𝔽_9, ℤ_11`) + **Tier 2** (CaDiCaL 1.9.5 + Safe Rust DRAT for all 9 groups of order `3..8`) |
+| **Link 1** | `arXiv:2607.19969v2` Table 6 (Zhang–Lv–Cao) + `arXiv:2608.12607v1` (Das–Kumar) | **All `101 / 101` open QLS cardinality cases closed** (`v=7`: 19/19, `v=9`: 13/13, `v=11`: 68/68, `v=23`: 1/1 via `B_23` `c=528`), establishing `Spec(QLS(v)) = [v, v²] \ {v + 1}` for **every** `v ≥ 6`, plus constructive 4-step quadratic Lean `StarField` tower `Q5baI = ℚ(√5, b, a, i)` witnessing `D_5(11)`. | **Tier 1** (Lean 4.35.0 6-kernel) + **Tier 3** (NASM/C11/C++20/Zig/Rust/SymPy/80-digit mpmath) |
+| **Link 2** | `arXiv:2609.24653v1` (Zhang–Cao `n ≡ 2 mod 4` barrier for `MCISQLS(n)`) | **Barrier broken across ALL residue classes mod 4:** exact crystals at `n=7` (`ℚ`), `n=8` (`(1/6)ℤ[i,√5,√6]`, 9-qubit 1-uniform `S(A)=S(B)=S(C)=3` bits), `n=9` (`(1/6)ℤ[√5]` on `ℤ_3×ℤ_3`), **flat pure-rational `±1/3` primitive prime `MCISQLS(11)` over `ℚ`** (`card=66`), universal parity-free multiplicative closure, AND **Eshkol AD discovery** that `MCISQLS(7)` is a **genus-0 rational curve** `(t(t-1), t-1, t(t+1))/(2t²-t+1)` with exact Fubini–Study metric `g_tt(t) = 4/(2t²-t+1)²`, Berry connection `A_t ≡ 0`, and projective geodesic arc length `L = 4π/√7`. | **Tier 1** (Lean 4.35.0 6-kernel) + **Tier 3** (Eshkol AD, Moonlab 9-qubit, QGTL, QRNG CHSH, NASM/C11/C++20/Zig/Rust/SymPy/100-digit mpmath) |
+| **Link 3** | `arXiv:2609.29070v1` (Lv–Zhang–Cao `MCOQLS` Construction 3.2) | **Exact abelian & non-abelian obstruction horizons & witnesses:** infinite `ℤ_{2k}` UNSAT, exhaustive UNSAT across ALL 9 finite abelian groups of order `3..8` (`22,903` DRAT steps), universal two-sided FPF-automorphism theorem, complete kernel-checked UNSAT across ALL 7 non-abelian groups of order `≤ 12` (`S_3, D_4, Q_8, D_5, A_4, D_6, Dic_3`) plus `F_21`, optimal abelian witnesses on `𝔽_9` (`|⟨Γ⟩|=81`) and `ℤ_11` (`|⟨Γ⟩|=121`), AND **first-ever non-abelian Construction 3.2 witness on `Heis(𝔽_3)`** (`|G|=27`, `|⟨Γ⟩|=729`). | **Tier 1** (Lean 4.35.0 6-kernel for `ℤ_{2k}, ℤ_3, ℤ_2², ℤ_5, 𝔽_9, ℤ_11`, all 7 non-abelian `≤ 12`, `F_21`, `Heis(𝔽_3)`) + **Tier 2** (CaDiCaL 1.9.5 + Safe Rust DRAT for all 9 abelian groups of order `3..8`) |
 
 ---
 
 ## Verbatim Lean 4.35.0 Axiom Audit (`VerifyAxioms.lean`)
 
-Every single one of the **15 headline theorems**, **7 constructive algebraic-field non-vacuity witnesses**, and **3 adversarial sharpness/mutation-kill theorems** depends **strictly** on Lean's three standard foundational axioms (`[propext, Classical.choice, Quot.sound]`), with **zero `sorryAx`**, **zero `Lean.ofReduceBool`**, **zero custom axioms**, and **zero Mathlib**:
+Every single one of the **17 headline theorems**, **8 constructive algebraic-field non-vacuity witnesses**, and **3 adversarial sharpness/mutation-kill theorems** (**28 audited declarations**) depends **strictly** on Lean's three standard foundational axioms (`[propext, Classical.choice, Quot.sound]`), with **zero `sorryAx`**, **zero `Lean.ofReduceBool`**, **zero custom axioms**, and **zero Mathlib**:
 
 ```text
 'Solution.theorem_qls23_card_528' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -47,9 +47,12 @@ Every single one of the **15 headline theorems**, **7 constructive algebraic-fie
 'Solution.theorem_mcisqls_9_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Solution.theorem_mcisqls_multiplicative_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Solution.theorem_mcoqls_obstructions_and_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.theorem_mcisqls_11_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.theorem_mcoqls_nonabelian_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonVacuity.nonvacuity_qls23_card_528' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonVacuity.nonvacuity_qls7_card_41' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonVacuity.nonvacuity_qls7_card_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonVacuity.nonvacuity_d5_card_11' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonVacuity.nonvacuity_mcisqls_7_ratK' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonVacuity.nonvacuity_mcisqls_8_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonVacuity.nonvacuity_mcisqls_9_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -65,15 +68,15 @@ Every single one of the **15 headline theorems**, **7 constructive algebraic-fie
 Running Lean paranoid kernel on solution
 Lean paranoid kernel accepts the solution
 Running lean4lean kernel on solution
-checked 4257 declarations
+checked 4677 declarations
 lean4lean kernel accepts the solution
 Running nanoda kernel on solution
 nanoda kernel accepts the solution
 Running con-leche kernel on solution
-con-leche: accepted 4260 declarations (--verified)
+con-leche: accepted 4680 declarations (--verified)
 con-leche kernel accepts the solution
 Running con-ron kernel on solution
-con-ron: accepted 4260 declarations (--verified)
+con-ron: accepted 4680 declarations (--verified)
 con-ron kernel accepts the solution
 Running Lean default kernel on solution
 Lean default kernel accepts the solution
@@ -82,22 +85,22 @@ Your solution is okay!
 
 ### Independent Polyglot, Tsotchke & DRAT Verification Summary
 
-- **Safe Rust (`#![forbid(unsafe_code)]`, `native/rust/`):** `4/4` unit tests + exact `i128` oracle + **9/9 CaDiCaL DRAT UNSAT proofs verified** (`22,903` total RUP/RAT steps across `ℤ_3, ℤ_4, ℤ_2×ℤ_2, ℤ_5, ℤ_6, ℤ_7, ℤ_8, ℤ_2×ℤ_4, ℤ_2³`).
+- **Safe Rust (`#![forbid(unsafe_code)]`, `native/rust/`):** `5/5` unit tests + exact `i128` (`QLS(23)`, `MCISQLS(7)`, `MCISQLS(11)`) & `Heis(𝔽_3)` oracle + **9/9 CaDiCaL DRAT UNSAT proofs verified** (`22,903` total RUP/RAT steps across `ℤ_3, ℤ_4, ℤ_2×ℤ_2, ℤ_5, ℤ_6, ℤ_7, ℤ_8, ℤ_2×ℤ_4, ℤ_2³`).
 - **Eshkol v1.3.6-evolve (`eshkol/mcisqls7_manifold.esk`):** Exact dual-number forward-mode AD (`|d/dt norm| ≤ 1.5e-16`, `|d/dt orth| ≤ 6.9e-18`), discovering the genus-0 rational parameterization.
 - **Moonlab (`native/c/moonlab_verify.c`, `libquantumsim`):** Literal 9-qubit `MCISQLS(8)` statevector (`M8` unitarity `2.22e-16`, `S(A) = S(B) = S(C) = 3.000000000000` bits).
 - **QGTL (`native/c/qgtl_manifold.c`):** Fubini–Study metric `max |g_tt - 4/(2t²-t+1)²| = 1.78e-15`, Berry `3.33e-16`, geodesic arc length `4π/√7` (`err = 2.03e-12`).
 - **QRNG (`native/c/qrng_search.c`):** CHSH Bell witness `S = 2.830830 > 2.0` + `10,000 / 10,000` adversarial mutation kills (`0` escapes).
-- **x86-64 NASM Assembly + C11 (`native/asm/`, `native/c/qldf_verify.c`):** `5/5` exact quadratic-ring & `i64` checks passed.
+- **x86-64 NASM Assembly + C11 (`native/asm/`, `native/c/qldf_verify.c`):** `7/7` exact quadratic-ring, `MCISQLS(11)`, `Heis(𝔽_3)`, & `i64` checks passed.
 - **C++20 (`native/cpp/qldf_verify.cpp`):** `2/2` exact `Ring8` `ℤ[i,√5,√6]` & Pythagorean Gaussian `ℤ[i]` checks passed.
-- **Zig 128-bit (`native/zig/`):** `3/3` exact checks + unit tests passed.
-- **Python SymPy / `Fraction` / 100-digit `mpmath` (`python/qldf/oracle.py` & `tests/`):** `10/10` pytest/Hypothesis tests passed (`D_5(20)` err `1.05e-81`, `4π/√7` 100-digit quadrature err `0.0`).
+- **Zig 128-bit (`native/zig/`):** `5/5` exact checks (incl. `MCISQLS(11)` & `Heis(𝔽_3)`) + unit tests passed.
+- **Python SymPy / `Fraction` / 100-digit `mpmath` (`python/qldf/oracle.py` & `tests/`):** `13/13` pytest/Hypothesis tests passed (`D_5(20)` err `1.05e-81`, `4π/√7` 100-digit quadrature err `0.0`, `90/90` `MCISQLS(11)` sign-flip mutants killed).
 
 ---
 
 ## Quickstart (Clean Clone)
 
 ```bash
-# 1. Verify all 15 headline theorems across all 6 Lean 4.35.0 kernels (zero Mathlib)
+# 1. Verify all 17 headline theorems across all 6 Lean 4.35.0 kernels (zero Mathlib)
 cd lean
 lake build --wfail
 lake env lean VerifyAxioms.lean
@@ -153,10 +156,11 @@ sha256sum -c MANIFEST.sha256 && sha256sum -c data/MANIFEST.sha256
 | [`python/`](python/), [`scripts/`](scripts/), [`tests/`](tests/), [`examples/`](examples/) | Independent SymPy/100-digit mpmath oracle, DRAT exporter, figure generator, citation/axiom/timestamp auditors, pytest/Hypothesis suite |
 | [`paper/`](paper/) & [`dist/`](dist/) | AMS-LaTeX zero-overfull manuscript (`main.tex`, `references.bib`, vector PDF figures), frozen release PDF, and standalone arXiv tarball |
 | [`blueprint/`](blueprint/) | Interactive WCAG AA theorem dependency graph & genus-0 QGTL Fubini–Study explorer (GitHub Pages) |
+| [`submission/`](submission/) | Ready-to-upload Zenodo (`zenodo.json`), ORCID (`orcid_work.bib`, `orcid_work.json`), clean-room Palomar bundle (`palomar_bundle.tar.gz`), and `SUBMISSION_CHECKLIST.md` |
 | [`docs/`](docs/) | `architecture.md`, `STATEMENT_FIDELITY.md`, `MEGA_ATLAS_CROSSWALK.md`, `threat-model.md`, `faq.md`, `glossary.md`, `configuration.md`, `operations.md`, `run-log.md`, `adr/`, `reviews/`, verbatim `evidence/` logs, and 3-cycle `HARDENING_INDEX.md` / `HARDENING_LOG.md` |
 
 ## Maintenance Status & Citation
 
-- **Status:** Active (`v1.0.0`, frozen verified release). See [`ROADMAP.md`](ROADMAP.md) and [`ERRATA.md`](ERRATA.md).
+- **Status:** Active (`v1.1.0`, frozen verified release). See [`ROADMAP.md`](ROADMAP.md) and [`ERRATA.md`](ERRATA.md).
 - **Citation:** See [`CITATION.cff`](CITATION.cff).
 - **Licenses:** Source code & Lean proofs **Apache-2.0** ([`LICENSE`](LICENSE)); manuscript, figures, blueprint & documentation **CC-BY-4.0** ([`LICENSE-PAPER`](LICENSE-PAPER)).

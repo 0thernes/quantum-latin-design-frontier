@@ -15,6 +15,8 @@ from qldf.oracle import (
     run_all_checks,
     verify_mcisqls7_genus0_and_qgtl,
     verify_mcisqls8_and_mcisqls9,
+    verify_mcisqls11_flat_rational,
+    verify_mcoqls_nonabelian_frontier,
     verify_mcoqls_witnesses,
     verify_punctured_d5_and_table6,
     verify_qls7_hadamards,
@@ -66,6 +68,56 @@ def test_mcoqls_witnesses_f9_z11() -> None:
     res = verify_mcoqls_witnesses()
     assert res["f9_graph_span"] == 81
     assert res["z11_graph_span"] == 121
+
+
+def test_mcisqls11_flat_rational_exact() -> None:
+    res = verify_mcisqls11_flat_rational()
+    assert res["order"] == 11
+    assert res["cardinality"] == 66
+    assert res["flat_modulus"] == "1/3"
+    assert res["matrix_symmetric"] is True
+    assert res["exact"] is True
+
+
+def test_mcoqls_nonabelian_frontier_heis3() -> None:
+    res = verify_mcoqls_nonabelian_frontier()
+    assert res["witness_group"] == "Heis(F_3)"
+    assert res["witness_order"] == 27
+    assert res["witness_nonabelian"] is True
+    assert res["heis3_graph_span"] == 729
+    assert len(res["obstructed_nonabelian_groups"]) == 8
+
+
+def test_adversarial_mutation_kills_mcisqls11() -> None:
+    """Negative test: flipping ANY single +-1/3 sign in M11 breaks ONB (90/90 mutants killed)."""
+    m11 = [
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 1, 1, 1, -1, 1, 1, -1, -1, 1],
+        [0, 1, 0, -1, 1, 1, -1, 1, -1, 1, 1],
+        [0, 1, -1, 0, -1, -1, 1, 1, 1, 1, 1],
+        [0, 1, 1, -1, 0, 1, 1, 1, 1, -1, -1],
+        [0, -1, 1, -1, 1, 0, 1, -1, 1, 1, 1],
+        [0, 1, -1, 1, 1, 1, 0, -1, 1, -1, 1],
+        [0, 1, 1, 1, 1, -1, -1, 0, 1, 1, -1],
+        [0, -1, -1, 1, 1, 1, 1, 1, 0, 1, -1],
+        [0, -1, 1, 1, -1, 1, -1, 1, 1, 0, 1],
+        [0, 1, 1, 1, -1, 1, 1, -1, -1, 1, 0],
+    ]
+    mutants = 0
+    for r in range(1, 11):
+        for c in range(1, 11):
+            if m11[r][c] == 0:
+                continue
+            mutants += 1
+            mut = [row[:] for row in m11]
+            mut[r][c] = -mut[r][c]
+            still_orth = all(
+                sum(mut[i][k] * mut[j][k] for k in range(11)) == (9 if i == j else 0)
+                for i in range(1, 11)
+                for j in range(1, 11)
+            )
+            assert not still_orth, f"M11 mutant at ({r},{c}) escaped!"
+    assert mutants == 90
 
 
 @given(

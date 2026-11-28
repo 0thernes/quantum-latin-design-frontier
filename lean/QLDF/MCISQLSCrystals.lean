@@ -1677,6 +1677,140 @@ theorem mcisqls_9_golden {K : Type} [StarField K] (s5 : K)
 
 end Crystal9
 
+/-! ### Crystal 4: `MCISQLS(11)` Flat Pure-Rational `±1/3` Crystal over `ℚ` (`n = 11 ≡ 3 mod 4`!) -/
+
+section Crystal11
+
+/-- 3-symbol flat alphabet `{0, +1, -1}` for `3 * M11`. -/
+inductive M11Sym where
+  | z | p | n
+deriving DecidableEq
+
+/-- Exact `11 × 11` flat `{-1, 0, +1}` table for `3 * M11` on `ℤ_11`
+    (`QR_11`-covariant, `ℤ_11`-involution-symmetric, and matrix-symmetric). -/
+def m11Code : Fin 11 → Fin 11 → M11Sym
+  | ⟨1, _⟩, ⟨2, _⟩ => .p | ⟨1, _⟩, ⟨3, _⟩ => .p | ⟨1, _⟩, ⟨4, _⟩ => .p | ⟨1, _⟩, ⟨5, _⟩ => .n
+  | ⟨1, _⟩, ⟨6, _⟩ => .p | ⟨1, _⟩, ⟨7, _⟩ => .p | ⟨1, _⟩, ⟨8, _⟩ => .n | ⟨1, _⟩, ⟨9, _⟩ => .n | ⟨1, _⟩, ⟨10, _⟩ => .p
+  | ⟨2, _⟩, ⟨1, _⟩ => .p | ⟨2, _⟩, ⟨3, _⟩ => .n | ⟨2, _⟩, ⟨4, _⟩ => .p | ⟨2, _⟩, ⟨5, _⟩ => .p
+  | ⟨2, _⟩, ⟨6, _⟩ => .n | ⟨2, _⟩, ⟨7, _⟩ => .p | ⟨2, _⟩, ⟨8, _⟩ => .n | ⟨2, _⟩, ⟨9, _⟩ => .p | ⟨2, _⟩, ⟨10, _⟩ => .p
+  | ⟨3, _⟩, ⟨1, _⟩ => .p | ⟨3, _⟩, ⟨2, _⟩ => .n | ⟨3, _⟩, ⟨4, _⟩ => .n | ⟨3, _⟩, ⟨5, _⟩ => .n
+  | ⟨3, _⟩, ⟨6, _⟩ => .p | ⟨3, _⟩, ⟨7, _⟩ => .p | ⟨3, _⟩, ⟨8, _⟩ => .p | ⟨3, _⟩, ⟨9, _⟩ => .p | ⟨3, _⟩, ⟨10, _⟩ => .p
+  | ⟨4, _⟩, ⟨1, _⟩ => .p | ⟨4, _⟩, ⟨2, _⟩ => .p | ⟨4, _⟩, ⟨3, _⟩ => .n | ⟨4, _⟩, ⟨5, _⟩ => .p
+  | ⟨4, _⟩, ⟨6, _⟩ => .p | ⟨4, _⟩, ⟨7, _⟩ => .p | ⟨4, _⟩, ⟨8, _⟩ => .p | ⟨4, _⟩, ⟨9, _⟩ => .n | ⟨4, _⟩, ⟨10, _⟩ => .n
+  | ⟨5, _⟩, ⟨1, _⟩ => .n | ⟨5, _⟩, ⟨2, _⟩ => .p | ⟨5, _⟩, ⟨3, _⟩ => .n | ⟨5, _⟩, ⟨4, _⟩ => .p
+  | ⟨5, _⟩, ⟨6, _⟩ => .p | ⟨5, _⟩, ⟨7, _⟩ => .n | ⟨5, _⟩, ⟨8, _⟩ => .p | ⟨5, _⟩, ⟨9, _⟩ => .p | ⟨5, _⟩, ⟨10, _⟩ => .p
+  | ⟨6, _⟩, ⟨1, _⟩ => .p | ⟨6, _⟩, ⟨2, _⟩ => .n | ⟨6, _⟩, ⟨3, _⟩ => .p | ⟨6, _⟩, ⟨4, _⟩ => .p
+  | ⟨6, _⟩, ⟨5, _⟩ => .p | ⟨6, _⟩, ⟨7, _⟩ => .n | ⟨6, _⟩, ⟨8, _⟩ => .p | ⟨6, _⟩, ⟨9, _⟩ => .n | ⟨6, _⟩, ⟨10, _⟩ => .p
+  | ⟨7, _⟩, ⟨1, _⟩ => .p | ⟨7, _⟩, ⟨2, _⟩ => .p | ⟨7, _⟩, ⟨3, _⟩ => .p | ⟨7, _⟩, ⟨4, _⟩ => .p
+  | ⟨7, _⟩, ⟨5, _⟩ => .n | ⟨7, _⟩, ⟨6, _⟩ => .n | ⟨7, _⟩, ⟨8, _⟩ => .p | ⟨7, _⟩, ⟨9, _⟩ => .p | ⟨7, _⟩, ⟨10, _⟩ => .n
+  | ⟨8, _⟩, ⟨1, _⟩ => .n | ⟨8, _⟩, ⟨2, _⟩ => .n | ⟨8, _⟩, ⟨3, _⟩ => .p | ⟨8, _⟩, ⟨4, _⟩ => .p
+  | ⟨8, _⟩, ⟨5, _⟩ => .p | ⟨8, _⟩, ⟨6, _⟩ => .p | ⟨8, _⟩, ⟨7, _⟩ => .p | ⟨8, _⟩, ⟨9, _⟩ => .p | ⟨8, _⟩, ⟨10, _⟩ => .n
+  | ⟨9, _⟩, ⟨1, _⟩ => .n | ⟨9, _⟩, ⟨2, _⟩ => .p | ⟨9, _⟩, ⟨3, _⟩ => .p | ⟨9, _⟩, ⟨4, _⟩ => .n
+  | ⟨9, _⟩, ⟨5, _⟩ => .p | ⟨9, _⟩, ⟨6, _⟩ => .n | ⟨9, _⟩, ⟨7, _⟩ => .p | ⟨9, _⟩, ⟨8, _⟩ => .p | ⟨9, _⟩, ⟨10, _⟩ => .p
+  | ⟨10, _⟩, ⟨1, _⟩ => .p | ⟨10, _⟩, ⟨2, _⟩ => .p | ⟨10, _⟩, ⟨3, _⟩ => .p | ⟨10, _⟩, ⟨4, _⟩ => .n
+  | ⟨10, _⟩, ⟨5, _⟩ => .p | ⟨10, _⟩, ⟨6, _⟩ => .p | ⟨10, _⟩, ⟨7, _⟩ => .n | ⟨10, _⟩, ⟨8, _⟩ => .n | ⟨10, _⟩, ⟨9, _⟩ => .p
+  | _, _ => .z
+
+def m11ToInt : M11Sym → Int
+  | .z => 0
+  | .p => 1
+  | .n => -1
+
+def intFinSum : (n : Nat) → (Fin n → Int) → Int
+  | 0, _ => 0
+  | n + 1, f => intFinSum n (fun i => f ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩) + f ⟨n, Nat.lt_succ_self n⟩
+
+theorem ofIntK_finSum {K : Type} [StarRing K] : ∀ (n : Nat) (f : Fin n → Int),
+    ofIntK (K := K) (intFinSum n f) = finSum n (fun i => ofIntK (f i))
+  | 0, _ => rfl
+  | n + 1, f => by
+      simp only [intFinSum, finSum, ofIntK_add]
+      rw [ofIntK_finSum n]
+
+def m11Inner (a1 a2 : Fin 11) : Int :=
+  intFinSum 11 (fun b => m11ToInt (m11Code a1 b) * m11ToInt (m11Code a2 b))
+
+theorem m11_orth_int : ∀ a1 a2 : Fin 11, a1.val ≠ 0 → a2.val ≠ 0 →
+    m11Inner a1 a2 = if a1 = a2 then 9 else 0 := by decide
+
+theorem m11_inv_int : ∀ a b : Fin 11, a.val ≠ 0 →
+    m11Code ((FinAbGroup.cyclic 11 (by decide)).neg a)
+            ((FinAbGroup.cyclic 11 (by decide)).sub b a) = m11Code a b := by decide
+
+theorem m11_nz_int : ∀ a b : Fin 11, a.val ≠ 0 → b.val ≠ 0 → a ≠ b →
+    m11Code a b = .p ∨ m11Code a b = .n := by decide
+
+/-- The exact flat pure-rational `±1/3` generator matrix `M11` on `ℤ_11`. -/
+def matM11 {K : Type} [StarField K] : Fin 11 → Fin 11 → K :=
+  fun a b => StarField.inv (ofNatK 3) * ofIntK (m11ToInt (m11Code a b))
+
+/-- **CRYSTAL 4 (FLAT PURE-RATIONAL `±1/3` PRIMITIVE PRIME `MCISQLS(11)` ON `ℤ_11`, `n = 11 ≡ 3 mod 4`!):**
+    Over ANY star-field `K` with `3 ≠ 0`, `groupTensor (cyclic 11) matM11` is a literal
+    `MCISQLS(11)` of maximal cardinality `66` with ZERO irrational entries! -/
+theorem mcisqls_11_flat {K : Type} [StarField K] (h3 : ofNatK (K := K) 3 ≠ 0) :
+    IsMCISQLS (groupTensor (FinAbGroup.cyclic 11 (by decide)) (matM11 (K := K))) := by
+  have h9 : ofNatK (K := K) 9 = ofNatK 3 * ofNatK 3 := ofNatK_mul 3 3
+  have hinv3 : StarField.inv (ofNatK (K := K) 3) ≠ 0 := inv_ne_zero_k h3
+  have hstar3 : StarRing.star (StarField.inv (ofNatK (K := K) 3)) = StarField.inv (ofNatK 3) := by
+    rw [StarField.star_inv, star_ofNatK]
+  apply groupTensor_isMCISQLS (by decide)
+  · intro a
+    have h : m11Code a (FinAbGroup.cyclic 11 (by decide)).zero = .z := by revert a; decide
+    simp only [matM11, h, m11ToInt]; change StarField.inv (ofNatK 3) * 0 = 0; exact mul_zero_k _
+  · intro a
+    have h : m11Code a a = .z := by revert a; decide
+    simp only [matM11, h, m11ToInt]; change StarField.inv (ofNatK 3) * 0 = 0; exact mul_zero_k _
+  · intro a1 a2 h1 h2
+    have hv1 : a1.val ≠ 0 := fun h => h1 (Fin.ext h)
+    have hv2 : a2.val ≠ 0 := fun h => h2 (Fin.ext h)
+    have hsum_eval : finSum 11 (fun b => StarRing.star (ofIntK (K := K) (m11ToInt (m11Code a1 b))) *
+        ofIntK (m11ToInt (m11Code a2 b))) = ofIntK (m11Inner a1 a2) := by
+      rw [m11Inner, ofIntK_finSum]
+      apply finSum_congr; intro b
+      rw [star_ofIntK, ofIntK_mul]
+    calc finSum 11 (fun b => StarRing.star (matM11 (K := K) a1 b) * matM11 a2 b)
+        = (StarField.inv (ofNatK 3) * StarField.inv (ofNatK 3)) *
+          finSum 11 (fun b => StarRing.star (ofIntK (K := K) (m11ToInt (m11Code a1 b))) *
+                              ofIntK (m11ToInt (m11Code a2 b))) := by
+            rw [← finSum_mul_left]
+            apply finSum_congr; intro b
+            simp only [matM11]
+            rw [StarRing.star_mul, hstar3, mul_four_swap]
+      _ = (StarField.inv (ofNatK 3) * StarField.inv (ofNatK 3)) * ofIntK (m11Inner a1 a2) := by
+            rw [hsum_eval]
+      _ = if a1 = a2 then 1 else 0 := by
+            rw [m11_orth_int a1 a2 hv1 hv2]
+            by_cases heq : a1 = a2
+            · simp only [heq, ↓reduceIte]
+              change (StarField.inv (ofNatK 3) * StarField.inv (ofNatK 3)) * ofNatK 9 = 1
+              rw [h9, mul_four_swap, inv_mul_k h3, StarRing.one_mul]
+            · simp only [heq, ↓reduceIte]
+              change (StarField.inv (ofNatK 3) * StarField.inv (ofNatK 3)) * 0 = 0
+              exact mul_zero_k _
+  · intro a b ha
+    have hva : a.val ≠ 0 := fun h => ha (Fin.ext h)
+    simp only [matM11, m11_inv_int a b hva]
+  · intro a b ha hb hab
+    have hva : a.val ≠ 0 := fun h => ha (Fin.ext h)
+    have hvb : b.val ≠ 0 := fun h => hb (Fin.ext h)
+    apply mul_ne_zero_k hinv3
+    rcases m11_nz_int a b hva hvb hab with hp | hn
+    · rw [hp]; change ofIntK (K := K) 1 ≠ 0
+      have h1 : ofIntK (K := K) 1 = 1 := StarRing.zero_add 1
+      rw [h1]; exact StarField.one_ne_zero
+    · rw [hn]; change ofIntK (K := K) (-1) ≠ 0
+      have hm1 : ofIntK (K := K) (-1) = -(1 : K) := by
+        change -(0 + 1 : K) = -1; rw [StarRing.zero_add]
+      rw [hm1]; intro hz
+      exact StarField.one_ne_zero (by rw [← neg_neg_k (1 : K), hz, neg_zero_k])
+
+/-- Zero-hypothesis pure-rational instantiation of the flat `±1/3` `MCISQLS(11)` crystal over `RatK = ℚ`! -/
+theorem mcisqls_11_flat_ratK :
+    IsMCISQLS (K := RatK) (groupTensor (FinAbGroup.cyclic 11 (by decide)) (matM11 (K := RatK))) :=
+  mcisqls_11_flat (RatK.ofNatK_ne_zero (by decide))
+
+end Crystal11
+
 end
 
 end QLDF.MCISQLSCrystals

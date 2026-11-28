@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Verification Run Log & Audit Trail (`docs/run-log.md`)
 
-Chronological record of all machine-verified build, proof-checking, differential oracle, DRAT, manuscript compilation, and timestamping runs for `v1.0.0`.
+Chronological record of all machine-verified build, proof-checking, differential oracle, DRAT, manuscript compilation, and timestamping runs for `v1.0.0` and `v1.1.0`.
 
 | Date (UTC/Local) | Stage | Command / Harness | Outcome | Evidence Artifact |
 | --- | --- | --- | --- | --- |
@@ -18,3 +18,6 @@ Chronological record of all machine-verified build, proof-checking, differential
 | 2026-11-27 | AMS-LaTeX White Paper & arXiv Tarball | `tectonic -X compile main.tex --outdir build --keep-intermediates` | **PASS** (10 balanced pages, 0.00pt overfull hboxes, standalone tarball compiled) | [`dist/Donahue_2026_quantum_latin_design_frontier.pdf`](../dist/Donahue_2026_quantum_latin_design_frontier.pdf) |
 | 2026-11-27 | Cryptographic Timestamps | `python scripts/stamp_timestamps.py` | **PASS** (DigiCert RFC 3161 `.tsr` + OpenTimestamps `alice.ots`/`bob.ots`) | [`docs/evidence/timestamps/`](evidence/timestamps/) |
 | 2026-11-27 | Build Standard v1.2.0 Hardening Cycles 1–3 | Full 3-cycle audit (`Audit-Repo.ps1`, `ruff`, syntax/links, cross-artifact consistency) | **PASS** (all findings resolved and logged across 10 classes) | [`docs/HARDENING_LOG.md`](HARDENING_LOG.md) |
+| 2026-11-27 | `v1.1.0` Lean 4.35.0 Build & 6-Kernel Palomar Replay | `lake build --wfail && lake env lean VerifyAxioms.lean && lake comparator --config comparator.json --paranoid` | **PASS** (19 jobs, 0 warnings, 0 `sorry`; 28/28 axioms in `[propext, Classical.choice, Quot.sound]`; 6/6 kernels accepted all 17 headline theorems, 4,677/4,680 decls) | [`docs/evidence/verify_axioms.txt`](evidence/verify_axioms.txt), [`docs/evidence/comparator_6kernel.txt`](evidence/comparator_6kernel.txt) |
+| 2026-11-27 | `v1.1.0` Polyglot Oracles (`MCISQLS(11)` & `Heis(𝔽_3)`) | C11+ASM (`7/7`), Zig (`5/5`), Safe Rust (`5/5` tests + 9/9 DRAT), Python (`13/13` pytest, `90/90` `M11` mutants killed, `ruff` 0 errors) | **PASS** (100% cross-engine agreement across all 5 languages) | [`data/witnesses.json`](../data/witnesses.json), [`docs/evidence/rust_drat_verification.txt`](evidence/rust_drat_verification.txt) |
+| 2026-11-27 | `v1.1.0` Manuscript, arXiv & Palomar Clean-Room Bundles | Tectonic PDF (`11` pages, `0.00 pt` overfull) + clean-room `arxiv_submission.tar.gz` + clean-room `submission/palomar_bundle.tar.gz` (`lake build --wfail`) | **PASS** (0 overfull hboxes, clean-room builds exit 0) | [`dist/Donahue_2026_quantum_latin_design_frontier.pdf`](../dist/Donahue_2026_quantum_latin_design_frontier.pdf), [`submission/SUBMISSION_CHECKLIST.md`](../submission/SUBMISSION_CHECKLIST.md) |

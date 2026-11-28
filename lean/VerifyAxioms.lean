@@ -31,9 +31,12 @@ thereof), with ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, and ZERO custom axioms.
 #print axioms Solution.theorem_mcisqls_9_golden
 #print axioms Solution.theorem_mcisqls_multiplicative_closure
 #print axioms Solution.theorem_mcoqls_obstructions_and_witnesses
+#print axioms Solution.theorem_mcisqls_11_flat
+#print axioms Solution.theorem_mcoqls_nonabelian_frontier
 #print axioms NonVacuity.nonvacuity_qls23_card_528
 #print axioms NonVacuity.nonvacuity_qls7_card_41
 #print axioms NonVacuity.nonvacuity_qls7_card_45
+#print axioms NonVacuity.nonvacuity_d5_card_11
 #print axioms NonVacuity.nonvacuity_mcisqls_7_ratK
 #print axioms NonVacuity.nonvacuity_mcisqls_8_complex
 #print axioms NonVacuity.nonvacuity_mcisqls_9_golden

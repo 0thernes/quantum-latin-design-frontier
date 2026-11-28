@@ -29,5 +29,5 @@ All verification engines in **Quantum Latin Design Frontier** run 100% locally a
 
 - `challenge_module`: `PalomarChallenge` (190-line statement contract)
 - `solution_module`: `PalomarSolution` (verified proof suite)
-- `theorem_names`: all 15 headline theorems across Chain Links 1, 2, and 3
+- `theorem_names`: all 17 headline theorems across Chain Links 1, 2, and 3
 - `permitted_axioms`: `["propext", "Classical.choice", "Quot.sound"]` (strictly disallowing `sorryAx` and `Lean.ofReduceBool`).

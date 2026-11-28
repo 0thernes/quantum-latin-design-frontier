@@ -330,6 +330,106 @@ fn verify_mcisqls7_and_mcoqls() -> Result<(), String> {
     Ok(())
 }
 
+fn verify_mcisqls11_and_heis3() -> Result<(), String> {
+    const M11: [[i128; 11]; 11] = [
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 1, 1, 1, -1, 1, 1, -1, -1, 1],
+        [0, 1, 0, -1, 1, 1, -1, 1, -1, 1, 1],
+        [0, 1, -1, 0, -1, -1, 1, 1, 1, 1, 1],
+        [0, 1, 1, -1, 0, 1, 1, 1, 1, -1, -1],
+        [0, -1, 1, -1, 1, 0, 1, -1, 1, 1, 1],
+        [0, 1, -1, 1, 1, 1, 0, -1, 1, -1, 1],
+        [0, 1, 1, 1, 1, -1, -1, 0, 1, 1, -1],
+        [0, -1, -1, 1, 1, 1, 1, 1, 0, 1, -1],
+        [0, -1, 1, 1, -1, 1, -1, 1, 1, 0, 1],
+        [0, 1, 1, 1, -1, 1, 1, -1, -1, 1, 0],
+    ];
+    for (a1, row1) in M11.iter().enumerate().skip(1) {
+        if row1[0] != 0 || row1[a1] != 0 {
+            return Err(format!("MCISQLS(11) zero pattern failed at row {a1}"));
+        }
+        for (a2, row2) in M11.iter().enumerate().skip(1) {
+            let dot: i128 = row1.iter().zip(row2.iter()).map(|(&x, &y)| x * y).sum();
+            if dot != if a1 == a2 { 9 } else { 0 } {
+                return Err(format!("MCISQLS(11) orth failed at ({a1},{a2})"));
+            }
+        }
+        for (b, &val) in row1.iter().enumerate() {
+            if M11[(11 - a1) % 11][(b + 11 - a1) % 11] != val {
+                return Err(format!("MCISQLS(11) inv failed at ({a1},{b})"));
+            }
+        }
+    }
+    println!("[PASS] MCISQLS(11) flat +-1/3 pure-rational crystal over Q (Rust exact i128)");
+
+    let h_add = |a: usize, b: usize| -> usize {
+        let (x1, y1, z1) = (a / 9, (a / 3) % 3, a % 3);
+        let (x2, y2, z2) = (b / 9, (b / 3) % 3, b % 3);
+        9 * ((x1 + x2) % 3) + 3 * ((y1 + y2) % 3) + (z1 + z2 + x1 * y2) % 3
+    };
+    let h_neg = |a: usize| -> usize {
+        let (x, y, z) = (a / 9, (a / 3) % 3, a % 3);
+        9 * ((3 - x) % 3) + 3 * ((3 - y) % 3) + (6 - z + x * y) % 3
+    };
+    if h_add(9, 3) == h_add(3, 9) {
+        return Err("Heis(F_3) unexpectedly commutative".to_string());
+    }
+    const TH: [usize; 27] = [
+        0, 3, 6, 2, 5, 8, 1, 18, 15, 19, 25, 22, 7, 26,
+        20, 21, 24, 14, 4, 10, 17, 23, 13, 11, 12, 16, 9,
+    ];
+    let mut et = [0usize; 27];
+    for (a, slot) in et.iter_mut().enumerate() {
+        let (x, y, z) = (a / 9, (a / 3) % 3, a % 3);
+        *slot = 9 * ((x + y) % 3) + 3 * x + (2 * z + 2 * x * x + x * y) % 3;
+    }
+    for a in 0..27 {
+        for b in 0..27 {
+            if et[h_add(a, b)] != h_add(et[a], et[b]) {
+                return Err(format!("Heis(F_3) aut failed at ({a},{b})"));
+            }
+        }
+    }
+    let (mut s1, mut s2, mut s3, mut s4, mut s5) = ([0u8; 27], [0u8; 27], [0u8; 27], [0u8; 27], [0u8; 27]);
+    for a in 0..27 {
+        s1[TH[a]] += 1;
+        s2[et[a]] += 1;
+        s3[h_add(TH[a], h_neg(a))] += 1;
+        s4[h_add(et[a], h_neg(a))] += 1;
+        s5[h_add(TH[a], h_neg(et[a]))] += 1;
+    }
+    if s1.iter().any(|&c| c != 1)
+        || s2.iter().any(|&c| c != 1)
+        || s3.iter().any(|&c| c != 1)
+        || s4.iter().any(|&c| c != 1)
+        || s5.iter().any(|&c| c != 1)
+    {
+        return Err("Heis(F_3) orthomorphism check failed".to_string());
+    }
+    let mut vis = [false; 729];
+    let mut q = Vec::with_capacity(729);
+    vis[0] = true;
+    q.push(0usize);
+    let mut head = 0usize;
+    while head < q.len() {
+        let u = q[head];
+        head += 1;
+        let (u1, u2) = (u / 27, u % 27);
+        for (g, &tg) in TH.iter().enumerate() {
+            let v = h_add(u1, g) * 27 + h_add(u2, tg);
+            if !vis[v] {
+                vis[v] = true;
+                q.push(v);
+            }
+        }
+    }
+    if q.len() != 729 {
+        return Err(format!("Heis(F_3) span {} != 729", q.len()));
+    }
+    println!("[PASS] MCOQLS C3.2 non-abelian Heis(F_3) witness (|G|=27, |<Gamma>|=729) (Rust exact)");
+    Ok(())
+}
+
 fn main() {
     let args: Vec<String> = env::args().collect();
     if args.len() == 4 && args[1] == "--verify-drat" {
@@ -357,6 +457,10 @@ fn main() {
         process::exit(1);
     }
     if let Err(e) = verify_mcisqls7_and_mcoqls() {
+        eprintln!("FAIL: {e}");
+        process::exit(1);
+    }
+    if let Err(e) = verify_mcisqls11_and_heis3() {
         eprintln!("FAIL: {e}");
         process::exit(1);
     }
@@ -410,6 +514,10 @@ mod tests {
     #[test]
     fn test_mcisqls7() {
         verify_mcisqls7_and_mcoqls().unwrap();
+    }
+    #[test]
+    fn test_mcisqls11_and_heis3() {
+        verify_mcisqls11_and_heis3().unwrap();
     }
     #[test]
     fn test_drat_tiny_unsat() {

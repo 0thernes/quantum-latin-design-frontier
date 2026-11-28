@@ -3,7 +3,7 @@
 # Project manifest for the Build Standard for LLMs v1.2.0.
 standard: "1.2.0"
 name: "quantum-latin-design-frontier"
-description: "Machine-verified closure of 101 QLS cardinality cases (arXiv:2607.19969v2), parity-free MCISQLS crystals & genus-0 Fubini-Study manifold (arXiv:2609.24653v1), and exact MCOQLS obstructions & witnesses (arXiv:2609.29070v1)."
+description: "Machine-verified closure of 101 QLS cardinality cases (arXiv:2607.19969v2), parity-free MCISQLS crystals (n=7,8,9,11) & genus-0 Fubini-Study manifold (arXiv:2609.24653v1), and abelian + non-abelian MCOQLS frontiers incl. Heis(F_3) (arXiv:2609.29070v1)."
 owner: "Alexander Stephen Donahue"
 year: 2026
 project_type: research
@@ -33,10 +33,10 @@ items:
   A05: {status: done, evidence: "docs/media/social-preview.png & paper/figures/*.pdf"}
   A06: {status: done, evidence: "LICENSE (Apache-2.0) & LICENSE-PAPER (CC-BY-4.0)"}
   A07: {status: done, evidence: "CHANGELOG.md"}
-  A08: {status: done, evidence: "VERSION (1.0.0), pyproject.toml, Cargo.toml, CITATION.cff, CHANGELOG.md, git tag v1.0.0"}
+  A08: {status: done, evidence: "VERSION (1.1.0), pyproject.toml, Cargo.toml, CITATION.cff, CHANGELOG.md, git tag v1.1.0"}
   A09: {status: done, evidence: "tests/test_qldf.py, cargo test, zig build test, Lean AdversarialTests"}
   A10: {status: done, evidence: ".github/workflows/ci.yml (report-only per R1)"}
-  A11: {status: done, evidence: ".github/workflows/release.yml (tags: v*) & GitHub Release v1.0.0"}
+  A11: {status: done, evidence: ".github/workflows/release.yml (tags: v*) & GitHub Release v1.1.0"}
   A12: {status: done, evidence: ".gitignore"}
   A13: {status: done, evidence: ".gitattributes & .editorconfig"}
   A14: {status: done, evidence: "CONTRIBUTING.md"}
@@ -92,7 +92,7 @@ items:
   B19: {status: n/a, note: "All verification executables and proof scripts are strictly single-threaded deterministic (concurrent: false)"}
   B20: {status: done, evidence: "100-digit mpmath (<1e-90), 80-digit D_5(11)/D_5(20), Eshkol AD (<=1.5e-16), QGTL (<1.8e-15), exact integer rings"}
   B21: {status: n/a, note: "Static mathematical verification suite, not a hosted service (service: false); negative proof-tamper test runs in ci.yml"}
-  B22: {status: done, evidence: "15 headline theorems in Lean 4.35.0 verified across 6 independent kernels (lake comparator --paranoid)"}
+  B22: {status: done, evidence: "17 headline theorems in Lean 4.35.0 verified across 6 independent kernels (lake comparator --paranoid)"}
   B23: {status: n/a, note: "Static algebraic/combinatorial proof suite with no distributed state machine or protocol transitions (TLA+/Alloy not applicable); formal proof is checked via 6 Lean kernels (B22), CBMC (B25), and exhaustive SAT/DRAT"}
   B24: {status: done, evidence: "Lean 4.35.0 zero-Mathlib proof terms + Safe Rust (#![forbid(unsafe_code)]) DRAT verifier"}
   B25: {status: done, evidence: "native/c/cbmc_harness.c verified by CBMC (--bounds-check --pointer-check --signed-overflow-check) in ci.yml"}

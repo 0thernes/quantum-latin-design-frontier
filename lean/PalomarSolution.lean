@@ -8,7 +8,7 @@ public import Solution
 /-!
 # Palomar 6-Kernel Comparator Solution (`PalomarSolution.lean`)
 
-Exports all 15 headline theorems matching `PalomarChallenge.lean` verbatim with zero `sorry`.
+Exports all 17 headline theorems matching `PalomarChallenge.lean` verbatim with zero `sorry`.
 -/
 
 namespace Palomar
@@ -32,6 +32,8 @@ theorem theorem_mcisqls_8_complex : Stmt_MCISQLS_8_Complex := Solution.theorem_m
 theorem theorem_mcisqls_9_golden : Stmt_MCISQLS_9_Golden := Solution.theorem_mcisqls_9_golden
 theorem theorem_mcisqls_multiplicative_closure : Stmt_MCISQLS_MultiplicativeClosure := Solution.theorem_mcisqls_multiplicative_closure
 theorem theorem_mcoqls_obstructions_and_witnesses : Stmt_MCOQLS_Obstructions_And_Witnesses := Solution.theorem_mcoqls_obstructions_and_witnesses
+theorem theorem_mcisqls_11_flat : Stmt_MCISQLS_11_Flat := Solution.theorem_mcisqls_11_flat
+theorem theorem_mcoqls_nonabelian_frontier : Stmt_MCOQLS_NonAbelian_Frontier := Solution.theorem_mcoqls_nonabelian_frontier
 
 end
 

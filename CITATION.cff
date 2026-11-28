@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: CC-BY-4.0
 cff-version: 1.2.0
-title: "Quantum Latin Design Frontier: Machine-Verified Closure of 101 QLS Cardinality Cases, Parity-Free MCISQLS Crystals, Genus-0 Quantum Geometric Manifold, and Exact MCOQLS Obstructions"
+title: "Quantum Latin Design Frontier: Machine-Verified Closure of 101 QLS Cardinality Cases, Parity-Free MCISQLS Crystals (Orders 7, 8, 9, 11), Genus-0 Quantum Geometric Manifold, and Abelian/Non-Abelian MCOQLS Frontiers"
 message: "If you use this software, formal proofs, certificates, or preprint, please cite it using the metadata below."
 type: software
 authors:
@@ -12,7 +12,7 @@ authors:
 repository-code: "https://github.com/0thernes/quantum-latin-design-frontier"
 url: "https://0thernes.github.io/quantum-latin-design-frontier/blueprint/"
 license: Apache-2.0
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-11-27"
 keywords:
   - quantum-latin-squares
@@ -22,4 +22,5 @@ keywords:
   - complex-hadamard-matrices
   - fubini-study-metric
   - drat-certificates
-  - mutally-orthogonal-quantum-latin-squares
+  - mutually-orthogonal-quantum-latin-squares
+  - heisenberg-group

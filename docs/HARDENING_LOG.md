@@ -162,3 +162,22 @@ Cycle 3 executed a full clean-state sweep across **every** tracked file after al
 3. **Full Proof & Oracle Replay:** All 6 Lean 4.35.0 kernels accepted all 15 headline theorems (`4,260` declarations); `VerifyAxioms.lean` verified 25/25 theorems strictly within `[propext, Classical.choice, Quot.sound]`; `scripts/check_readme_axioms.py` verified verbatim parity; all 9/9 CaDiCaL DRAT proofs (`22,903` steps) verified in Safe Rust; all 9 native/Tsotchke/Python engines passed (`10/10` pytest + 120 Hypothesis cases).
 4. **Final Clean Manifests & Cryptographic Timestamps:** Regenerated `llms-full.txt`, `data/MANIFEST.sha256`, and root `MANIFEST.sha256`, verified 100% SHA-256 integrity, and re-stamped `MANIFEST.sha256` with **DigiCert RFC 3161 TSA** (`.tsr`) and **OpenTimestamps** (`alice.ots`, `bob.ots`).
 5. **Cycle 3 Open Findings:** **0** across all 10 classes (`bug`, `error`, `issue`, `problem`, `concern`, `dilemma`, `conflict`, `gap`, `hole`, `blindspot`).
+
+---
+
+## `v1.1.0` Upgrade Hardening Pass (`MCISQLS(11)`, Non-Abelian `MCOQLS` / `Heis(𝔽_3)`, `D_5(11)` Tower, Submission Packets)
+
+All defects encountered during the `v1.1.0` mathematical and engineering expansion were resolved and verified before release:
+
+1. **`V11-PRB-01` (Lean `MCOQLS` & `NonVacuity` Elaboration Performance):** Naive `Fin 27` pattern matching, nonlinear `omega` on `/ 9` and `% 3`, `1728`-case `decide` on `A4`/`Dic3`, and nested 4-step `QuadK` `whnf` caused heartbeats to spike.
+   - **Fix:** Refactored to flat `x.val` matching, explicit 27-case left-inverses (`inj_of_left_inv`), algebraic 84-pair `f21_fpf_forced`, and generic `StarField` lemma `d5_11_cyclotomic_from_quad` (`NonVacuity.lean` compiles in `1.9s`; `MCOQLS.lean` compiles in `7.8s`).
+2. **`V11-BUG-01` (Windows `nasm` SysV ABI Default):** Assembling `native/asm/qldf_dot.asm` without `-DWIN64` on Windows used SysV registers, crashing `qldf_verify.exe`.
+   - **Fix:** Passed `-DWIN64` in Windows assembly builds; C11+ASM passes `7/7`.
+3. **`V11-BUG-02` (Zig 0.17 Array Repeat & Primitive Shadowing):** `[_]u8{0} ** 27` syntax and local names `u1`/`u2` failed Zig 0.17 type checking.
+   - **Fix:** Switched to `@splat(0)` and renamed to `p1`/`p2`; `zig build test && zig build run` passes `5/5`.
+4. **`V11-ISS-01` (Rust Clippy `needless_range_loop`):** Clippy `-D warnings` flagged index loops in `verify_mcisqls11_and_heis3`.
+   - **Fix:** Refactored to `.iter().enumerate().skip(1)` and `.zip()`; `cargo clippy --all-targets -- -D warnings` passes with `0` warnings.
+5. **`V11-ERR-01` (`paper/main.tex` Overfull Hbox & Mega-Atlas Denominator Parity):** Line 565 had a `5.09pt` overfull hbox inside `\texttt{...}`, and three places in `paper/main.tex` read `$0/2{,}000$` instead of `$0/1{,}900$` (matching `docs/MEGA_ATLAS_CROSSWALK.md`).
+   - **Fix:** Rewrapped line 564–568 cleanly and synced all denominators to `$0/1{,}900$`; Tectonic compiles `11` balanced pages with **0.00 pt overfull hboxes**.
+6. **`V11-CON-01` (Stale `15` Headline Count Across Docs & Auditor):** Upgrading from 15 → 17 headline theorems could leave stale `15` counts in docs.
+   - **Fix:** Updated `scripts/audit_repo_consistency.py` to flag stale `14` or `15` headline/Palomar theorem counts and synced all documentation, `blueprint/index.html`, and `submission/` artifacts.

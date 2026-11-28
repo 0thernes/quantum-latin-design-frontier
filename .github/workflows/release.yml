@@ -29,6 +29,7 @@ jobs:
           sha256sum \
             dist/Donahue_2026_quantum_latin_design_frontier.pdf \
             dist/arxiv_submission.tar.gz \
+            submission/palomar_bundle.tar.gz \
             MANIFEST.sha256 \
             data/MANIFEST.sha256 \
             docs/evidence/timestamps/MANIFEST.sha256.tsr \
@@ -42,9 +43,10 @@ jobs:
         with:
           name: release-sha256sums
           path: SHA256SUMS
-      - name: Attest frozen PDF and arXiv tarball provenance (SLSA)
+      - name: Attest frozen PDF, arXiv tarball, and Palomar bundle provenance (SLSA)
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
             dist/Donahue_2026_quantum_latin_design_frontier.pdf
             dist/arxiv_submission.tar.gz
+            submission/palomar_bundle.tar.gz

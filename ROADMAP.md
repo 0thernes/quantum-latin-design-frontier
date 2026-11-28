@@ -8,9 +8,16 @@
 - **Chain Link 3 (`arXiv:2609.29070v1`):** Infinite `ℤ_{2k}` obstruction, Lean + CaDiCaL/Rust DRAT UNSAT horizon across all abelian groups of order `≤ 8`, and optimal exact Construction 3.2 witnesses on `𝔽_9 = ℤ_3 × ℤ_3` and `ℤ_11`.
 - **Verification Stack:** Lean 4.35.0 6-kernel (`lake comparator --paranoid`) over 15 headline theorems, Eshkol AD, Moonlab 9-qubit, QGTL, QRNG CHSH, NASM ASM + C11, C++20, Zig 128-bit, Safe Rust DRAT checker, SymPy/100-digit mpmath, AMS-LaTeX zero-overfull PDF, and interactive `/blueprint/`.
 
-## Future Directions (v1.1+)
+## Completed in v1.1.0
 
-1. **Direct Lean Formalization of Cardinality Surjectivity for All Bridge Instances:** Upgrade the arithmetic bridge spectrum cover (`Stmt_Spectrum_All101`) to carry constructive concrete `D_5(11)`/`D_5(20)` `StarField` non-vacuity witnesses inside `NonVacuity.lean` via cyclotomic field tower `ℚ(ζ_5, i)` (currently proved universally over arbitrary `StarField K` in Lean and verified at 80-digit mpmath / SymPy in Python).
-2. **Primitive Prime `MCISQLS(p)` Crystals for `p = 11, 13, 17`:** Generalize the `ℤ_p` involution crystal ansatz beyond `n ∈ {7, 8, 9}` and the multiplicative closure semigroup `⟨7, 8, 9, 4k+2⟩`.
-3. **Non-Abelian Groups for `MCOQLS` Construction 3.2:** Extend the DRAT/Lean analysis beyond finite abelian groups to `S_3, D_4, Q_8, A_4, D_5`.
+- **Flat Pure-Rational Primitive Prime `MCISQLS(11)` (`theorem_mcisqls_11_flat`):** Closed `p = 11` with an explicit `±1/3` pure-rational matrix over `ℚ = RatK` (`card = 66`), verified across all 6 Lean 4.35.0 kernels and cross-checked in C11/ASM, Zig, Safe Rust, and Python (`90/90` sign-flip mutants killed).
+- **Non-Abelian `MCOQLS` Construction 3.2 Frontier (`theorem_mcoqls_nonabelian_frontier`):** Proved complete obstructions across ALL 7 non-abelian groups of order `≤ 12` (`S_3, D_4, Q_8, D_5, A_4, D_6, Dic_3`) plus `F_21 = ℤ_7 ⋊ ℤ_3`, AND constructed the first-ever non-abelian witness on `Heis(𝔽_3)` (`|G| = 27`, `|⟨Γ(θ)⟩| = 729`).
+- **Constructive Lean `NonVacuity` for Cyclotomic `D_5(11)` (`NonVacuity.nonvacuity_d5_card_11`):** Explicit 4-step quadratic `StarField` tower `Q5baI = ℚ(√5, b, a, i)` inside Lean 4.35.0.
+- **Archival Submission Packets (`submission/`):** Ready-to-upload `zenodo.json`, `orcid_work.bib`, `orcid_work.json`, clean-room verified `palomar_bundle.tar.gz`, and `SUBMISSION_CHECKLIST.md`.
+
+## Future Directions (v1.2+)
+
+1. **Concrete Lean `NonVacuity` Tower for `D_5(20)`:** Extend the `NonVacuity.lean` algebraic tower framework (now complete for `D_5(11)`) to inhabit `D_5(20)` constructively inside Lean (currently verified universally over `StarField K` and to 80-digit `mpmath` precision in Python).
+2. **Primitive Prime `MCISQLS(p)` Crystals for `p ≥ 13` (`p = 13, 17, 19, ...`):** Generalize the `±1/3` / involution crystal ansatz beyond `{7, 8, 9, 11}` and the multiplicative closure semigroup `⟨7, 8, 9, 11, 4k+2⟩`.
+3. **Intermediate Non-Abelian Groups (`14 ≤ |G| ≤ 26`) for `MCOQLS` Construction 3.2:** Classify the exact minimal non-abelian order between `|G| = 12` (all UNSAT) and `Heis(𝔽_3)` at `|G| = 27` (SAT), alongside `F_21` (already proved UNSAT).
 4. **LRAT Kernel-Verified Import:** Import the CaDiCaL UNSAT certificates for `ℤ_7, ℤ_2 × ℤ_4, ℤ_2^3` directly into Lean via a verified RUP/LRAT kernel checker.

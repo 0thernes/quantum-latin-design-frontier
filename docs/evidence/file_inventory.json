@@ -1,7 +1,7 @@
 {
-  "file_count": 134,
-  "total_bytes": 2960220,
-  "total_lines": 67001,
+  "file_count": 142,
+  "total_bytes": 3243106,
+  "total_lines": 69641,
   "files": [
     {
       "path": ".editorconfig",
@@ -28,27 +28,33 @@
       "binary": false
     },
     {
+      "path": ".zenodo.json",
+      "bytes": 4276,
+      "lines": 36,
+      "binary": false
+    },
+    {
       "path": "AGENTS.md",
-      "bytes": 3526,
+      "bytes": 3857,
       "lines": 39,
       "binary": false
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 2316,
-      "lines": 15,
+      "bytes": 4443,
+      "lines": 27,
       "binary": false
     },
     {
       "path": "CITATION.cff",
-      "bytes": 1035,
-      "lines": 25,
+      "bytes": 1089,
+      "lines": 26,
       "binary": false
     },
     {
       "path": "CLAIMS.md",
-      "bytes": 5658,
-      "lines": 62,
+      "bytes": 6873,
+      "lines": 65,
       "binary": false
     },
     {
@@ -83,8 +89,8 @@
     },
     {
       "path": "LICENSE",
-      "bytes": 10480,
-      "lines": 187,
+      "bytes": 11350,
+      "lines": 201,
       "binary": false
     },
     {
@@ -95,14 +101,14 @@
     },
     {
       "path": "LIMITATIONS.md",
-      "bytes": 3323,
-      "lines": 42,
+      "bytes": 3592,
+      "lines": 45,
       "binary": false
     },
     {
       "path": "README.md",
-      "bytes": 12406,
-      "lines": 162,
+      "bytes": 13716,
+      "lines": 166,
       "binary": false
     },
     {
@@ -113,8 +119,8 @@
     },
     {
       "path": "ROADMAP.md",
-      "bytes": 2130,
-      "lines": 16,
+      "bytes": 3189,
+      "lines": 23,
       "binary": false
     },
     {
@@ -137,8 +143,8 @@
     },
     {
       "path": "UPGRADING.md",
-      "bytes": 1579,
-      "lines": 21,
+      "bytes": 1996,
+      "lines": 22,
       "binary": false
     },
     {
@@ -154,6 +160,12 @@
       "binary": true
     },
     {
+      "path": "formalization.yaml",
+      "bytes": 1911,
+      "lines": 44,
+      "binary": false
+    },
+    {
       "path": "justfile",
       "bytes": 2503,
       "lines": 55,
@@ -161,14 +173,14 @@
     },
     {
       "path": "llms-full.txt",
-      "bytes": 31312,
-      "lines": 410,
+      "bytes": 33902,
+      "lines": 419,
       "binary": false
     },
     {
       "path": "llms.txt",
-      "bytes": 935,
-      "lines": 16,
+      "bytes": 1075,
+      "lines": 17,
       "binary": false
     },
     {
@@ -185,7 +197,7 @@
     },
     {
       "path": "repo.yaml",
-      "bytes": 10607,
+      "bytes": 10637,
       "lines": 118,
       "binary": false
     },
@@ -221,14 +233,14 @@
     },
     {
       "path": ".github/workflows/release.yml",
-      "bytes": 1642,
-      "lines": 50,
+      "bytes": 1751,
+      "lines": 52,
       "binary": false
     },
     {
       "path": "blueprint/index.html",
-      "bytes": 16169,
-      "lines": 306,
+      "bytes": 17128,
+      "lines": 308,
       "binary": false
     },
     {
@@ -353,43 +365,49 @@
     },
     {
       "path": "data/witnesses.json",
-      "bytes": 2213,
-      "lines": 130,
+      "bytes": 3289,
+      "lines": 212,
       "binary": false
     },
     {
       "path": "dist/Donahue_2026_quantum_latin_design_frontier.pdf",
-      "bytes": 337319,
+      "bytes": 347757,
       "lines": 0,
       "binary": true
     },
     {
       "path": "dist/arxiv_submission.tar.gz",
-      "bytes": 187664,
+      "bytes": 187618,
       "lines": 0,
       "binary": true
     },
     {
+      "path": "docs/AI.md",
+      "bytes": 3515,
+      "lines": 42,
+      "binary": false
+    },
+    {
       "path": "docs/HARDENING_LOG.md",
-      "bytes": 19419,
-      "lines": 164,
+      "bytes": 21770,
+      "lines": 183,
       "binary": false
     },
     {
       "path": "docs/MEGA_ATLAS_CROSSWALK.md",
-      "bytes": 1957,
-      "lines": 23,
+      "bytes": 2250,
+      "lines": 24,
       "binary": false
     },
     {
       "path": "docs/STATEMENT_FIDELITY.md",
-      "bytes": 5905,
-      "lines": 52,
+      "bytes": 6552,
+      "lines": 55,
       "binary": false
     },
     {
       "path": "docs/architecture.md",
-      "bytes": 4672,
+      "bytes": 4800,
       "lines": 62,
       "binary": false
     },
@@ -401,7 +419,7 @@
     },
     {
       "path": "docs/faq.md",
-      "bytes": 2714,
+      "bytes": 2736,
       "lines": 34,
       "binary": false
     },
@@ -419,8 +437,8 @@
     },
     {
       "path": "docs/run-log.md",
-      "bytes": 3257,
-      "lines": 20,
+      "bytes": 4656,
+      "lines": 23,
       "binary": false
     },
     {
@@ -449,20 +467,20 @@
     },
     {
       "path": "docs/evidence/comparator_6kernel.txt",
-      "bytes": 4892,
-      "lines": 54,
+      "bytes": 4446,
+      "lines": 49,
       "binary": false
     },
     {
       "path": "docs/evidence/rust_drat_verification.txt",
-      "bytes": 858,
-      "lines": 14,
+      "bytes": 1021,
+      "lines": 16,
       "binary": false
     },
     {
       "path": "docs/evidence/verify_axioms.txt",
-      "bytes": 2390,
-      "lines": 25,
+      "bytes": 2683,
+      "lines": 28,
       "binary": false
     },
     {
@@ -527,26 +545,26 @@
     },
     {
       "path": "lean/Challenge.lean",
-      "bytes": 9506,
-      "lines": 190,
+      "bytes": 10859,
+      "lines": 209,
       "binary": false
     },
     {
       "path": "lean/NonVacuity.lean",
-      "bytes": 46004,
-      "lines": 817,
+      "bytes": 79008,
+      "lines": 1396,
       "binary": false
     },
     {
       "path": "lean/PalomarChallenge.lean",
-      "bytes": 1645,
-      "lines": 40,
+      "bytes": 1801,
+      "lines": 42,
       "binary": false
     },
     {
       "path": "lean/PalomarSolution.lean",
-      "bytes": 1842,
-      "lines": 38,
+      "bytes": 2057,
+      "lines": 40,
       "binary": false
     },
     {
@@ -557,26 +575,26 @@
     },
     {
       "path": "lean/Solution.lean",
-      "bytes": 3017,
-      "lines": 80,
+      "bytes": 3446,
+      "lines": 89,
       "binary": false
     },
     {
       "path": "lean/VerifyAxioms.lean",
-      "bytes": 1785,
-      "lines": 41,
+      "bytes": 1966,
+      "lines": 46,
       "binary": false
     },
     {
       "path": "lean/comparator.json",
-      "bytes": 838,
-      "lines": 27,
+      "bytes": 927,
+      "lines": 29,
       "binary": false
     },
     {
       "path": "lean/formalization.yaml",
-      "bytes": 1697,
-      "lines": 42,
+      "bytes": 1911,
+      "lines": 44,
       "binary": false
     },
     {
@@ -605,14 +623,14 @@
     },
     {
       "path": "lean/QLDF/MCISQLSCrystals.lean",
-      "bytes": 85885,
-      "lines": 1682,
+      "bytes": 94204,
+      "lines": 1816,
       "binary": false
     },
     {
       "path": "lean/QLDF/MCOQLS.lean",
-      "bytes": 38534,
-      "lines": 773,
+      "bytes": 92719,
+      "lines": 1664,
       "binary": false
     },
     {
@@ -665,8 +683,8 @@
     },
     {
       "path": "native/c/qldf_verify.c",
-      "bytes": 18255,
-      "lines": 455,
+      "bytes": 21732,
+      "lines": 540,
       "binary": false
     },
     {
@@ -695,8 +713,8 @@
     },
     {
       "path": "native/rust/src/main.rs",
-      "bytes": 14850,
-      "lines": 431,
+      "bytes": 18828,
+      "lines": 539,
       "binary": false
     },
     {
@@ -707,14 +725,14 @@
     },
     {
       "path": "native/zig/src/main.zig",
-      "bytes": 6172,
-      "lines": 187,
+      "bytes": 10060,
+      "lines": 307,
       "binary": false
     },
     {
       "path": "paper/main.tex",
-      "bytes": 35755,
-      "lines": 592,
+      "bytes": 40767,
+      "lines": 657,
       "binary": false
     },
     {
@@ -755,14 +773,14 @@
     },
     {
       "path": "python/qldf/oracle.py",
-      "bytes": 21598,
-      "lines": 494,
+      "bytes": 26026,
+      "lines": 606,
       "binary": false
     },
     {
       "path": "scripts/audit_repo_consistency.py",
-      "bytes": 7011,
-      "lines": 201,
+      "bytes": 7137,
+      "lines": 205,
       "binary": false
     },
     {
@@ -802,9 +820,39 @@
       "binary": false
     },
     {
+      "path": "submission/SUBMISSION_CHECKLIST.md",
+      "bytes": 3432,
+      "lines": 48,
+      "binary": false
+    },
+    {
+      "path": "submission/orcid_work.bib",
+      "bytes": 705,
+      "lines": 11,
+      "binary": false
+    },
+    {
+      "path": "submission/orcid_work.json",
+      "bytes": 2366,
+      "lines": 54,
+      "binary": false
+    },
+    {
+      "path": "submission/palomar_bundle.tar.gz",
+      "bytes": 113541,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "submission/zenodo.json",
+      "bytes": 4395,
+      "lines": 47,
+      "binary": false
+    },
+    {
       "path": "tests/test_qldf.py",
-      "bytes": 4620,
-      "lines": 134,
+      "bytes": 6513,
+      "lines": 186,
       "binary": false
     }
   ]

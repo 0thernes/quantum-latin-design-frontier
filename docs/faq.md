@@ -18,7 +18,7 @@ Yes. Any theorem proved over an arbitrary commutative `StarField K` satisfying e
 algebraic equations (e.g., `I² = -1, star I = -I`, `s5² = 5, star s5 = s5`) specializes
 immediately to `ℂ` with standard complex conjugation. Moreover, `lean/NonVacuity.lean`
 constructs exact algebraic subfields of `ℂ` (`ℚ`, `ℚ(i)`, `ℚ(√(-3))`, `ℚ(√(-7))`,
-`ℚ(√(-23))`, `ℚ(√5)`, `ℚ(√5, √6, i)`) inside Lean itself, proving non-vacuity constructively.
+`ℚ(√(-23))`, `ℚ(√5)`, `ℚ(√5, √6, i)`, `ℚ(√5, b, a, i)`) inside Lean itself, proving non-vacuity constructively.
 
 ### 4. What exactly is machine-checked in Lean vs. checked by DRAT/Python?
 See [`CLAIMS.md`](../CLAIMS.md) for the strict 4-tier epistemic boundary table separating:

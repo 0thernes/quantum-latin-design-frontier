@@ -16,7 +16,9 @@
     "Palomar.theorem_mcisqls_8_complex",
     "Palomar.theorem_mcisqls_9_golden",
     "Palomar.theorem_mcisqls_multiplicative_closure",
-    "Palomar.theorem_mcoqls_obstructions_and_witnesses"
+    "Palomar.theorem_mcoqls_obstructions_and_witnesses",
+    "Palomar.theorem_mcisqls_11_flat",
+    "Palomar.theorem_mcoqls_nonabelian_frontier"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -15,8 +15,8 @@ operating in **Quantum Latin Design Frontier (`quantum-latin-design-frontier`)**
 
 Machine-verified resolution of three linked 2026 open frontiers in Quantum Combinatorial Design Theory:
 1. **Chain Link 1 (`arXiv:2607.19969v2`, Table 6):** Closure of all 101 remaining open QLS cardinality cases (`v = 7, 9, 11, 23`), establishing `Spec(QLS(v)) = [v, v²] \ {v + 1}` for all `v ≥ 6`.
-2. **Chain Link 2 (`arXiv:2609.24653v1`):** Breaking the `n ≡ 2 (mod 4)` barrier for `MCISQLS(n)` via the genus-0 rational `MCISQLS(7)` curve (`g_tt = 4/(2t² - t + 1)²`, `L = 4π/√7`), complex `MCISQLS(8)` in `(1/6)ℤ[i,√5,√6]` (9-qubit `S = 3` bits), Golden-Ratio `MCISQLS(9)` in `(1/6)ℤ[√5]`, and universal parity-free multiplicative closure.
-3. **Chain Link 3 (`arXiv:2609.29070v1`):** Exact `MCOQLS` Construction 3.2 obstructions (`ℤ_{2k}` infinite theorem + Lean/DRAT UNSAT across all abelian groups of order `≤ 8`) and optimal exact witnesses on `𝔽_9 = ℤ_3 × ℤ_3` and `ℤ_11`.
+2. **Chain Link 2 (`arXiv:2609.24653v1`):** Breaking the `n ≡ 2 (mod 4)` barrier for `MCISQLS(n)` via the genus-0 rational `MCISQLS(7)` curve (`g_tt = 4/(2t² - t + 1)²`, `L = 4π/√7`), complex `MCISQLS(8)` in `(1/6)ℤ[i,√5,√6]` (9-qubit `S = 3` bits), Golden-Ratio `MCISQLS(9)` in `(1/6)ℤ[√5]`, flat pure-rational `±1/3` primitive prime `MCISQLS(11)` over `ℚ`, and universal parity-free multiplicative closure.
+3. **Chain Link 3 (`arXiv:2609.29070v1`):** Exact `MCOQLS` Construction 3.2 obstructions (`ℤ_{2k}` infinite theorem, Lean/DRAT UNSAT across all abelian groups of order `≤ 8`, and Lean 6-kernel UNSAT across all 7 non-abelian groups of order `≤ 12` plus `F_21`), optimal abelian witnesses on `𝔽_9 = ℤ_3 × ℤ_3` and `ℤ_11`, and the first-ever non-abelian witness on `Heis(𝔽_3)` (`|G| = 27`, `|⟨Γ(θ)⟩| = 729`).
 
 ## Hard Rules (Build Standard v1.2.0 R1–R8)
 
@@ -42,7 +42,7 @@ Always maintain the strict 4-tier epistemic separation in `CLAIMS.md` and `LIMIT
 1. Lean 4.35.0 6-kernel theorems (axioms strictly within `[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero Mathlib).
 2. CaDiCaL 1.9.5 + Safe Rust independent DRAT UNSAT proofs.
 3. Exact symbolic (`SymPy`/`Fraction`), 100-digit `mpmath`, Eshkol AD, Moonlab 9-qubit, QGTL, QRNG, NASM/C11/C++20/Zig differential checks.
-4. Remaining open problems (primitive prime `MCISQLS(p)` for `p ≥ 11`, non-abelian `MCOQLS` groups).
+4. Remaining open problems (primitive prime `MCISQLS(p)` for `p ≥ 13`, Lean `NonVacuity` tower for `D_5(20)`, non-abelian `MCOQLS` groups of intermediate orders `14 ≤ |G| ≤ 26`).
 
 ---
 <!-- FILE: CLAIMS.md -->
@@ -57,11 +57,11 @@ readers, reviewers, and automated auditors can verify the exact trust boundary o
 
 ## Tier 1 — Machine-Checked in Lean 4.35.0 Across 6 Independent Kernels
 
-All 15 headline theorems in [`lean/Challenge.lean`](lean/Challenge.lean) / [`lean/Solution.lean`](lean/Solution.lean)
+All 17 headline theorems in [`lean/Challenge.lean`](lean/Challenge.lean) / [`lean/Solution.lean`](lean/Solution.lean)
 are verified with **zero `sorry`**, **zero `admit`**, **zero custom axioms**, **zero Mathlib**,
 and axioms strictly within `[propext, Classical.choice, Quot.sound]` across all 6 kernels
 (`lean`, `leanchecker --paranoid`, `lean4lean`, `nanoda_bin`, `con-leche`, `con-ron`), backed by
-7 constructive algebraic-field non-vacuity witnesses ([`lean/NonVacuity.lean`](lean/NonVacuity.lean))
+8 constructive algebraic-field non-vacuity witnesses ([`lean/NonVacuity.lean`](lean/NonVacuity.lean), now including the 4-step quadratic `StarField` tower `Q5baI = ℚ(√5, b, a, i)` for `D_5(11)`)
 and 3 adversarial sharpness/mutation-kill theorems ([`lean/AdversarialTests.lean`](lean/AdversarialTests.lean)):
 
 1. **Chain Link 1 — QLS Cardinality Spectrum (`arXiv:2607.19969v2`, Table 6):**
@@ -77,9 +77,11 @@ and 3 adversarial sharpness/mutation-kill theorems ([`lean/AdversarialTests.lean
    - `theorem_mcisqls_7_genus0_curve`: Exact genus-0 rational parameterization `(t(t-1), t-1, t(t+1)) / (2t² - t + 1)` over ANY `StarField K` for all real `t ∉ {0, ±1}` (discovered via Eshkol AD).
    - `theorem_mcisqls_8_complex`: First-ever `MCISQLS(n)` with `n ≡ 0 (mod 4)` (`n = 8` on `ℤ_8`, `(1/6)ℤ[i,√5,√6]`, `ℚ(√5, √6, i)` non-vacuity witness).
    - `theorem_mcisqls_9_golden`: Exact real Golden-Ratio `MCISQLS(9)` (`n ≡ 1 (mod 4)` on `ℤ_3 × ℤ_3`, `(1/6)ℤ[√5]`, `ℚ(√5)` non-vacuity witness).
+   - `theorem_mcisqls_11_flat`: First-ever primitive prime `MCISQLS(11)` (`n ≡ 3 (mod 4)`) with flat pure-rational `±1/3` entries over `ℚ = RatK` (`card = 66`, zero square roots, matrix-symmetric and `ℤ_11`-involution-symmetric).
    - `theorem_mcisqls_multiplicative_closure`: Universal parity-free closure `MCISQLS(n) × MCISQLS(m) × MCQLS(m) → MCISQLS(n · m)`.
-3. **Chain Link 3 — Exact `MCOQLS` Obstructions & Threshold Witnesses (`arXiv:2609.29070v1`):**
+3. **Chain Link 3 — Exact Abelian & Non-Abelian `MCOQLS` Frontiers (`arXiv:2609.29070v1`):**
    - `theorem_mcoqls_obstructions_and_witnesses`: Infinite obstruction on ALL even cyclic groups `ℤ_{2k}` (`k ≥ 1`), kernel-checked Construction 3.2 UNSAT on `ℤ_3, ℤ_2 × ℤ_2, ℤ_5`, and kernel-checked exact SAT witnesses on `𝔽_9 = ℤ_3 × ℤ_3` and `ℤ_11`.
+   - `theorem_mcoqls_nonabelian_frontier`: Universal two-sided FPF-automorphism theorem (`aut_isOrthomorphism_iff_fpf`), complete kernel-checked Construction 3.2 obstructions on ALL 7 non-abelian groups of order `≤ 12` (`S_3, D_4, Q_8, D_5, A_4, D_6, Dic_3`) plus the Frobenius group `F_21 = ℤ_7 ⋊ ℤ_3`, AND the first-ever non-abelian Construction 3.2 witness on the Heisenberg group `Heis(𝔽_3)` of order `27` with full-rank graph `|⟨Γ(θ)⟩| = 729 = 27²`.
 
 ## Tier 2 — SAT/DRAT Machine-Checkable Certificates (CaDiCaL 1.9.5 + Independent Safe Rust Verifier)
 
@@ -99,16 +101,17 @@ and 3 adversarial sharpness/mutation-kill theorems ([`lean/AdversarialTests.lean
   verification (`M8` unitarity `2.22 × 10⁻¹⁶`, `S(A) = S(B) = S(C) = 3.000000000000` bits).
 - **QRNG (`native/c/qrng_search.c`):** CHSH Bell witness (`S = 2.830830 > 2.0`) driving 10,000 adversarial
   mutations against `MCISQLS(7)` (`10,000 / 10,000` killed, `0` escapes).
-- **Exact Integer/Algebraic Polyglot Oracles:** x86-64 NASM Assembly + C11 (`5/5`), C++20 (`2/2`),
-  Zig 128-bit (`3/3`), and Safe Rust (`4/4` unit tests + exact oracle + DRAT checker).
+- **Exact Integer/Algebraic Polyglot Oracles:** x86-64 NASM Assembly + C11 (`7/7`, including `MCISQLS(11)` & `Heis(𝔽_3)`), C++20 (`2/2`),
+  Zig 128-bit (`5/5` + unit tests), and Safe Rust (`5/5` unit tests + exact `i128`/Heis(𝔽_3) oracle + DRAT checker).
 - **80-digit `mpmath` / SymPy check for `D_5(11)` and `D_5(20)`:** Confirms concrete `ℂ` solutions with
-  unimodular residual `< 10⁻⁵⁰`.
+  unimodular residual `< 10⁻⁵⁰` (`D_5(11)` also constructively inhabited in Lean via `NonVacuity.nonvacuity_d5_card_11`).
 
 ## Tier 4 — Explicitly Unclaimed / Open Questions
 
 - **0 / 1,900** Mega-Atlas grand open problems are claimed retired (`docs/MEGA_ATLAS_CROSSWALK.md`).
-- Primitive prime `MCISQLS(p)` crystals for `p ≥ 11` (outside multiplicative closure of `{7, 8, 9, 4k+2}`) remain open.
-- Non-abelian finite groups for `MCOQLS` Construction 3.2 remain open for future study.
+- Primitive prime `MCISQLS(p)` crystals for `p ≥ 13` (outside multiplicative closure of `{7, 8, 9, 11, 4k+2}`) remain open.
+- Concrete Lean `NonVacuity` algebraic tower for `D_5(20)` remains open (`D_5(11)` is closed in `v1.1.0`).
+- Non-abelian finite groups for `MCOQLS` Construction 3.2 at intermediate orders `14 ≤ |G| ≤ 26` remain open (all orders `≤ 12` and `F_21` are proved UNSAT, and `Heis(𝔽_3)` of order `27` is proved SAT in `v1.1.0`).
 
 ---
 <!-- FILE: LIMITATIONS.md -->
@@ -122,12 +125,13 @@ every scope boundary, limitation, and remaining open question of this work:
 1. **Not Peer Reviewed (AI-Assisted Preprint):** This repository accompanies an independent
    research preprint produced under human direction with AI assistance. All mathematical
    trust rests on reproducible machine verification rather than journal refereeing.
-2. **Concrete Lean `NonVacuity` Instances for Cyclotomic `D_5(11)` and `D_5(20)`:**
-   While `theorem_d5_card_11` and `theorem_d5_card_20` are 6-kernel verified over ANY
-   `StarField K` containing the stated algebraic elements (`ζ_5, a, b` and `I, ζ_5, h, hd`),
-   explicit finite-extension `StarField` towers inhabiting `D_5(11)` and `D_5(20)` inside
-   `NonVacuity.lean` are deferred to v1.1. Concrete `ℂ` inhabitation is currently verified
-   symbolically in SymPy (`D_5(11)`) and to 80-digit `mpmath` precision (`D_5(20)`, residual `< 10⁻⁵⁰`).
+2. **Concrete Lean `NonVacuity` Instance for `D_5(20)` (`D_5(11)` Closed in `v1.1.0`):**
+   While `theorem_d5_card_11` now has a full constructive 4-step quadratic `StarField` tower
+   witness `NonVacuity.nonvacuity_d5_card_11` over `Q5baI = ℚ(√5, b, a, i)` inside Lean 4.35.0,
+   constructing a concrete algebraic `StarField` tower inhabiting `D_5(20)` inside `NonVacuity.lean`
+   remains open (`theorem_d5_card_20` is 6-kernel verified over ANY `StarField K` containing the
+   stated unimodular roots, and concrete `ℂ` inhabitation is verified to 80-digit `mpmath` precision
+   with residual `< 10⁻⁵⁰`).
 3. **Bridge Spectrum Assembly (`theorem_spectrum_all_101`):**
    The Lean proof suite verifies: (i) the general `(k+1, k)` bridge `theorem_bridge_isQLS`
    and cardinality additivity `bridgeQLS_card_additive`, (ii) every new primitive crystal
@@ -142,14 +146,16 @@ every scope boundary, limitation, and remaining open question of this work:
    certified by CaDiCaL 1.9.5 DRAT proofs verified by our independent `#![forbid(unsafe_code)]`
    Rust RUP/RAT checker (not yet replayed inside Lean via LRAT).
 5. **Remaining Open Orders for `MCISQLS(n)`:**
-   Our three crystals (`n = 7, 8, 9`) plus universal multiplicative closure generate an infinite
-   family across ALL residue classes `n mod 4 ∈ {0, 1, 2, 3}` (e.g. `49, 56, 63, 64, 72, 81, ...`),
+   Our four crystals (`n = 7, 8, 9, 11`) plus universal multiplicative closure generate an infinite
+   family across ALL residue classes `n mod 4 ∈ {0, 1, 2, 3}` (e.g. `49, 56, 63, 64, 72, 77, 81, 121, ...`),
    breaking the `n ≡ 2 (mod 4)` barrier completely. However, existence of `MCISQLS(n)` for
-   primitive primes `p ≥ 11` (`p = 11, 13, 17, 19, ...`) and arbitrary odd integers not divisible
-   by `7, 8, 9` or `4k + 2` remains open.
+   primitive primes `p ≥ 13` (`p = 13, 17, 19, ...`) and arbitrary odd integers not divisible
+   by `7, 8, 9, 11` or `4k + 2` remains open.
 6. **Non-Abelian Groups in `MCOQLS` Construction 3.2:**
-   Our exhaustive obstruction analysis for order `≤ 8` covers all finite abelian groups; non-abelian
-   groups (`S_3, D_4, Q_8`) are not included in the DRAT certificate table.
+   `v1.1.0` proves complete kernel-checked obstructions on ALL 7 non-abelian groups of order `≤ 12`
+   (`S_3, D_4, Q_8, D_5, A_4, D_6, Dic_3`) plus `F_21 = ℤ_7 ⋊ ℤ_3`, and establishes the first-ever
+   non-abelian Construction 3.2 witness on `Heis(𝔽_3)` of order `27`. Classification of intermediate
+   non-abelian groups of orders `14 ≤ |G| ≤ 26` remains open.
 7. **Windows `lake comparator` Sandbox Flag:**
    On Windows hosts (where Linux `bwrap` namespaces do not exist), local replay uses
    `lake comparator --config comparator.json --paranoid --inadvisably-no-sandbox`.
@@ -188,7 +194,7 @@ lake comparator --config comparator.json --paranoid --inadvisably-no-sandbox
 
 Expected result: zero warnings, zero errors, every theorem strictly within
 `[propext, Classical.choice, Quot.sound]`, and all 6 kernels (`lean`, `leanchecker`,
-`lean4lean`, `nanoda_bin`, `con-leche`, `con-ron`) accept all 15 headline theorems.
+`lean4lean`, `nanoda_bin`, `con-leche`, `con-ron`) accept all 17 headline theorems.
 
 ## 3. Layer 2 & 3 — Native, Assembly & Tsotchke Differential Oracles
 
@@ -261,11 +267,11 @@ three linked open frontiers in Quantum Combinatorial Design Theory:
 
 ```text
 +-----------------------------------------------------------------------------+
-| LAYER 1: FORMAL PROOF CORE (Lean 4.35.0, Zero Mathlib, 15 Headline Thms)    |
+| LAYER 1: FORMAL PROOF CORE (Lean 4.35.0, Zero Mathlib, 17 Headline Thms)    |
 |  QLDF/Algebra.lean -> QuantumLatin.lean -> {MCISQLSCrystals, MCOQLS,        |
 |  SpectrumHadamard, SpectrumClosures} -> Challenge/Solution -> 6 Kernels     |
 |  (lean, leanchecker --paranoid, lean4lean, nanoda_bin, con-leche, con-ron)  |
-|  + NonVacuity.lean (7 concrete algebraic StarFields) + AdversarialTests     |
+|  + NonVacuity.lean (8 concrete algebraic StarFields) + AdversarialTests     |
 +-----------------------------------------------------------------------------+
                                       |
                                       v
@@ -280,7 +286,7 @@ three linked open frontiers in Quantum Combinatorial Design Theory:
                                       v
 +-----------------------------------------------------------------------------+
 | LAYER 3: POLYGLOT EXACT INTEGER / ALGEBRAIC DIFFERENTIAL ORACLES            |
-|  * x86-64 NASM Assembly (Win64 + SysV ELF64 dual ABI) + C11 (5 exact checks)|
+|  * x86-64 NASM Assembly (Win64 + SysV ELF64 dual ABI) + C11 (7 exact checks)|
 |  * C++20 Ring8 Z[i,sqrt(5),sqrt(6)] & Gaussian Z[i] verifier                |
 |  * Zig 128-bit exact integer/quadratic verifier + unit tests                |
 |  * Safe Rust (#![forbid(unsafe_code)]) oracle + RUP/RAT DRAT proof checker  |
@@ -307,8 +313,8 @@ three linked open frontiers in Quantum Combinatorial Design Theory:
 
 1. `QLDF.Algebra` — zero-import `StarRing`, `StarField`, `finSum`, `RatK`.
 2. `QLDF.QuantumLatin` — literal definitions (`IsQLS`, `RayEq`, `HasCardinality`, `IsMCQLS`, `IsMCISQLS`, `IsPuncturedArray`) and core structural theorems (`phiHadamard_isQLS`, `diagExt_isQLS`, `bridgeQLS_isQLS`, `cyclicSchurPunctured_isPunctured`, `blockTensorMCISQLS_core`).
-3. `QLDF.MCISQLSCrystals` — `groupTensor_isMCISQLS`, `mcisqls_7_family`, `mcisqls_7_rational`, `mcisqls_7_ratK`, `mcisqls_7_genus0_curve`, `mcisqls_8_complex`, `mcisqls_9_golden`, `blockTensorMCISQLS_isMCISQLS`.
-4. `QLDF.MCOQLS` — `FinGroup`, `IsConstruction32Pair`, `zmod_even_no_orthomorphism`, `c32_unsat_zmod_even`, `c32_unsat_z3`, `c32_unsat_z2xz2`, `c32_unsat_z5`, `c32_sat_z3xz3`, `c32_sat_z11`.
+3. `QLDF.MCISQLSCrystals` — `groupTensor_isMCISQLS`, `mcisqls_7_family`, `mcisqls_7_rational`, `mcisqls_7_ratK`, `mcisqls_7_genus0_curve`, `mcisqls_8_complex`, `mcisqls_9_golden`, `mcisqls_11_flat`, `blockTensorMCISQLS_isMCISQLS`.
+4. `QLDF.MCOQLS` — `FinGroup`, `IsTwoSidedGroup`, `IsConstruction32Pair`, `aut_isOrthomorphism_iff_fpf`, `zmod_even_no_orthomorphism`, `c32_unsat_zmod_even`, `c32_unsat_z3`, `c32_unsat_z2xz2`, `c32_unsat_z5`, `c32_sat_z3xz3`, `c32_sat_z11`, `c32_unsat_{s3,d4,q8,d5,a4,d6,dic3,f21}`, `c32_sat_heis3`.
 5. `QLDF.SpectrumHadamard` — `qls23_card_528`, `qls7_card_41`, `qls7_card_45`, `qls4_c4`, `qls4_c16`, `d4_c5`.
 6. `QLDF.SpectrumClosures` — `d5_c11_isPunctured`, `d5_c20_hankel_isPunctured`, `realO4_V_isONB`, `comp34QLS7_isQLS`, `bridgeQLS_card_additive`, `spectrum_closure_v7_all_19`, `spectrum_closure_v9_all_13`, `spectrum_closure_v11_all_68`, `newly_closed_count_101`.
 7. `Challenge` / `Solution` / `PalomarChallenge` / `PalomarSolution` — Palomar 6-kernel statement/solution boundary.
@@ -336,14 +342,14 @@ design literature (`arXiv:2607.19969v2`, `arXiv:2608.12607v1`, `arXiv:2609.24653
 | Punctured Orthonormal Array `D_k` | `arXiv:2607.19969v2` (punctured QLS bridges) | `QLDF.QuantumLatin.IsPuncturedArray` | **Exact literal match**: `(k+1) × (k+1)` array in `K^k` with diagonal punctured so every off-diagonal row and column of `k` entries is orthonormal. |
 | Construction 3.2 Pair `(θ, η)` for `MCOQLS(n)` | `arXiv:2609.29070v1` Constr. 3.2 | `QLDF.MCOQLS.IsConstruction32Pair` | **Exact literal match**: `θ(0) = 0`, `η ∈ Aut(G)`, orthogonal orthomorphisms `(θ, η)` (`θ`, `θ - id`, `η`, `η - id`, `θ - η` bijective), and full-rank graph `Γ(θ)` not contained in any proper subgroup of `G × G`. |
 
-## 2. Headline Theorems Audit (All 15 Palomar 6-Kernel Targets)
+## 2. Headline Theorems Audit (All 17 Palomar 6-Kernel Targets)
 
 | # | Palomar Symbol (`Challenge.lean` / `Solution.lean`) | Scope & Field Specialization | Non-Vacuity Witness |
 | --- | --- | --- | --- |
 | 1 | `theorem_qls23_card_528` | Universal over `StarField K` with `s23, a` (`6a²+11a+6=0`) | `NonVacuity.nonvacuity_qls23_card_528` over `ℚ(√(-23))` |
 | 2 | `theorem_qls7_card_41` | Universal over `StarField K` with `s7, a` (`2a²+3a+2=0`) | `NonVacuity.nonvacuity_qls7_card_41` over `ℚ(√(-7))` |
 | 3 | `theorem_qls7_card_45` | Universal over `StarField K` with `s7, w` (`w²-w+1=0`) | `NonVacuity.nonvacuity_qls7_card_45` over `ℚ(√(-3))` |
-| 4 | `theorem_d5_card_11` | Universal over `StarField K` with `ζ_5, a, b` (`2a²+b²=1`, `a²=b²(ζ_5+ζ_5^4)`) | `ℂ` specialization + SymPy/80-digit mpmath (`python/qldf/oracle.py`) |
+| 4 | `theorem_d5_card_11` | Universal over `StarField K` with `ζ_5, a, b` (`2a²+b²=1`, `a²=b²(ζ_5+ζ_5^4)`) | `NonVacuity.nonvacuity_d5_card_11` over `Q5baI = ℚ(√5, b, a, i)` + SymPy/80-digit mpmath |
 | 5 | `theorem_d5_card_20` | Universal over `StarField K` with `I, ζ_5`, unimodular `h, hd` | `ℂ` specialization + 80-digit mpmath (`err < 10⁻⁵⁰`) |
 | 6 | `theorem_qls7_real_o4_and_comp34` | Universal over `StarField K` (`Real O(4)` & `ℤ_4 comp(3,4)`) | `ℝ ⊂ ℂ` & `ℚ(i) ⊂ ℂ` |
 | 7 | `theorem_bridge_isQLS` | Universal `(k+1, k)` QLS Bridge for ALL `k ≥ 1` | Instantiated via `QLS(4), QLS(3), D_4` (`nonvacuity_qls4_c16`) |
@@ -353,8 +359,10 @@ design literature (`arXiv:2607.19969v2`, `arXiv:2608.12607v1`, `arXiv:2609.24653
 | 11 | `theorem_mcisqls_7_genus0_curve` | Exact genus-0 rational curve `(t(t-1), t-1, t(t+1))/(2t²-t+1)` over ANY `StarField K` | Instantiated at every `t ∈ ℚ \ {0, ±1}` (tested across 120 Hypothesis cases + `t = 2..23`) |
 | 12 | `theorem_mcisqls_8_complex` | First-ever `MCISQLS(n)` for `n ≡ 0 (mod 4)` (`n = 8`) | `NonVacuity.nonvacuity_mcisqls_8_complex` over `ℚ(√5, √6, i)` |
 | 13 | `theorem_mcisqls_9_golden` | Golden-Ratio `MCISQLS(9)` (`n ≡ 1 (mod 4)`) on `ℤ_3 × ℤ_3` | `NonVacuity.nonvacuity_mcisqls_9_golden` over `ℚ(√5)` |
-| 14 | `theorem_mcisqls_multiplicative_closure` | Universal parity-free closure `MCISQLS(n) × MCISQLS(m) × MCQLS(m) → MCISQLS(n·m)` | Instantiated by any pair from `{7, 8, 9, 4k+2}` |
-| 15 | `theorem_mcoqls_obstructions_and_witnesses` | Infinite `ℤ_{2k}` UNSAT + `ℤ_3, ℤ_2×ℤ_2, ℤ_5` UNSAT + `𝔽_9, ℤ_11` SAT | Pure finite group theory (zero hypotheses) |
+| 14 | `theorem_mcisqls_11_flat` | Flat pure-rational `±1/3` primitive prime `MCISQLS(11)` (`n ≡ 3 (mod 4)`, `card = 66`) over `ℚ = RatK` | Zero hypotheses (self-inhabiting over `RatK`!) |
+| 15 | `theorem_mcisqls_multiplicative_closure` | Universal parity-free closure `MCISQLS(n) × MCISQLS(m) × MCQLS(m) → MCISQLS(n·m)` | Instantiated by any pair from `{7, 8, 9, 11, 4k+2}` |
+| 16 | `theorem_mcoqls_obstructions_and_witnesses` | Infinite `ℤ_{2k}` UNSAT + `ℤ_3, ℤ_2×ℤ_2, ℤ_5` UNSAT + `𝔽_9, ℤ_11` SAT | Pure finite group theory (zero hypotheses) |
+| 17 | `theorem_mcoqls_nonabelian_frontier` | Universal FPF-automorphism theorem + UNSAT on all 7 non-abelian groups of order `≤ 12` (`S_3, D_4, Q_8, D_5, A_4, D_6, Dic_3`) & `F_21` + SAT on `Heis(𝔽_3)` (`|G|=27`, `|⟨Γ⟩|=729`) | Pure finite group theory (zero hypotheses) |
 
 ## 3. Explicit Scope Boundary Notes
 
@@ -362,13 +370,14 @@ design literature (`arXiv:2607.19969v2`, `arXiv:2608.12607v1`, `arXiv:2609.24653
   direct constructions (`19 + 13 + 68 + 1 = 101`) while `theorem_bridge_isQLS`, `bridgeQLS_card_additive`,
   `theorem_qls23_card_528`, `theorem_qls7_card_41`, `theorem_qls7_card_45`, `theorem_d5_card_11`,
   `theorem_d5_card_20`, and `theorem_qls7_real_o4_and_comp34` prove the structural QLS/punctured-array
-  constructions; constructing concrete `ℚ(ζ_5, i)` field instances inside `NonVacuity.lean` for
-  `D_5(11)` and `D_5(20)` is tracked as an explicit v1.1 enhancement in `LIMITATIONS.md` (currently
-  verified symbolically in SymPy and to 80 digits in `mpmath`).
-- `MCOQLS` obstructions for `ℤ_7`, `ℤ_2 × ℤ_4`, and `ℤ_2³` are certified by CaDiCaL 1.9.5 +
+  constructions; `D_5(11)` now carries an explicit constructive Lean `StarField` tower
+  (`NonVacuity.nonvacuity_d5_card_11`), while a concrete algebraic tower inside `NonVacuity.lean` for
+  `D_5(20)` remains tracked in `LIMITATIONS.md` (currently verified to 80 digits in `mpmath`).
+- `MCOQLS` abelian obstructions for `ℤ_7`, `ℤ_2 × ℤ_4`, and `ℤ_2³` are certified by CaDiCaL 1.9.5 +
   our independent Safe Rust (`#![forbid(unsafe_code)]`) DRAT checker rather than inside the Lean
-  kernel; all smaller groups (`ℤ_{2k}`, `ℤ_3`, `ℤ_2 × ℤ_2`, `ℤ_5`) AND both threshold SAT witnesses
-  (`𝔽_9`, `ℤ_11`) ARE kernel-checked in Lean 4.35.0.
+  kernel; all smaller abelian groups (`ℤ_{2k}`, `ℤ_3`, `ℤ_2 × ℤ_2`, `ℤ_5`), BOTH abelian threshold
+  SAT witnesses (`𝔽_9`, `ℤ_11`), ALL 7 non-abelian groups of order `≤ 12` + `F_21` (UNSAT), AND
+  `Heis(𝔽_3)` (SAT, order `27`) ARE kernel-checked in Lean 4.35.0.
 
 ---
 <!-- FILE: docs/glossary.md -->

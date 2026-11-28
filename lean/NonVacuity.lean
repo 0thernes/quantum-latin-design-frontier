@@ -26,6 +26,7 @@ open QLDF.Algebra
 open QLDF.QuantumLatin
 open QLDF.MCISQLSCrystals
 open QLDF.SpectrumHadamard
+open QLDF.SpectrumClosures
 
 @[expose] public section
 
@@ -811,6 +812,584 @@ theorem nonvacuity_qls4_c16 :
     · change RatK.mk 5 13 (by decide) * RatK.mk 12 13 (by decide) +
              -(RatK.mk 12 13 (by decide)) * RatK.mk 5 13 (by decide) = 0
       apply ratSound; decide
+
+/-! ### 5. Constructive 4-Step Quadratic Tower `ℚ ⊂ Q5 ⊂ Q5b ⊂ Q5ba ⊂ Q5baI` for `D_5(11)`! -/
+
+theorem QuadK.norm_mul {K : Type} [StarField K] {d : K} {cn : Bool}
+    (x y : QuadK K d cn) :
+    QuadK.norm (QuadK.mul x y) = QuadK.norm x * QuadK.norm y := by
+  simp only [QuadK.norm, QuadK.mul]
+  have sq_add : ∀ u v : K, (u + v) * (u + v) = u * u + v * v + (u * v + v * u) := by
+    intro u v
+    rw [StarRing.left_distrib, right_distrib_k, right_distrib_k,
+        StarRing.add_assoc, ← StarRing.add_assoc (v * u),
+        StarRing.add_comm (v * u + u * v) (v * v),
+        ← StarRing.add_assoc, StarRing.add_comm (v * u) (u * v)]
+  rw [sq_add, sq_add]
+  have cross_eq :
+      (x.re * y.re) * (d * (x.im * y.im)) + (d * (x.im * y.im)) * (x.re * y.re) =
+      d * ((x.re * y.im) * (x.im * y.re) + (x.im * y.re) * (x.re * y.im)) := by
+    have h1 : (x.re * y.re) * (d * (x.im * y.im)) = d * ((x.re * y.im) * (x.im * y.re)) := by
+      rw [StarRing.mul_comm (x.re * y.re) (d * (x.im * y.im)), StarRing.mul_assoc d]
+      congr 1
+      calc (x.im * y.im) * (x.re * y.re) = (x.im * x.re) * (y.im * y.re) := mul_four_swap _ _ _ _
+        _ = (x.re * x.im) * (y.im * y.re) := by rw [StarRing.mul_comm x.im x.re]
+        _ = (x.re * y.im) * (x.im * y.re) := mul_four_swap _ _ _ _
+    have h2 : (d * (x.im * y.im)) * (x.re * y.re) = d * ((x.im * y.re) * (x.re * y.im)) := by
+      rw [StarRing.mul_comm (d * (x.im * y.im)) (x.re * y.re), h1, StarRing.mul_comm (x.re * y.im)]
+    rw [StarRing.left_distrib, h1, h2]
+  rw [StarRing.left_distrib, neg_add_distrib_k, ← cross_eq]
+  have cancel_cross : ∀ P Q R : K, (P + R) + (Q + -R) = P + Q := by
+    intro P Q R
+    rw [add_four_swap, StarRing.add_neg, add_zero_k]
+  rw [cancel_cross]
+  rw [right_distrib_k, StarRing.left_distrib (x.re * x.re), neg_mul_k,
+      StarRing.left_distrib (d * (x.im * x.im)), mul_neg_k, mul_neg_k,
+      neg_add_distrib_k, neg_neg_k, StarRing.left_distrib, neg_add_distrib_k]
+  rw [add_four_swap (x.re * y.re * (x.re * y.re)),
+      StarRing.add_comm (-(d * (x.im * x.im) * (y.re * y.re)))]
+  congr 1
+  · congr 1
+    · exact mul_four_swap x.re y.re x.re y.re
+    · congr 1
+      calc d * ((x.re * y.im) * (x.re * y.im))
+          = d * ((x.re * x.re) * (y.im * y.im)) := by rw [mul_four_swap]
+        _ = (x.re * x.re) * (d * (y.im * y.im)) := by
+              rw [StarRing.mul_comm d, StarRing.mul_assoc, StarRing.mul_comm (y.im * y.im) d]
+  · congr 1
+    · calc (d * (x.im * y.im)) * (d * (x.im * y.im))
+          = (d * d) * ((x.im * y.im) * (x.im * y.im)) := mul_four_swap _ _ _ _
+        _ = (d * d) * ((x.im * x.im) * (y.im * y.im)) := by rw [mul_four_swap x.im y.im x.im y.im]
+        _ = (d * (x.im * x.im)) * (d * (y.im * y.im)) := (mul_four_swap _ _ _ _).symm
+    · congr 1
+      calc d * ((x.im * y.re) * (x.im * y.re))
+          = d * ((x.im * x.im) * (y.re * y.re)) := by rw [mul_four_swap]
+        _ = (d * (x.im * x.im)) * (y.re * y.re) := (StarRing.mul_assoc _ _ _).symm
+
+private theorem q5_norm_mul (x y : Q5) : QuadK.norm (x * y) = QuadK.norm x * QuadK.norm y :=
+  QuadK.norm_mul x y
+
+/-- `d1 = √5 / 5 ∈ Q5`. -/
+def q5_d1 : Q5 := ⟨0, RatK.mk 1 5 (by decide)⟩
+
+private theorem q5_sq_re_not_neg (x : Q5) (r : RatK)
+    (hr : ∃ (u v : Int) (hv : v ≠ 0), r = RatK.mk u v hv ∧ 0 < u * v)
+    (h : x.re * x.re + ofNatK 5 * (x.im * x.im) = -r) : False := by
+  have hsum : (x.re * x.re + ofNatK 5 * (x.im * x.im)) + r = 0 := by
+    rw [h, neg_add_k]
+  rcases hr with ⟨u, v, hv, rfl, hpos⟩
+  refine Quotient.inductionOn₂ x.re x.im (fun a b hs => ?_) hsum
+  rw [RatK.ofNatK_eq] at hs
+  have heq := Quotient.exact hs
+  change (((a.num * a.num) * (1 * (b.den * b.den)) +
+           ((5 : Int) * (b.num * b.num)) * (a.den * a.den)) * v +
+          u * ((a.den * a.den) * (1 * (b.den * b.den)))) * 1 =
+         0 * (((a.den * a.den) * (1 * (b.den * b.den))) * v) at heq
+  let A := a.num * b.den * v
+  let B := b.num * a.den * v
+  let D := a.den * b.den
+  have hA := int_sq_nonneg A
+  have hB := int_sq_nonneg B
+  have hD : 0 < D * D := by
+    have h0 := int_sq_nonneg D
+    have hne : D * D ≠ 0 := Int.mul_ne_zero (Int.mul_ne_zero a.den_ne b.den_ne) (Int.mul_ne_zero a.den_ne b.den_ne)
+    omega
+  have hid : A * A + 5 * (B * B) + (u * v) * (D * D) = 0 := by
+    dsimp only [A, B, D]; grind
+  have h5B : 0 ≤ 5 * (B * B) := Int.mul_nonneg (by decide) hB
+  have huvD : 0 < (u * v) * (D * D) := Int.mul_pos hpos hD
+  omega
+
+theorem q5_hns_d1 : ∀ u v : Q5, u * u + -(q5_d1 * (v * v)) = 0 → u = 0 ∧ v = 0 := by
+  intro u v h
+  by_cases hv : v = 0
+  · subst hv
+    have hu2 : u * u = 0 := by simpa [zero_mul_k, mul_zero_k, neg_zero_k, add_zero_k] using h
+    exact ⟨(mul_eq_zero_iff.mp hu2).elim id id, rfl⟩
+  · exfalso
+    let q : Q5 := u * StarField.inv v
+    have hq2 : q * q = q5_d1 := by
+      have huv : u * u = q5_d1 * (v * v) := eq_of_sub_eq_zero h
+      have hvinv := StarField.mul_inv v hv
+      calc q * q = (u * u) * (StarField.inv v * StarField.inv v) := mul_four_swap _ _ _ _
+        _ = q5_d1 * ((v * StarField.inv v) * (v * StarField.inv v)) := by
+              rw [huv, StarRing.mul_assoc, mul_four_swap v v (StarField.inv v) (StarField.inv v)]
+        _ = q5_d1 := by rw [hvinv, StarRing.one_mul, mul_one_k]
+    have hre : q.re * q.re + ofNatK 5 * (q.im * q.im) = 0 := congrArg QuadK.re hq2
+    have hsum4 : q.re * q.re + ofNatK 5 * (q.im * q.im) + ofNatK 1 * (0 * 0) + ofNatK 1 * (0 * 0) = 0 := by
+      simpa [zero_mul_k, mul_zero_k, add_zero_k] using hre
+    have ⟨hr0, hi0, _, _⟩ := ratK_sq_nonneg_sum4 5 1 1 (by decide) (by decide) (by decide) hsum4
+    have him : q.re * q.im + q.im * q.re = RatK.mk 1 5 (by decide) := congrArg QuadK.im hq2
+    rw [hr0, hi0, zero_mul_k, StarRing.zero_add] at him
+    have h15 := Quotient.exact him
+    change (0 : Int) * 5 = 1 * 1 at h15
+    omega
+
+abbrev Q5b := QuadK Q5 q5_d1 false
+
+instance : StarField Q5b := QuadK.mk_starField rfl q5_hns_d1
+
+/-- `a² = (5 - √5)/10 = 1/2 - (1/10)√5 ∈ Q5`. -/
+def q5_a2 : Q5 := ⟨RatK.mk 1 2 (by decide), RatK.mk (-1) 10 (by decide)⟩
+def q5b_d2 : Q5b := QuadK.embed q5_a2
+
+private theorem q5_two_ne_zero : ofNatK (K := Q5) 2 ≠ 0 :=
+  ratK_ofNat_embed_ne rfl (by decide)
+
+theorem q5b_hns_d2 : ∀ u v : Q5b, u * u + -(q5b_d2 * (v * v)) = 0 → u = 0 ∧ v = 0 := by
+  intro u v h
+  by_cases hv : v = 0
+  · subst hv
+    have hu2 : u * u = 0 := by simpa [zero_mul_k, mul_zero_k, neg_zero_k, add_zero_k] using h
+    exact ⟨(mul_eq_zero_iff.mp hu2).elim id id, rfl⟩
+  · exfalso
+    let q : Q5b := u * StarField.inv v
+    have hq2 : q * q = q5b_d2 := by
+      have huv : u * u = q5b_d2 * (v * v) := eq_of_sub_eq_zero h
+      have hvinv := StarField.mul_inv v hv
+      calc q * q = (u * u) * (StarField.inv v * StarField.inv v) := mul_four_swap _ _ _ _
+        _ = q5b_d2 * ((v * StarField.inv v) * (v * StarField.inv v)) := by
+              rw [huv, StarRing.mul_assoc, mul_four_swap v v (StarField.inv v) (StarField.inv v)]
+        _ = q5b_d2 := by rw [hvinv, StarRing.one_mul, mul_one_k]
+    have hq_re : q.re * q.re + q5_d1 * (q.im * q.im) = q5_a2 := congrArg QuadK.re hq2
+    have hq_im : q.re * q.im + q.im * q.re = 0 := congrArg QuadK.im hq2
+    have h2qr : ofNatK (K := Q5) 2 * (q.re * q.im) = 0 := by
+      have : ofNatK (K := Q5) 2 * (q.re * q.im) = q.re * q.im + q.im * q.re := by
+        change (0 + 1 + 1) * (q.re * q.im) = q.re * q.im + q.im * q.re
+        rw [StarRing.zero_add, right_distrib_k, StarRing.one_mul, StarRing.mul_comm q.im q.re]
+      rw [this]; exact hq_im
+    have hqr0 : q.re * q.im = 0 := (mul_eq_zero_iff.mp h2qr).resolve_left q5_two_ne_zero
+    have hna2 : QuadK.norm q5_a2 = RatK.mk 1 5 (by decide) := by
+      change RatK.mk 1 2 (by decide) * RatK.mk 1 2 (by decide) +
+             -(ofNatK 5 * (RatK.mk (-1) 10 (by decide) * RatK.mk (-1) 10 (by decide))) = RatK.mk 1 5 (by decide)
+      rw [RatK.ofNatK_eq]; apply ratSound; decide
+    have hnd1 : QuadK.norm q5_d1 = RatK.mk (-1) 5 (by decide) := by
+      change (0 : RatK) * 0 + -(ofNatK 5 * (RatK.mk 1 5 (by decide) * RatK.mk 1 5 (by decide))) = RatK.mk (-1) 5 (by decide)
+      rw [RatK.ofNatK_eq]; apply ratSound; decide
+    rcases mul_eq_zero_iff.mp hqr0 with hr0 | hi0
+    · rw [hr0, zero_mul_k, StarRing.zero_add] at hq_re
+      have hn := congrArg QuadK.norm hq_re
+      rw [q5_norm_mul, q5_norm_mul, hnd1, hna2] at hn
+      have hneg1 : QuadK.norm q.im * QuadK.norm q.im + -(-(ofNatK 1) * (1 * 1)) = 0 := by
+        have hm5 : RatK.mk (-5) 1 (by decide) * (RatK.mk (-1) 5 (by decide) * (QuadK.norm q.im * QuadK.norm q.im)) =
+                   RatK.mk (-5) 1 (by decide) * RatK.mk 1 5 (by decide) := congrArg (fun t => RatK.mk (-5) 1 (by decide) * t) hn
+        have hL : RatK.mk (-5) 1 (by decide) * RatK.mk (-1) 5 (by decide) = 1 := by apply ratSound; decide
+        have hR : RatK.mk (-5) 1 (by decide) * RatK.mk 1 5 (by decide) = -(1 : RatK) := by apply ratSound; decide
+        rw [← StarRing.mul_assoc, hL, StarRing.one_mul, hR] at hm5
+        have h11 : -(-(ofNatK (K := RatK) 1) * (1 * 1)) = 1 := by
+          rw [RatK.ofNatK_eq]; apply ratSound; decide
+        rw [hm5, h11, neg_add_k]
+      have ⟨_, h10⟩ := ratK_hns_neg 1 (by decide) _ _ hneg1
+      exact StarField.one_ne_zero h10
+    · rw [hi0, zero_mul_k, mul_zero_k, add_zero_k] at hq_re
+      have hn := congrArg QuadK.norm hq_re
+      rw [q5_norm_mul, hna2] at hn
+      have h5sq : (ofNatK 5 * QuadK.norm q.re) * (ofNatK 5 * QuadK.norm q.re) + -(ofNatK 5 * (1 * 1)) = 0 := by
+        have h25 : ofNatK (K := RatK) 5 * (ofNatK 5 * (QuadK.norm q.re * QuadK.norm q.re)) = ofNatK 5 := by
+          rw [hn, RatK.ofNatK_eq]; apply ratSound; decide
+        have h55 : (ofNatK 5 * QuadK.norm q.re) * (ofNatK 5 * QuadK.norm q.re) =
+                   ofNatK 5 * (ofNatK 5 * (QuadK.norm q.re * QuadK.norm q.re)) := by
+          rw [mul_four_swap, StarRing.mul_assoc]
+        rw [h55, h25, mul_one_k, mul_one_k, StarRing.add_neg]
+      have ⟨_, h10⟩ := ratK_hns_pos_sqfree 5 (by decide) (by decide) _ _ h5sq
+      exact StarField.one_ne_zero h10
+
+abbrev Q5ba := QuadK Q5b q5b_d2 false
+
+instance : StarField Q5ba := QuadK.mk_starField rfl q5b_hns_d2
+
+private theorem q5b_two_ne_zero : ofNatK (K := Q5b) 2 ≠ 0 := by
+  rw [QuadK.embed_ofNat rfl 2]
+  exact QuadK.embed_ne_zero q5_two_ne_zero
+
+theorem q5ba_hns_neg1 : ∀ u v : Q5ba, u * u + -(-(1 : Q5ba) * (v * v)) = 0 → u = 0 ∧ v = 0 := by
+  intro u v h
+  by_cases hv : v = 0
+  · subst hv
+    have hu2 : u * u = 0 := by simpa [zero_mul_k, mul_zero_k, neg_zero_k, add_zero_k] using h
+    exact ⟨(mul_eq_zero_iff.mp hu2).elim id id, rfl⟩
+  · exfalso
+    let q : Q5ba := u * StarField.inv v
+    have hq2 : q * q = -(1 : Q5ba) := by
+      have huv : u * u = -(1 : Q5ba) * (v * v) := eq_of_sub_eq_zero h
+      have hvinv := StarField.mul_inv v hv
+      calc q * q = (u * u) * (StarField.inv v * StarField.inv v) := mul_four_swap _ _ _ _
+        _ = -(1 : Q5ba) * ((v * StarField.inv v) * (v * StarField.inv v)) := by
+              rw [huv, StarRing.mul_assoc, mul_four_swap v v (StarField.inv v) (StarField.inv v)]
+        _ = -(1 : Q5ba) := by rw [hvinv, StarRing.one_mul, mul_one_k]
+    have hq_re : q.re * q.re + q5b_d2 * (q.im * q.im) = -(1 : Q5b) := congrArg QuadK.re hq2
+    have hq_im : q.re * q.im + q.im * q.re = 0 := congrArg QuadK.im hq2
+    have h2qr : ofNatK (K := Q5b) 2 * (q.re * q.im) = 0 := by
+      have : ofNatK (K := Q5b) 2 * (q.re * q.im) = q.re * q.im + q.im * q.re := by
+        change (0 + 1 + 1) * (q.re * q.im) = q.re * q.im + q.im * q.re
+        rw [StarRing.zero_add, right_distrib_k, StarRing.one_mul, StarRing.mul_comm q.im q.re]
+      rw [this]; exact hq_im
+    have hqr0 : q.re * q.im = 0 := (mul_eq_zero_iff.mp h2qr).resolve_left q5b_two_ne_zero
+    -- Helper: if `z² = QuadK.embed c` in `Q5b` where `c.re < 0` and `c.im ≤ 0`, contradiction!
+    have kill_q5b : ∀ (z : Q5b) (c : Q5),
+        z * z = QuadK.embed c →
+        (∃ (u v : Int) (hv : v ≠ 0), c.re = -(RatK.mk u v hv) ∧ 0 < u * v) →
+        (c.im = 0 ∨ ∃ (u v : Int) (hv : v ≠ 0), c.im = -(RatK.mk u v hv) ∧ 0 < u * v) →
+        False := by
+      intro z c hz hc_re hc_im
+      have hz_re : z.re * z.re + q5_d1 * (z.im * z.im) = c := congrArg QuadK.re hz
+      have hz_im : z.re * z.im + z.im * z.re = 0 := congrArg QuadK.im hz
+      have h2z : ofNatK (K := Q5) 2 * (z.re * z.im) = 0 := by
+        have : ofNatK (K := Q5) 2 * (z.re * z.im) = z.re * z.im + z.im * z.re := by
+          change (0 + 1 + 1) * (z.re * z.im) = z.re * z.im + z.im * z.re
+          rw [StarRing.zero_add, right_distrib_k, StarRing.one_mul, StarRing.mul_comm z.im z.re]
+        rw [this]; exact hz_im
+      have hz0 : z.re * z.im = 0 := (mul_eq_zero_iff.mp h2z).resolve_left q5_two_ne_zero
+      rcases mul_eq_zero_iff.mp hz0 with zr0 | zi0
+      · rw [zr0, zero_mul_k, StarRing.zero_add] at hz_re
+        -- `q5_d1 * z.im² = c` ⇒ multiply by `s5 = ⟨0, 1⟩`: `z.im² = s5 * c = ⟨5*c.im, c.re⟩`!
+        have hm := congrArg (fun t => (QuadK.gen : Q5) * t) hz_re
+        have hs5d1 : (QuadK.gen : Q5) * q5_d1 = 1 := by
+          apply QuadK.ext
+          · change (0 : RatK) * 0 + ofNatK 5 * (1 * RatK.mk 1 5 (by decide)) = 1
+            rw [RatK.ofNatK_eq]; apply ratSound; decide
+          · change (0 : RatK) * RatK.mk 1 5 (by decide) + 1 * 0 = 0
+            apply ratSound; decide
+        rw [← StarRing.mul_assoc, hs5d1, StarRing.one_mul] at hm
+        have hre : z.im.re * z.im.re + ofNatK 5 * (z.im.im * z.im.im) =
+                   0 * c.re + ofNatK 5 * (1 * c.im) := congrArg QuadK.re hm
+        rw [zero_mul_k, StarRing.zero_add, StarRing.one_mul] at hre
+        rcases hc_im with him0 | ⟨u, v, hv, him_eq, hpos⟩
+        · rw [him0, mul_zero_k] at hre
+          have hsum4 : z.im.re * z.im.re + ofNatK 5 * (z.im.im * z.im.im) + ofNatK 1 * (0 * 0) + ofNatK 1 * (0 * 0) = 0 := by
+            simpa [zero_mul_k, mul_zero_k, add_zero_k] using hre
+          have ⟨e1, e2, _, _⟩ := ratK_sq_nonneg_sum4 5 1 1 (by decide) (by decide) (by decide) hsum4
+          have himz : z.im = 0 := QuadK.ext e1 e2
+          rw [himz, zero_mul_k, mul_zero_k] at hz_re
+          rcases hc_re with ⟨u, v, hv, hcre, hpos⟩
+          have hcre0 : c.re = 0 := (congrArg QuadK.re hz_re).symm
+          rw [hcre0] at hcre
+          have h0 : RatK.mk u v hv = 0 := by rw [← neg_neg_k (RatK.mk u v hv), ← hcre, neg_zero_k]
+          have hu0 : u = 0 := by
+            have heq := Quotient.exact h0
+            change u * 1 = 0 * v at heq; omega
+          rw [hu0, Int.zero_mul] at hpos; omega
+        · rw [him_eq, mul_neg_k] at hre
+          exact q5_sq_re_not_neg z.im (ofNatK 5 * RatK.mk u v hv)
+            ⟨5 * u, 1 * v, Int.mul_ne_zero (by decide) hv, by rw [RatK.ofNatK_eq]; rfl,
+             by have : (5 * u) * (1 * v) = 5 * (u * v) := by grind
+                omega⟩ hre
+      · rw [zi0, zero_mul_k, mul_zero_k, add_zero_k] at hz_re
+        rcases hc_re with ⟨u, v, hv, hcre, hpos⟩
+        have hre : z.re.re * z.re.re + ofNatK 5 * (z.re.im * z.re.im) = c.re := congrArg QuadK.re hz_re
+        rw [hcre] at hre
+        exact q5_sq_re_not_neg z.re (RatK.mk u v hv) ⟨u, v, hv, rfl, hpos⟩ hre
+    rcases mul_eq_zero_iff.mp hqr0 with hr0 | hi0
+    · rw [hr0, zero_mul_k, StarRing.zero_add] at hq_re
+      -- `q5b_d2 * q.im² = -1` ⇒ multiply by `embed ⟨5/2, 1/2⟩`: `q.im² = embed ⟨-5/2, -1/2⟩`!
+      let inv_a2 : Q5 := ⟨RatK.mk 5 2 (by decide), RatK.mk 1 2 (by decide)⟩
+      have hm := congrArg (fun t => QuadK.embed (d := q5_d1) (conjNeg := false) inv_a2 * t) hq_re
+      have hinv_a2_mul : QuadK.embed (d := q5_d1) (conjNeg := false) inv_a2 * q5b_d2 = 1 := by
+        apply QuadK.ext
+        · apply QuadK.ext
+          · change (RatK.mk 5 2 (by decide) * RatK.mk 1 2 (by decide) +
+                    ofNatK 5 * (RatK.mk 1 2 (by decide) * RatK.mk (-1) 10 (by decide))) +
+                   (q5_d1 * (0 * 0)).re = 1
+            rw [zero_mul_k, mul_zero_k]
+            change (RatK.mk 5 2 (by decide) * RatK.mk 1 2 (by decide) +
+                    ofNatK 5 * (RatK.mk 1 2 (by decide) * RatK.mk (-1) 10 (by decide))) + 0 = 1
+            rw [RatK.ofNatK_eq]
+            apply ratSound; decide
+          · change (RatK.mk 5 2 (by decide) * RatK.mk (-1) 10 (by decide) +
+                    RatK.mk 1 2 (by decide) * RatK.mk 1 2 (by decide)) +
+                   (q5_d1 * (0 * 0)).im = 0
+            rw [zero_mul_k, mul_zero_k]
+            change (RatK.mk 5 2 (by decide) * RatK.mk (-1) 10 (by decide) +
+                    RatK.mk 1 2 (by decide) * RatK.mk 1 2 (by decide)) + 0 = 0
+            apply ratSound; decide
+        · change inv_a2 * 0 + 0 * q5_a2 = 0; rw [mul_zero_k, zero_mul_k, StarRing.zero_add]
+      rw [← StarRing.mul_assoc, hinv_a2_mul, StarRing.one_mul, mul_neg_k, mul_one_k] at hm
+      have hneg_em : -(QuadK.embed (d := q5_d1) (conjNeg := false) inv_a2) =
+                     QuadK.embed (d := q5_d1) (conjNeg := false) (-inv_a2) := by
+        apply QuadK.ext
+        · rfl
+        · exact neg_zero_k
+      rw [hneg_em] at hm
+      exact kill_q5b q.im (-inv_a2) hm
+        ⟨5, 2, by decide, rfl, by decide⟩
+        (Or.inr ⟨1, 2, by decide, rfl, by decide⟩)
+    · rw [hi0, zero_mul_k, mul_zero_k, add_zero_k] at hq_re
+      have hneg1 : -(1 : Q5b) = QuadK.embed (d := q5_d1) (conjNeg := false) (-(1 : Q5)) := by
+        apply QuadK.ext
+        · rfl
+        · exact neg_zero_k
+      rw [hneg1] at hq_re
+      exact kill_q5b q.re (-(1 : Q5)) hq_re
+        ⟨1, 1, by decide, rfl, by decide⟩
+        (Or.inl (by change -(0 : RatK) = 0; exact neg_zero_k))
+
+abbrev Q5baI := QuadK Q5ba (-(1 : Q5ba)) true
+
+instance : StarField Q5baI := QuadK.mk_starField (by rw [star_neg_k, StarRing.star_one]) q5ba_hns_neg1
+
+private theorem quadK_embed_mul {K : Type} [StarField K] {d : K} {cn : Bool}
+    (hd : StarRing.star d = d) (x y : K) :
+    letI := QuadK.mk_starRing (conjNeg := cn) hd
+    QuadK.embed (d := d) (conjNeg := cn) (x * y) = QuadK.embed x * QuadK.embed y := by
+  letI := QuadK.mk_starRing (conjNeg := cn) hd
+  apply QuadK.ext
+  · change x * y = x * y + d * (0 * 0)
+    rw [zero_mul_k, mul_zero_k, add_zero_k]
+  · change (0 : K) = x * 0 + 0 * y
+    rw [mul_zero_k, zero_mul_k, add_zero_k]
+
+private theorem quadK_embed_star {K : Type} [StarField K] {d : K} {cn : Bool}
+    (hd : StarRing.star d = d) (x : K) :
+    letI := QuadK.mk_starRing (conjNeg := cn) hd
+    StarRing.star (QuadK.embed (d := d) (conjNeg := cn) x) = QuadK.embed (StarRing.star x) := by
+  letI := QuadK.mk_starRing (conjNeg := cn) hd
+  apply QuadK.ext
+  · rfl
+  · cases cn
+    · change StarRing.star (0 : K) = 0; exact StarRing.star_zero
+    · change -(StarRing.star (0 : K)) = 0; rw [StarRing.star_zero, neg_zero_k]
+
+/-- Embed `Q5` into `Q5baI`. -/
+def emb5 (x : Q5) : Q5baI := QuadK.embed (QuadK.embed (QuadK.embed x))
+
+private theorem emb5_add (x y : Q5) : emb5 (x + y) = emb5 x + emb5 y := by
+  dsimp only [emb5]
+  rw [QuadK.embed_add (d := q5_d1) (conjNeg := false) rfl,
+      QuadK.embed_add (d := q5b_d2) (conjNeg := false) rfl,
+      QuadK.embed_add (d := -(1 : Q5ba)) (conjNeg := true) (by rw [star_neg_k, StarRing.star_one])]
+
+private theorem emb5_mul (x y : Q5) : emb5 (x * y) = emb5 x * emb5 y := by
+  dsimp only [emb5]
+  rw [quadK_embed_mul (d := q5_d1) (cn := false) rfl,
+      quadK_embed_mul (d := q5b_d2) (cn := false) rfl,
+      quadK_embed_mul (d := -(1 : Q5ba)) (cn := true) (by rw [star_neg_k, StarRing.star_one])]
+
+private theorem emb5_star (x : Q5) : StarRing.star (emb5 x) = emb5 x := by
+  dsimp only [emb5]
+  rw [quadK_embed_star (d := -(1 : Q5ba)) (cn := true) (by rw [star_neg_k, StarRing.star_one]),
+      quadK_embed_star (d := q5b_d2) (cn := false) rfl,
+      quadK_embed_star (d := q5_d1) (cn := false) rfl]
+  rfl
+
+/-- Generic `StarField` cyclotomic-5 derivation from the golden quadratic `z + z* = ph`, `z * z* = 1`, `ph² = 1 - ph`. -/
+private theorem d5_11_cyclotomic_from_quad {K : Type} [StarField K] (z ph : K)
+    (hph2 : ph * ph = 1 + -ph) (hz_add : z + StarRing.star z = ph) (hz_mul : z * StarRing.star z = 1) :
+    npowK z 5 = 1 ∧ StarRing.star z = npowK z 4 ∧
+    1 + z + npowK z 2 + npowK z 3 + npowK z 4 = 0 := by
+  have hz2 : z * z = ph * z + -(1 : K) := by
+    have h1 := congrArg (fun t => t * z) hz_add
+    rw [right_distrib_k, StarRing.mul_comm (StarRing.star z) z, hz_mul] at h1
+    have h2 := congrArg (fun t => t + -(1 : K)) h1
+    rw [StarRing.add_assoc, StarRing.add_neg, add_zero_k] at h2
+    exact h2
+  have hz2p : npowK z 2 = ph * z + -(1 : K) := by
+    change z * (z * 1) = _; rw [mul_one_k]; exact hz2
+  have hz3 : npowK z 3 = (-ph) * z + -ph := by
+    change z * npowK z 2 = (-ph) * z + -ph
+    rw [hz2p, StarRing.mul_comm z, right_distrib_k, StarRing.mul_assoc ph z z, hz2,
+        StarRing.left_distrib, ← StarRing.mul_assoc, hph2, right_distrib_k, StarRing.one_mul,
+        neg_mul_k, mul_neg_k, mul_one_k, neg_mul_k, StarRing.one_mul]
+    rw [StarRing.add_assoc (z + -(ph * z)), StarRing.add_comm (-ph) (-z), ← StarRing.add_assoc,
+        StarRing.add_assoc z, StarRing.add_comm (-(ph * z)) (-z), ← StarRing.add_assoc,
+        StarRing.add_neg, StarRing.zero_add]
+  have hz4 : npowK z 4 = -z + ph := by
+    change z * npowK z 3 = -z + ph
+    rw [hz3, StarRing.mul_comm z, right_distrib_k, StarRing.mul_assoc (-ph) z z, hz2,
+        StarRing.left_distrib, ← StarRing.mul_assoc, neg_mul_k, hph2, neg_add_distrib_k,
+        neg_neg_k, right_distrib_k, neg_mul_k, StarRing.one_mul, mul_neg_k, neg_mul_k,
+        mul_one_k, neg_neg_k, neg_mul_k]
+    rw [StarRing.add_assoc (-z + ph * z), StarRing.add_comm ph (-(ph * z)), ← StarRing.add_assoc,
+        StarRing.add_assoc (-z), StarRing.add_neg, add_zero_k]
+  have hz_star_eq4 : StarRing.star z = npowK z 4 := by
+    rw [hz4]
+    have h1 := congrArg (fun t => -z + t) hz_add
+    rw [← StarRing.add_assoc, neg_add_k, StarRing.zero_add] at h1
+    exact h1
+  have hz5 : npowK z 5 = 1 := by
+    change z * npowK z 4 = 1
+    rw [← hz_star_eq4, hz_mul]
+  have hcyc : 1 + z + npowK z 2 + npowK z 3 + npowK z 4 = 0 := by
+    rw [hz2p, hz3, hz4, neg_mul_k]
+    have hsum5 : ∀ (u v w : K), 1 + u + (v + -(1 : K)) + (-v + -w) + (-u + w) = 0 := by
+      intro u v w
+      rw [StarRing.add_assoc (1 + u), StarRing.add_assoc (1 + u),
+          add_four_swap v (-1) (-v) (-w), StarRing.add_neg, StarRing.zero_add,
+          add_four_swap (-1) (-w) (-u) w, StarRing.add_comm (-w) w, StarRing.add_neg, add_zero_k,
+          add_four_swap 1 u (-1) (-u), StarRing.add_neg, StarRing.add_neg, add_zero_k]
+    exact hsum5 z (ph * z) ph
+  exact ⟨hz5, hz_star_eq4, hcyc⟩
+
+/-- **CONSTRUCTIVE NON-VACUITY OF `D_5(11)` (`Stmt_D5_Card11`):**
+    Explicit 4-step quadratic `StarField` tower `Q5baI = ℚ(√5, b, a, i)` inhabiting
+    `Solution.theorem_d5_card_11` with ZERO unproved hypotheses! -/
+theorem nonvacuity_d5_card_11 :
+    ∃ (z a b : Q5baI), IsPuncturedArray (d5_11 z a b) ∧ IsQLS (diagExt (d5_11 z a b)) := by
+  let a : Q5baI := QuadK.embed (QuadK.gen : Q5ba)
+  let b : Q5baI := QuadK.embed (QuadK.embed (QuadK.gen : Q5b))
+  let I : Q5baI := QuadK.gen
+  let c5p : Q5 := ⟨RatK.mk 5 2 (by decide), RatK.mk 1 2 (by decide)⟩       -- (5 + √5)/2
+  let phiM : Q5 := ⟨RatK.mk (-1) 2 (by decide), RatK.mk 1 2 (by decide)⟩    -- (√5 - 1)/2
+  let half : Q5 := ⟨RatK.mk 1 2 (by decide), 0⟩                             -- 1/2
+  let w : Q5baI := I * a * emb5 c5p
+  let z : Q5baI := emb5 (half * phiM) + emb5 half * w
+  -- Base algebra equations in `Q5baI`:
+  have hI2 : I * I = -(1 : Q5baI) := by
+    apply QuadK.ext
+    · change 0 * 0 + -(1 : Q5ba) * (1 * 1) = -(1 : Q5ba)
+      simp [zero_mul_k, StarRing.zero_add, mul_one_k]
+    · change 0 * 1 + 1 * 0 = -(0 : Q5ba)
+      simp [zero_mul_k, mul_zero_k, StarRing.zero_add, neg_zero_k]
+  have hI_star : StarRing.star I = -I := by
+    apply QuadK.ext
+    · change StarRing.star (0 : Q5ba) = -(0 : Q5ba); rw [StarRing.star_zero, neg_zero_k]
+    · change -(StarRing.star (1 : Q5ba)) = -(1 : Q5ba); rw [StarRing.star_one]
+  have ha_star : StarRing.star a = a := by
+    apply QuadK.ext
+    · apply QuadK.ext
+      · change StarRing.star (0 : Q5b) = 0; exact StarRing.star_zero
+      · change StarRing.star (1 : Q5b) = 1; exact StarRing.star_one
+    · change -(StarRing.star (0 : Q5ba)) = 0; rw [StarRing.star_zero, neg_zero_k]
+  have hb_star : StarRing.star b = b := by
+    apply QuadK.ext
+    · apply QuadK.ext
+      · apply QuadK.ext
+        · change StarRing.star (0 : Q5) = 0; exact StarRing.star_zero
+        · change StarRing.star (1 : Q5) = 1; exact StarRing.star_one
+      · change StarRing.star (0 : Q5b) = 0; exact StarRing.star_zero
+    · change -(StarRing.star (0 : Q5ba)) = 0; rw [StarRing.star_zero, neg_zero_k]
+  have ha2 : a * a = emb5 q5_a2 := by
+    apply QuadK.ext
+    · change (QuadK.gen : Q5ba) * QuadK.gen + -(1 : Q5ba) * (0 * 0) = QuadK.embed q5b_d2
+      rw [zero_mul_k, mul_zero_k, add_zero_k]
+      apply QuadK.ext
+      · change 0 * 0 + q5b_d2 * (1 * 1) = q5b_d2
+        simp [zero_mul_k, StarRing.zero_add, mul_one_k]
+      · change 0 * 1 + 1 * 0 = 0
+        simp [zero_mul_k, mul_zero_k, StarRing.zero_add]
+    · change (QuadK.gen : Q5ba) * 0 + 0 * QuadK.gen = 0
+      simp [zero_mul_k, mul_zero_k, StarRing.zero_add]
+  have hb2 : b * b = emb5 q5_d1 := by
+    apply QuadK.ext
+    · apply QuadK.ext
+      · change ((QuadK.gen : Q5b) * QuadK.gen + q5b_d2 * (0 * 0)) + (-(1 : Q5ba) * (0 * 0)).re = QuadK.embed q5_d1
+        simp only [mul_zero_k, add_zero_k]
+        change (QuadK.gen : Q5b) * QuadK.gen + 0 = QuadK.embed q5_d1
+        rw [add_zero_k]
+        apply QuadK.ext
+        · change 0 * 0 + q5_d1 * (1 * 1) = q5_d1; simp [zero_mul_k, StarRing.zero_add, mul_one_k]
+        · change 0 * 1 + 1 * 0 = 0; simp [zero_mul_k, mul_zero_k, StarRing.zero_add]
+      · change ((QuadK.gen : Q5b) * 0 + 0 * QuadK.gen) + (-(1 : Q5ba) * (0 * 0)).im = 0
+        simp only [zero_mul_k, mul_zero_k, add_zero_k]
+        change (0 : Q5b) + 0 = 0; exact add_zero_k _
+    · change QuadK.embed (QuadK.gen : Q5b) * 0 + 0 * QuadK.embed (QuadK.gen : Q5b) = 0
+      simp [zero_mul_k, mul_zero_k, StarRing.zero_add]
+  -- Identities inside `Q5` (all checked by `ratSound; decide`!):
+  have hq5_a2_c5p : q5_a2 * c5p = 1 := by
+    apply QuadK.ext
+    · change RatK.mk 1 2 (by decide) * RatK.mk 5 2 (by decide) +
+             ofNatK 5 * (RatK.mk (-1) 10 (by decide) * RatK.mk 1 2 (by decide)) = 1
+      rw [RatK.ofNatK_eq]; apply ratSound; decide
+    · change RatK.mk 1 2 (by decide) * RatK.mk 1 2 (by decide) +
+             RatK.mk (-1) 10 (by decide) * RatK.mk 5 2 (by decide) = 0
+      apply ratSound; decide
+  have hq5_phiM_sq : phiM * phiM + phiM = 1 := by
+    apply QuadK.ext
+    · change (RatK.mk (-1) 2 (by decide) * RatK.mk (-1) 2 (by decide) +
+              ofNatK 5 * (RatK.mk 1 2 (by decide) * RatK.mk 1 2 (by decide))) +
+             RatK.mk (-1) 2 (by decide) = 1
+      rw [RatK.ofNatK_eq]; apply ratSound; decide
+    · change (RatK.mk (-1) 2 (by decide) * RatK.mk 1 2 (by decide) +
+              RatK.mk 1 2 (by decide) * RatK.mk (-1) 2 (by decide)) +
+             RatK.mk 1 2 (by decide) = 0
+      -- Wait: `(φ_m)^2 + φ_m = ((√5-1)/2)^2 + (√5-1)/2 = (6-2√5)/4 + (√5-1)/2 = 1`!
+      apply ratSound; decide
+  have hq5_half2 : half + half = 1 := by
+    apply QuadK.ext
+    · change RatK.mk 1 2 (by decide) + RatK.mk 1 2 (by decide) = 1; apply ratSound; decide
+    · change (0 : RatK) + 0 = 0; exact add_zero_k _
+  have hq5_zstar : (half * phiM) * (half * phiM) + half * half * c5p = 1 := by
+    apply QuadK.ext
+    · change ((RatK.mk 1 2 (by decide) * RatK.mk (-1) 2 (by decide) + ofNatK 5 * (0 * RatK.mk 1 2 (by decide))) *
+              (RatK.mk 1 2 (by decide) * RatK.mk (-1) 2 (by decide) + ofNatK 5 * (0 * RatK.mk 1 2 (by decide))) +
+              ofNatK 5 * ((RatK.mk 1 2 (by decide) * RatK.mk 1 2 (by decide) + 0 * RatK.mk (-1) 2 (by decide)) *
+                          (RatK.mk 1 2 (by decide) * RatK.mk 1 2 (by decide) + 0 * RatK.mk (-1) 2 (by decide)))) +
+             ((RatK.mk 1 2 (by decide) * RatK.mk 1 2 (by decide) + ofNatK 5 * (0 * 0)) * RatK.mk 5 2 (by decide) +
+              ofNatK 5 * ((RatK.mk 1 2 (by decide) * 0 + 0 * RatK.mk 1 2 (by decide)) * RatK.mk 1 2 (by decide))) = 1
+      rw [RatK.ofNatK_eq]; apply ratSound; decide
+    · change ((RatK.mk 1 2 (by decide) * RatK.mk (-1) 2 (by decide) + ofNatK 5 * (0 * RatK.mk 1 2 (by decide))) *
+              (RatK.mk 1 2 (by decide) * RatK.mk 1 2 (by decide) + 0 * RatK.mk (-1) 2 (by decide)) +
+              (RatK.mk 1 2 (by decide) * RatK.mk 1 2 (by decide) + 0 * RatK.mk (-1) 2 (by decide)) *
+              (RatK.mk 1 2 (by decide) * RatK.mk (-1) 2 (by decide) + ofNatK 5 * (0 * RatK.mk 1 2 (by decide)))) +
+             ((RatK.mk 1 2 (by decide) * RatK.mk 1 2 (by decide) + ofNatK 5 * (0 * 0)) * RatK.mk 1 2 (by decide) +
+              (RatK.mk 1 2 (by decide) * 0 + 0 * RatK.mk 1 2 (by decide)) * RatK.mk 5 2 (by decide)) = 0
+      rw [RatK.ofNatK_eq]; apply ratSound; decide
+  have hq5_d1_phiM : q5_d1 * phiM = q5_a2 := by
+    apply QuadK.ext
+    · change 0 * RatK.mk (-1) 2 (by decide) + ofNatK 5 * (RatK.mk 1 5 (by decide) * RatK.mk 1 2 (by decide)) =
+             RatK.mk 1 2 (by decide)
+      rw [RatK.ofNatK_eq]; apply ratSound; decide
+    · change 0 * RatK.mk 1 2 (by decide) + RatK.mk 1 5 (by decide) * RatK.mk (-1) 2 (by decide) =
+             RatK.mk (-1) 10 (by decide)
+      apply ratSound; decide
+  have hq5_norm : ofNatK 2 * q5_a2 + q5_d1 = 1 := by
+    rw [QuadK.embed_ofNat rfl 2]
+    apply QuadK.ext
+    · change (ofNatK 2 * RatK.mk 1 2 (by decide) + ofNatK 5 * (0 * RatK.mk (-1) 10 (by decide))) + 0 = 1
+      rw [RatK.ofNatK_eq, RatK.ofNatK_eq]; apply ratSound; decide
+    · change (ofNatK 2 * RatK.mk (-1) 10 (by decide) + 0 * RatK.mk 1 2 (by decide)) + RatK.mk 1 5 (by decide) = 0
+      rw [RatK.ofNatK_eq]; apply ratSound; decide
+  -- Derived quadratic identities for `w` and `z` in `Q5baI`:
+  have hw_star : StarRing.star w = -w := by
+    dsimp only [w]
+    rw [StarRing.star_mul, StarRing.star_mul, hI_star, ha_star, emb5_star, neg_mul_k, neg_mul_k]
+  have hw2 : w * w = -(emb5 c5p) := by
+    dsimp only [w]
+    calc (I * a * emb5 c5p) * (I * a * emb5 c5p)
+        = ((I * a) * (I * a)) * (emb5 c5p * emb5 c5p) := mul_four_swap _ _ _ _
+      _ = ((I * I) * (a * a)) * (emb5 c5p * emb5 c5p) := by rw [mul_four_swap I a I a]
+      _ = (-(1 : Q5baI) * emb5 q5_a2) * (emb5 c5p * emb5 c5p) := by rw [hI2, ha2]
+      _ = -(emb5 (q5_a2 * c5p) * emb5 c5p) := by
+            rw [neg_mul_k, StarRing.one_mul, neg_mul_k, ← StarRing.mul_assoc, ← emb5_mul]
+      _ = -(emb5 c5p) := by rw [hq5_a2_c5p]; change -(1 * emb5 c5p) = -(emb5 c5p); rw [StarRing.one_mul]
+  have hz_star_add : z + StarRing.star z = emb5 phiM := by
+    have hz_s : StarRing.star z = emb5 (half * phiM) + -(emb5 half * w) := by
+      dsimp only [z]
+      rw [StarRing.star_add, emb5_star, StarRing.star_mul, emb5_star, hw_star, mul_neg_k]
+    rw [hz_s]; dsimp only [z]
+    rw [add_four_swap, StarRing.add_neg, add_zero_k, ← emb5_add, ← right_distrib_k, hq5_half2, StarRing.one_mul]
+  have hz_star_mul : z * StarRing.star z = 1 := by
+    have hz_s : StarRing.star z = emb5 (half * phiM) + -(emb5 half * w) := by
+      dsimp only [z]
+      rw [StarRing.star_add, emb5_star, StarRing.star_mul, emb5_star, hw_star, mul_neg_k]
+    rw [hz_s]; dsimp only [z]
+    have diff_sq : ∀ p q : Q5baI, (p + q) * (p + -q) = p * p + -(q * q) := by
+      intro p q
+      rw [StarRing.left_distrib, right_distrib_k, right_distrib_k, mul_neg_k, mul_neg_k]
+      rw [StarRing.add_assoc, ← StarRing.add_assoc (q * p), StarRing.mul_comm q p,
+          StarRing.add_comm (p * q) (-(p * q)), neg_add_k, StarRing.zero_add]
+    rw [diff_sq, ← emb5_mul, mul_four_swap (emb5 half) w (emb5 half) w, hw2, mul_neg_k, neg_neg_k,
+        ← emb5_mul, ← emb5_mul, ← emb5_add, hq5_zstar]
+    rfl
+  -- Quadratic equation `z² = φ_m * z - 1` via generic `StarField` lemma (zero `QuadK` unfolding!):
+  let ph : Q5baI := emb5 phiM
+  have hph2 : ph * ph = 1 + -ph := by
+    have h1 : emb5 (phiM * phiM + phiM) = 1 := by rw [hq5_phiM_sq]; rfl
+    rw [emb5_add, emb5_mul] at h1
+    have h2 := congrArg (fun t => t + -ph) h1
+    rw [StarRing.add_assoc, StarRing.add_neg, add_zero_k] at h2
+    exact h2
+  have ⟨hz5, hz_star_eq4, hcyc⟩ := d5_11_cyclotomic_from_quad z ph hph2 hz_star_add hz_star_mul
+  have hab_rel : a * a = b * b * (z + npowK z 4) := by
+    rw [← hz_star_eq4, hz_star_add, ha2, hb2, ← emb5_mul, hq5_d1_phiM]
+  have hnorm_rel : ofNatK 2 * (a * a) + b * b = 1 := by
+    rw [ha2, hb2]
+    have h2e : ofNatK (K := Q5baI) 2 = emb5 (ofNatK (K := Q5) 2) := by
+      dsimp only [emb5]
+      rw [QuadK.embed_ofNat (by rw [star_neg_k, StarRing.star_one]) 2,
+          QuadK.embed_ofNat rfl 2, QuadK.embed_ofNat rfl 2]
+    rw [h2e, ← emb5_mul, ← emb5_add, hq5_norm]
+    rfl
+  exact ⟨z, a, b, Solution.theorem_d5_card_11 z a b hz5 hz_star_eq4 hcyc ha_star hb_star hab_rel hnorm_rel⟩
 
 end
 

@@ -9,8 +9,8 @@ operating in **Quantum Latin Design Frontier (`quantum-latin-design-frontier`)**
 
 Machine-verified resolution of three linked 2026 open frontiers in Quantum Combinatorial Design Theory:
 1. **Chain Link 1 (`arXiv:2607.19969v2`, Table 6):** Closure of all 101 remaining open QLS cardinality cases (`v = 7, 9, 11, 23`), establishing `Spec(QLS(v)) = [v, v²] \ {v + 1}` for all `v ≥ 6`.
-2. **Chain Link 2 (`arXiv:2609.24653v1`):** Breaking the `n ≡ 2 (mod 4)` barrier for `MCISQLS(n)` via the genus-0 rational `MCISQLS(7)` curve (`g_tt = 4/(2t² - t + 1)²`, `L = 4π/√7`), complex `MCISQLS(8)` in `(1/6)ℤ[i,√5,√6]` (9-qubit `S = 3` bits), Golden-Ratio `MCISQLS(9)` in `(1/6)ℤ[√5]`, and universal parity-free multiplicative closure.
-3. **Chain Link 3 (`arXiv:2609.29070v1`):** Exact `MCOQLS` Construction 3.2 obstructions (`ℤ_{2k}` infinite theorem + Lean/DRAT UNSAT across all abelian groups of order `≤ 8`) and optimal exact witnesses on `𝔽_9 = ℤ_3 × ℤ_3` and `ℤ_11`.
+2. **Chain Link 2 (`arXiv:2609.24653v1`):** Breaking the `n ≡ 2 (mod 4)` barrier for `MCISQLS(n)` via the genus-0 rational `MCISQLS(7)` curve (`g_tt = 4/(2t² - t + 1)²`, `L = 4π/√7`), complex `MCISQLS(8)` in `(1/6)ℤ[i,√5,√6]` (9-qubit `S = 3` bits), Golden-Ratio `MCISQLS(9)` in `(1/6)ℤ[√5]`, flat pure-rational `±1/3` primitive prime `MCISQLS(11)` over `ℚ`, and universal parity-free multiplicative closure.
+3. **Chain Link 3 (`arXiv:2609.29070v1`):** Exact `MCOQLS` Construction 3.2 obstructions (`ℤ_{2k}` infinite theorem, Lean/DRAT UNSAT across all abelian groups of order `≤ 8`, and Lean 6-kernel UNSAT across all 7 non-abelian groups of order `≤ 12` plus `F_21`), optimal abelian witnesses on `𝔽_9 = ℤ_3 × ℤ_3` and `ℤ_11`, and the first-ever non-abelian witness on `Heis(𝔽_3)` (`|G| = 27`, `|⟨Γ(θ)⟩| = 729`).
 
 ## Hard Rules (Build Standard v1.2.0 R1–R8)
 
@@ -36,4 +36,4 @@ Always maintain the strict 4-tier epistemic separation in `CLAIMS.md` and `LIMIT
 1. Lean 4.35.0 6-kernel theorems (axioms strictly within `[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero Mathlib).
 2. CaDiCaL 1.9.5 + Safe Rust independent DRAT UNSAT proofs.
 3. Exact symbolic (`SymPy`/`Fraction`), 100-digit `mpmath`, Eshkol AD, Moonlab 9-qubit, QGTL, QRNG, NASM/C11/C++20/Zig differential checks.
-4. Remaining open problems (primitive prime `MCISQLS(p)` for `p ≥ 11`, non-abelian `MCOQLS` groups).
+4. Remaining open problems (primitive prime `MCISQLS(p)` for `p ≥ 13`, Lean `NonVacuity` tower for `D_5(20)`, non-abelian `MCOQLS` groups of intermediate orders `14 ≤ |G| ≤ 26`).

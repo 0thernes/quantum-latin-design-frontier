@@ -185,6 +185,25 @@ abbrev Stmt_MCOQLS_Obstructions_And_Witnesses : Prop :=
   IsConstruction32Pair Z3xZ3 (by decide) thetaF9 etaF9 ∧
   IsConstruction32Pair (ZModG 11 (by decide)) (by decide) thetaZ11 etaZ11
 
+abbrev Stmt_MCISQLS_11_Flat : Prop :=
+  (∀ {K : Type} [StarField K], ofNatK (K := K) 3 ≠ 0 →
+    IsMCISQLS (groupTensor (FinAbGroup.cyclic 11 (by decide)) (matM11 (K := K)))) ∧
+  IsMCISQLS (K := RatK) (groupTensor (FinAbGroup.cyclic 11 (by decide)) (matM11 (K := RatK)))
+
+abbrev Stmt_MCOQLS_NonAbelian_Frontier : Prop :=
+  (∀ {n : Nat} {G : FinGroup n}, IsTwoSidedGroup G → ∀ {η : Fin n → Fin n}, IsGroupAut G η →
+    (IsOrthomorphism G η ↔ ∀ x : Fin n, η x = x → x = G.zero)) ∧
+  (∀ θ η : Fin 6 → Fin 6, ¬ IsConstruction32Pair S3Group (by decide) θ η) ∧
+  (∀ θ η : Fin 8 → Fin 8, ¬ IsConstruction32Pair D4Group (by decide) θ η) ∧
+  (∀ θ η : Fin 8 → Fin 8, ¬ IsConstruction32Pair Q8Group (by decide) θ η) ∧
+  (∀ θ η : Fin 10 → Fin 10, ¬ IsConstruction32Pair D5Group (by decide) θ η) ∧
+  (∀ θ η : Fin 12 → Fin 12, ¬ IsConstruction32Pair A4Group (by decide) θ η) ∧
+  (∀ θ η : Fin 12 → Fin 12, ¬ IsConstruction32Pair D6Group (by decide) θ η) ∧
+  (∀ θ η : Fin 12 → Fin 12, ¬ IsConstruction32Pair Dic3Group (by decide) θ η) ∧
+  (∀ θ η : Fin 21 → Fin 21, ¬ IsConstruction32Pair F21Group (by decide) θ η) ∧
+  (∃ a b : Fin 27, Heis3Group.add a b ≠ Heis3Group.add b a) ∧
+  IsConstruction32Pair Heis3Group (by decide) thetaHeis3 etaHeis3
+
 end
 
 end Challenge

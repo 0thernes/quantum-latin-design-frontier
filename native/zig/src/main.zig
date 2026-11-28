@@ -165,15 +165,129 @@ pub fn verifyMcisqls9Golden() !void {
     }
 }
 
+pub fn verifyMcisqls11Flat() !void {
+    const m11 = [11][11]i128{
+        .{ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+        .{ 0, 0, 1, 1, 1, -1, 1, 1, -1, -1, 1 },
+        .{ 0, 1, 0, -1, 1, 1, -1, 1, -1, 1, 1 },
+        .{ 0, 1, -1, 0, -1, -1, 1, 1, 1, 1, 1 },
+        .{ 0, 1, 1, -1, 0, 1, 1, 1, 1, -1, -1 },
+        .{ 0, -1, 1, -1, 1, 0, 1, -1, 1, 1, 1 },
+        .{ 0, 1, -1, 1, 1, 1, 0, -1, 1, -1, 1 },
+        .{ 0, 1, 1, 1, 1, -1, -1, 0, 1, 1, -1 },
+        .{ 0, -1, -1, 1, 1, 1, 1, 1, 0, 1, -1 },
+        .{ 0, -1, 1, 1, -1, 1, -1, 1, 1, 0, 1 },
+        .{ 0, 1, 1, 1, -1, 1, 1, -1, -1, 1, 0 },
+    };
+    for (1..11) |a1| {
+        if (m11[a1][0] != 0 or m11[a1][a1] != 0) return error.Mcisqls11ZeroFailed;
+        for (1..11) |a2| {
+            var dot: i128 = 0;
+            for (0..11) |b| dot += m11[a1][b] * m11[a2][b];
+            const want: i128 = if (a1 == a2) 9 else 0;
+            if (dot != want) return error.Mcisqls11OrthFailed;
+        }
+        for (0..11) |b| {
+            const na = (11 - a1) % 11;
+            const ba = (b + 11 - a1) % 11;
+            if (m11[na][ba] != m11[a1][b]) return error.Mcisqls11InvFailed;
+        }
+    }
+}
+
+fn heis3Add(a: usize, b: usize) usize {
+    const x1 = a / 9;
+    const y1 = (a / 3) % 3;
+    const z1 = a % 3;
+    const x2 = b / 9;
+    const y2 = (b / 3) % 3;
+    const z2 = b % 3;
+    return 9 * ((x1 + x2) % 3) + 3 * ((y1 + y2) % 3) + (z1 + z2 + x1 * y2) % 3;
+}
+
+fn heis3Neg(a: usize) usize {
+    const x = a / 9;
+    const y = (a / 3) % 3;
+    const z = a % 3;
+    return 9 * ((3 - x) % 3) + 3 * ((3 - y) % 3) + (6 - z + x * y) % 3;
+}
+
+pub fn verifyMcoqlsHeis3() !void {
+    if (heis3Add(9, 3) == heis3Add(3, 9)) return error.Heis3NotNonAbelian;
+    const th = [27]usize{
+        0, 3, 6, 2, 5, 8, 1, 18, 15, 19, 25, 22, 7, 26,
+        20, 21, 24, 14, 4, 10, 17, 23, 13, 11, 12, 16, 9,
+    };
+    var et: [27]usize = undefined;
+    for (0..27) |a| {
+        const x = a / 9;
+        const y = (a / 3) % 3;
+        const z = a % 3;
+        et[a] = 9 * ((x + y) % 3) + 3 * x + (2 * z + 2 * x * x + x * y) % 3;
+    }
+    for (0..27) |a| {
+        for (0..27) |b| {
+            if (et[heis3Add(a, b)] != heis3Add(et[a], et[b])) return error.Heis3AutFailed;
+        }
+    }
+    var s1: [27]u8 = undefined;
+    var s2: [27]u8 = undefined;
+    var s3: [27]u8 = undefined;
+    var s4: [27]u8 = undefined;
+    var s5: [27]u8 = undefined;
+    @memset(&s1, 0);
+    @memset(&s2, 0);
+    @memset(&s3, 0);
+    @memset(&s4, 0);
+    @memset(&s5, 0);
+    for (0..27) |a| {
+        s1[th[a]] += 1;
+        s2[et[a]] += 1;
+        s3[heis3Add(th[a], heis3Neg(a))] += 1;
+        s4[heis3Add(et[a], heis3Neg(a))] += 1;
+        s5[heis3Add(th[a], heis3Neg(et[a]))] += 1;
+    }
+    for (0..27) |i| {
+        if (s1[i] != 1 or s2[i] != 1 or s3[i] != 1 or s4[i] != 1 or s5[i] != 1) return error.Heis3OrthoFailed;
+    }
+    var vis: [729]bool = undefined;
+    @memset(&vis, false);
+    var q: [729]usize = undefined;
+    var head: usize = 0;
+    var tail: usize = 0;
+    vis[0] = true;
+    q[tail] = 0;
+    tail += 1;
+    while (head < tail) {
+        const u = q[head];
+        head += 1;
+        const p1 = u / 27;
+        const p2 = u % 27;
+        for (0..27) |g| {
+            const v = heis3Add(p1, g) * 27 + heis3Add(p2, th[g]);
+            if (!vis[v]) {
+                vis[v] = true;
+                q[tail] = v;
+                tail += 1;
+            }
+        }
+    }
+    if (tail != 729) return error.Heis3RankFailed;
+}
+
 pub fn main() !void {
     try verifyQls23Card528();
     try verifyMcisqls7RationalFamily();
     try verifyMcisqls9Golden();
+    try verifyMcisqls11Flat();
+    try verifyMcoqlsHeis3();
     std.debug.print("=== QLDF Zig Exact 128-bit Differential Oracle ===\n", .{});
     std.debug.print("[PASS] QLS(23) c=528 (24,334 inner products & card=528 exact)\n", .{});
     std.debug.print("[PASS] MCISQLS(7) rational genus-0 curve t in {{2,3,4,5,7,11,13}} exact\n", .{});
     std.debug.print("[PASS] MCISQLS(9) Golden-Ratio crystal in (1/6)Z[sqrt(5)] exact\n", .{});
-    std.debug.print("ALL ZIG EXACT CHECKS PASSED (3/3)\n", .{});
+    std.debug.print("[PASS] MCISQLS(11) flat +-1/3 pure-rational crystal over Q exact\n", .{});
+    std.debug.print("[PASS] MCOQLS C3.2 non-abelian Heis(F_3) witness (|G|=27, span=729) exact\n", .{});
+    std.debug.print("ALL ZIG EXACT CHECKS PASSED (5/5)\n", .{});
 }
 
 test "QLS(23) c=528 exact" {
@@ -184,4 +298,10 @@ test "MCISQLS(7) genus-0 rational family exact" {
 }
 test "MCISQLS(9) Golden-Ratio exact" {
     try verifyMcisqls9Golden();
+}
+test "MCISQLS(11) flat rational exact" {
+    try verifyMcisqls11Flat();
+}
+test "MCOQLS non-abelian Heis(F_3) exact" {
+    try verifyMcoqlsHeis3();
 }

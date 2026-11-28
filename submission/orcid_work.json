@@ -1,0 +1,54 @@
+{
+  "title": {
+    "title": {
+      "value": "Machine-Verified Closure of the Quantum Latin Square Cardinality Spectrum, Parity-Free MCISQLS Crystals, Genus-0 Quantum Geometric Manifold, and Exact Abelian/Non-Abelian MCOQLS Obstructions"
+    }
+  },
+  "journal-title": {
+    "value": "GitHub / Zenodo Preprint Archive (v1.1.0)"
+  },
+  "short-description": "Machine-verified resolution of three linked 2026 quantum combinatorial design frontiers across six independent Lean 4.35.0 proof kernels (17 headline theorems, 8 constructive field NonVacuity witnesses including D_5(11), 3 adversarial tests = 28 audited declarations, zero Mathlib, zero sorry), CaDiCaL/Safe Rust DRAT certificates, Eshkol AD, Moonlab, QGTL, QRNG, NASM/C11, C++20, Zig, and SymPy/100-digit mpmath.",
+  "citation": {
+    "citation-type": "bibtex",
+    "citation-value": "@misc{donahue2026qldf,\n  author = {Donahue, Alexander Stephen},\n  title = {Machine-Verified Closure of the Quantum Latin Square Cardinality Spectrum, Parity-Free MCISQLS Crystals, Genus-0 Quantum Geometric Manifold, and Exact Abelian/Non-Abelian MCOQLS Obstructions},\n  year = {2026},\n  month = nov,\n  version = {1.1.0},\n  url = {https://github.com/0thernes/quantum-latin-design-frontier/releases/tag/v1.1.0}\n}"
+  },
+  "type": "preprint",
+  "publication-date": {
+    "year": { "value": "2026" },
+    "month": { "value": "11" },
+    "day": { "value": "27" }
+  },
+  "external-ids": {
+    "external-id": [
+      {
+        "external-id-type": "uri",
+        "external-id-value": "https://github.com/0thernes/quantum-latin-design-frontier/releases/tag/v1.1.0",
+        "external-id-url": {
+          "value": "https://github.com/0thernes/quantum-latin-design-frontier/releases/tag/v1.1.0"
+        },
+        "external-id-relationship": "self"
+      }
+    ]
+  },
+  "url": {
+    "value": "https://github.com/0thernes/quantum-latin-design-frontier/releases/tag/v1.1.0"
+  },
+  "contributors": {
+    "contributor": [
+      {
+        "contributor-orcid": {
+          "uri": "https://orcid.org/0009-0006-8168-9648",
+          "path": "0009-0006-8168-9648",
+          "host": "orcid.org"
+        },
+        "credit-name": {
+          "value": "Alexander Stephen Donahue"
+        },
+        "contributor-attributes": {
+          "contributor-sequence": "first",
+          "contributor-role": "author"
+        }
+      }
+    ]
+  }
+}

@@ -34,6 +34,8 @@ theorem theorem_mcisqls_8_complex : Stmt_MCISQLS_8_Complex := by sorry
 theorem theorem_mcisqls_9_golden : Stmt_MCISQLS_9_Golden := by sorry
 theorem theorem_mcisqls_multiplicative_closure : Stmt_MCISQLS_MultiplicativeClosure := by sorry
 theorem theorem_mcoqls_obstructions_and_witnesses : Stmt_MCOQLS_Obstructions_And_Witnesses := by sorry
+theorem theorem_mcisqls_11_flat : Stmt_MCISQLS_11_Flat := by sorry
+theorem theorem_mcoqls_nonabelian_frontier : Stmt_MCOQLS_NonAbelian_Frontier := by sorry
 
 end
 

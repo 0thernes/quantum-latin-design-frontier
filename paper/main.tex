@@ -69,7 +69,9 @@ crystal, a $\Z_4$-covariant $\operatorname{comp}(3,4)$ crystal, two punctured or
 arrays $D_5(11)$ and $D_5(20)$, and a general $(k+1, k)$ bridge theorem.
 Second, we break the $n \equiv 2 \pmod 4$ existence barrier for maximal-cardinality
 idempotent symmetric quantum Latin squares ($\MCISQLS(n)$) by constructing explicit exact
-crystals at $n = 7, 8, 9$ together with a parity-free multiplicative closure theorem
+crystals at $n = 7, 8, 9$, an exact flat pure-rational $\pm 1/3$ crystal over $\Q$ at the
+primitive prime $n = 11 \equiv 3 \pmod 4$ (cardinality~$66$, zero irrational entries), and
+a parity-free multiplicative closure theorem
 $\MCISQLS(n) \times \MCISQLS(m) \times \MCQLS(m) \to \MCISQLS(nm)$.
 Using forward-mode automatic differentiation in Eshkol, we further discover that our
 continuous real $\MCISQLS(7)$ curve is a genus-$0$ rational curve
@@ -80,10 +82,15 @@ $L = 4\pi/\sqrt{7}$; meanwhile, our complex $\MCISQLS(8)$ crystal in
 $\frac{1}{6}\Z[i,\sqrt{5},\sqrt{6}]$ yields an exact $9$-qubit $1$-uniform tripartite
 state with maximal entanglement entropy $S(A) = S(B) = S(C) = 3$ bits.
 Third, we determine the exact obstruction horizon for Construction~3.2 of mutually
-commuting/orthogonal quantum Latin squares ($\MCOQLS(n)$), proving an infinite
-obstruction for all even cyclic groups $\Z_{2k}$, kernel-checked and DRAT-verified
-unsatisfiability across finite abelian groups of order at most~$8$, and kernel-checked
-optimal witnesses on $\F_9 = \Z_3 \times \Z_3$ and $\Z_{11}$.
+commuting/orthogonal quantum Latin squares ($\MCOQLS(n)$) across both abelian and
+non-abelian groups: we prove an infinite obstruction for all even cyclic groups $\Z_{2k}$,
+a universal fixed-point-free (FPF) automorphism characterization valid for arbitrary
+non-abelian finite groups, kernel-checked and DRAT-verified unsatisfiability across all
+abelian groups of order at most~$8$ as well as all seven non-abelian groups of order at
+most~$12$ ($S_3, D_4, Q_8, D_5, A_4, D_6, \operatorname{Dic}_3$) and the Frobenius group
+$F_{21}$, optimal abelian witnesses on $\F_9 = \Z_3 \times \Z_3$ and $\Z_{11}$, and the
+first-ever non-abelian Construction~3.2 witness on the Heisenberg group
+$\operatorname{Heis}(\F_3)$ of order~$27$.
 \end{abstract}
 
 \maketitle
@@ -93,7 +100,8 @@ optimal witnesses on $\F_9 = \Z_3 \times \Z_3$ and $\Z_{11}$.
 \textbf{Epistemic Status Notice.} This document is an independent research preprint
 (\textbf{not peer reviewed}; AI-assisted under human direction). Every claim is
 explicitly partitioned into four verification tiers in Table~\ref{tab:epistemic}:
-(1)~six-kernel Lean~4.35.0 proofs, (2)~CaDiCaL + independent Safe Rust DRAT refutations,
+(1)~six-kernel Lean~4.35.0 proofs (17 headline theorems + 8 field witnesses + 3 adversarial tests),
+(2)~CaDiCaL + independent Safe Rust DRAT refutations,
 (3)~independent symbolic, 100-digit, quantum-state, and polyglot exact checks, and
 (4)~open problems explicitly left unclaimed (including $0/1{,}900$ Mega-Atlas grand problems).}}
 \end{center}
@@ -171,24 +179,39 @@ modulo~$4$:
   \item \emph{Golden-Ratio crystal at $n = 9 \equiv 1 \pmod 4$:} An exact real crystal on
   $\Z_3 \times \Z_3$ with entries in $\frac{1}{6}\Z[\sqrt{5}]$ yields an $\MCISQLS(9)$ of
   cardinality $45$.
+  \item \emph{Flat pure-rational primitive prime crystal at $n = 11 \equiv 3 \pmod 4$:}
+  Over every $*$-field $K$ with $3 \neq 0$ (and unconditionally over $\Q$), a matrix-symmetric
+  $\Z_{11}$-covariant generator $M_{11}$ with all $90$ off-diagonal entries in $\{-1/3, +1/3\}$
+  yields a flat pure-rational $\MCISQLS(11)$ of cardinality $66$
+  (\texttt{theorem\_\allowbreak mcisqls\_\allowbreak 11\_\allowbreak flat}).
   \item \emph{Parity-free multiplicative closure:} Whenever $\MCISQLS(n)$, $\MCISQLS(m)$,
   and $\MCQLS(m)$ exist over a $*$-field $K$, their block tensor product yields an
   $\MCISQLS(nm)$ over $K$.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Exact $\MCOQLS$ Construction 3.2 Horizon]\label{thm:main-mcoqls}
+\begin{theorem}[Exact Abelian and Non-Abelian $\MCOQLS$ Construction 3.2 Horizon]\label{thm:main-mcoqls}
 Let $G$ be a finite group.
 \begin{enumerate}[leftmargin=2em]
   \item \emph{Infinite even-cyclic obstruction:} For every $k \ge 1$, the cyclic group
   $\Z_{2k}$ admits no orthomorphism, hence no Construction~3.2 pair.
-  \item \emph{Small-group unsatisfiability:} No Construction~3.2 pair exists on
-  $\Z_3$, $\Z_2 \times \Z_2$, or $\Z_5$ (Lean 6-kernel checked), nor on any finite abelian
-  group of order at most~$8$, including $\Z_7$, $\Z_2 \times \Z_4$, and $\Z_2^3$
-  (CaDiCaL~1.9.5 DRAT proofs verified by an independent Safe Rust checker).
-  \item \emph{Optimal threshold witnesses:} Exact Construction~3.2 pairs exist on
-  $\F_9 = \Z_3 \times \Z_3$ and $\Z_{11}$ (Lean 6-kernel checked), establishing $|G| = 9$
-  as the exact minimal abelian order for Construction~3.2.
+  \item \emph{Universal FPF-automorphism criterion:} For any finite group $G$ (abelian or
+  non-abelian) and any $\eta \in \operatorname{Aut}(G)$, $\eta$ is an orthomorphism of $G$
+  if and only if $\eta$ is fixed-point-free ($\eta(x) = x \implies x = 1_G$).
+  \item \emph{Small-group unsatisfiability (abelian and non-abelian):} No Construction~3.2
+  pair exists on $\Z_3$, $\Z_2 \times \Z_2$, or $\Z_5$ (Lean 6-kernel checked), nor on any
+  finite abelian group of order at most~$8$, including $\Z_7$, $\Z_2 \times \Z_4$, and $\Z_2^3$
+  (CaDiCaL~1.9.5 DRAT proofs verified by an independent Safe Rust checker). Moreover, none of
+  the seven non-abelian groups of order at most~$12$
+  ($S_3, D_4, Q_8, D_5, A_4, D_6, \operatorname{Dic}_3$) nor the Frobenius group
+  $F_{21} = \Z_7 \rtimes \Z_3$ admits a fixed-point-free automorphism, ruling out
+  Construction~3.2 on all eight groups (Lean 6-kernel checked).
+  \item \emph{Optimal abelian and first non-abelian witnesses:} Exact Construction~3.2 pairs
+  exist on $\F_9 = \Z_3 \times \Z_3$ and $\Z_{11}$, establishing $|G| = 9$ as the exact
+  minimal abelian order, and on the non-abelian Heisenberg group $\operatorname{Heis}(\F_3)$
+  of order~$27$ with $|\langle\Gamma(\theta)\rangle| = 729$
+  (\texttt{theorem\_\allowbreak mcoqls\_\allowbreak nonabelian\_\allowbreak frontier},
+  Lean 6-kernel checked).
 \end{enumerate}
 \end{theorem}
 
@@ -201,10 +224,10 @@ Let $G$ be a finite group.
 \toprule
 \textbf{Tier} & \textbf{Scope} & \textbf{Verification Mechanism} \\
 \midrule
-Tier 1 (Formal) & 15 headline theorems + 7 concrete field witnesses + 3 adversarial tests & Lean~4.35.0, zero Mathlib, zero \texttt{sorry}, 6 kernels (\texttt{lake comparator --paranoid}), axioms $\subseteq \{\text{propext}, \text{choice}, \text{Quot.sound}\}$ \\
+Tier 1 (Formal) & 17 headline theorems + 8 concrete field witnesses (incl.\ $D_5(11)$ tower) + 3 adversarial tests & Lean~4.35.0, zero Mathlib, zero \texttt{sorry}, 6 kernels (\texttt{lake comparator --paranoid}), axioms $\subseteq \{\text{propext}, \text{choice}, \text{Quot.sound}\}$ \\
 Tier 2 (DRAT) & $\MCOQLS$ C3.2 UNSAT on all abelian groups of order $3\dots 8$ ($\Z_7, \Z_2\times\Z_4, \Z_2^3$ included) & Exact DIMACS CNF + CaDiCaL~1.9.5 DRAT refutations checked by independent \texttt{\#![forbid(unsafe\_\allowbreak code)]} Rust RUP/RAT verifier \\
-Tier 3 (Oracle) & Genus-$0$ QGTL metric $g_{tt}$, $L=4\pi/\sqrt{7}$, $9$-qubit $S=3$ bits, $D_5(11)/D_5(20)$ over $\C$, polyglot cross-checks & Eshkol v1.3.6 AD, Moonlab (\texttt{libquantumsim}), QGTL, QRNG CHSH + 10k mutants, NASM ASM + C11, C++20, Zig 128-bit, SymPy/100-digit \texttt{mpmath} \\
-Tier 4 (Open) & Primitive prime $\MCISQLS(p)$ ($p \ge 11$), non-abelian $\MCOQLS$, Mega-Atlas ($0/1{,}900$ retired) & Explicitly unclaimed; documented in \texttt{LIMITATIONS.md} and \texttt{docs/\allowbreak MEGA\_\allowbreak ATLAS\_\allowbreak CROSSWALK.md} \\
+Tier 3 (Oracle) & Genus-$0$ QGTL metric $g_{tt}$, $L=4\pi/\sqrt{7}$, $9$-qubit $S=3$ bits, $D_5(11)/D_5(20)$ over $\C$, $\MCISQLS(11)$, $\operatorname{Heis}(\F_3)$, polyglot cross-checks & Eshkol v1.3.6 AD, Moonlab (\texttt{libquantumsim}), QGTL, QRNG CHSH + 10k mutants, NASM ASM + C11, C++20, Zig 128-bit, SymPy/100-digit \texttt{mpmath} \\
+Tier 4 (Open) & Primitive prime $\MCISQLS(p)$ ($p \ge 13$), Lean \texttt{NonVacuity} for $D_5(20)$, non-abelian $\MCOQLS$ at orders $14\dots 26$, Mega-Atlas ($0/1{,}900$ retired) & Explicitly unclaimed; documented in \texttt{LIMITATIONS.md} and \texttt{docs/\allowbreak MEGA\_\allowbreak ATLAS\_\allowbreak CROSSWALK.md} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -304,7 +327,9 @@ resolves the hardest prime-order gaps directly:
   \item \textbf{Order $v = 9$ ($13/13$ open) and $v = 11$ ($68/68$ open):} To feed the
   $(5,4)$ bridge for $v = 9$, we construct two exact order-$5$ punctured arrays in $K^4$:
   $D_5(11)$ over the cyclotomic field $\Q(\zeta_5)$ satisfying $2a^2 + b^2 = 1$ and
-  $a^2 = b^2(\zeta_5 + \zeta_5^4)$ (\texttt{theorem\_d5\_card\_11}), and $D_5(20)$ via a
+  $a^2 = b^2(\zeta_5 + \zeta_5^4)$ (\texttt{theorem\_d5\_card\_11}, constructively inhabited
+  in Lean via the $4$-step quadratic tower $\Q(\sqrt{5}, b, a, i)$ in
+  \texttt{NonVacuity.nonvacuity\_d5\_card\_11}), and $D_5(20)$ via a
   cyclic Schur-unitary Hankel-circulant construction driven by the multiplicative group
   $\Z_5^\times = \langle 2 \rangle$ (\texttt{theorem\_d5\_card\_20}; confirmed over $\C$ to
   $80$-digit precision with residual $< 10^{-50}$). Together with known base blocks, the
@@ -422,7 +447,7 @@ geodesic arc length $L = 4\pi/\sqrt{7}$.}
 \label{fig:manifold}
 \end{figure}
 
-\subsection{Crystals 2 \& 3 ($n = 8, 9$) and Universal Multiplicative Closure}
+\subsection{Crystals 2, 3 \& 4 ($n = 8, 9, 11$) and Universal Multiplicative Closure}
 
 \begin{itemize}[leftmargin=1.5em]
   \item \textbf{Crystal 2 ($n = 8 \equiv 0 \pmod 4$ on $\Z_8$):} Using the $8$-dimensional
@@ -440,6 +465,15 @@ geodesic arc length $L = 4\pi/\sqrt{7}$.}
   real Golden-Ratio crystal satisfying Proposition~\ref{prop:group-tensor}
   (\texttt{theorem\_\allowbreak mcisqls\_\allowbreak 9\_\allowbreak golden}; constructively inhabited over $\Q(\sqrt{5})$),
   with algebraic norm $c_1^2 - 5c_5^2 = \pm 4$ on every off-diagonal entry (Figure~\ref{fig:crystals}).
+  \item \textbf{Crystal 4 ($n = 11 \equiv 3 \pmod 4$ on $\Z_{11}$, flat pure-rational $\pm 1/3$):}
+  Searching the quadratic-residue-covariant orbit on $\Z_{11}$ yields a zero-diagonal,
+  matrix- and $\Z_{11}$-involution-symmetric sign matrix $3 M_{11} \in \{-1, 0, +1\}^{11 \times 11}$
+  whose $10$ nontrivial rows each have nine $\pm 1$ entries (norm $9 \cdot (1/3)^2 = 1$) and
+  exact zero pairwise inner products. Dividing by~$3$ gives an exact flat-modulus
+  $\MCISQLS(11)$ of cardinality $66$ over \emph{every} $*$-field with $3 \neq 0$, and
+  unconditionally over $\Q$ with zero square roots
+  (\texttt{theorem\_\allowbreak mcisqls\_\allowbreak 11\_\allowbreak flat}); flipping any
+  single off-diagonal sign breaks orthonormality ($90/90$ mutants killed).
   \item \textbf{Parity-Free Multiplicative Closure:} Given $\MCISQLS(n)$ ($A$),
   $\MCISQLS(m)$ ($B$), and $\MCQLS(m)$ ($C$), define the $nm \times nm$ block tensor
   \[
@@ -452,7 +486,8 @@ geodesic arc length $L = 4\pi/\sqrt{7}$.}
   \]
   Theorem \texttt{theorem\_mcisqls\_multiplicative\_closure} proves that this is an
   $\MCISQLS(nm)$ for \emph{all} $n, m \ge 1$ regardless of parity, generating infinitely
-  many $\MCISQLS$ across all four residue classes modulo~$4$.
+  many $\MCISQLS$ across all four residue classes modulo~$4$ (now seeded by the primitive
+  orders $\{7, 8, 9, 11\}$ in addition to $4k+2$).
 \end{itemize}
 
 \begin{figure}[t]
@@ -493,8 +528,18 @@ generate DRAT refutations with CaDiCaL~1.9.5, and independently verify every ref
 using a standalone \texttt{\#![forbid(unsafe\_\allowbreak code)]} Rust RUP/RAT checker~\cite{Wetzler2014DRAT}
 (Figure~\ref{fig:mcoqls}).
 
-\textbf{(3)~Optimal SAT witnesses at $|G| = 9, 11$:} On $\F_9 = \Z_3 \times \Z_3$ (indexed
-$3a + b \in \{0,\dots,8\}$),
+\textbf{(3)~Universal FPF-automorphism criterion \& non-abelian obstructions:}
+For any finite group $G$ (not necessarily abelian) and any $\eta \in \operatorname{Aut}(G)$,
+$\eta(x)x^{-1} = \eta(y)y^{-1} \iff \eta(y^{-1}x) = y^{-1}x$, so $\eta$ is an
+orthomorphism if and only if $\eta$ is fixed-point-free (\texttt{aut\_isOrthomorphism\_iff\_fpf}).
+Whenever $|Z(G)| = 2$, every automorphism fixes the unique nontrivial central element,
+immediately eliminating $D_4, Q_8, D_6, \operatorname{Dic}_3$ (\texttt{unique\_center\_no\_c32});
+two-generator order/conjugation analysis likewise eliminates $S_3, D_5, A_4$, and
+$F_{21} = \Z_7 \rtimes \Z_3$. Thus none of the seven non-abelian groups of order $\le 12$
+nor $F_{21}$ admits a Construction~3.2 pair.
+
+\textbf{(4)~Optimal abelian witnesses ($|G| = 9, 11$) and first non-abelian witness ($\operatorname{Heis}(\F_3)$, $|G| = 27$):}
+On $\F_9 = \Z_3 \times \Z_3$ (indexed $3a + b \in \{0,\dots,8\}$),
 \[
   \theta_{\F_9} = [0, 3, 6, 2, 7, 4, 1, 8, 5], \qquad
   \eta_{\F_9} = [0, 2, 1, 6, 8, 7, 3, 5, 4]
@@ -506,8 +551,20 @@ On $\Z_{11}$, the pair
   \eta_{\Z_{11}}(x) = 7x \bmod 11
 \]
 satisfies all Construction~3.2 axioms with $|\langle \Gamma(\theta_{\Z_{11}}) \rangle| = 121$.
-Both witnesses are kernel-checked in
-\texttt{Solution.\allowbreak theorem\_\allowbreak mcoqls\_\allowbreak obstructions\_\allowbreak and\_\allowbreak witnesses}.
+Finally, on the non-abelian Heisenberg group $\operatorname{Heis}(\F_3)$ of order~$27$
+(encoded $(x,y,z) \mapsto 9x + 3y + z$ with law
+$(x_1,y_1,z_1)(x_2,y_2,z_2) = (x_1+x_2,\, y_1+y_2,\, z_1+z_2+x_1 y_2) \bmod 3$), the
+polynomial FPF automorphism $\eta(x,y,z) = (x+y,\, x,\, 2z + 2x^2 + xy) \bmod 3$ paired with
+\[
+  \theta_{\operatorname{Heis}} = [0,3,6,2,5,8,1,18,15,19,25,22,7,26,
+    20,21,24,14,4,10,17,23,13,11,12,16,9]
+\]
+satisfies all Construction~3.2 axioms with full-rank graph
+$|\langle \Gamma(\theta_{\operatorname{Heis}}) \rangle| = 729 = 27^2$.
+All abelian and non-abelian claims are kernel-checked in \texttt{Solution} via
+\texttt{theorem\_\allowbreak mcoqls\_\allowbreak obstructions\_\allowbreak and\_\allowbreak witnesses}
+and
+\texttt{theorem\_\allowbreak mcoqls\_\allowbreak nonabelian\_\allowbreak frontier}.
 \end{proof}
 
 \begin{figure}[t]
@@ -524,19 +581,21 @@ $\F_9 = \Z_3 \times \Z_3$ and $\Z_{11}$ provide kernel-checked optimal witnesses
 Rather than relying on any single checker or language runtime, every result in this work
 is cross-verified across five independent layers:
 \begin{enumerate}[leftmargin=2em]
-  \item \textbf{Six-Kernel Lean~4.35.0 Formal Suite~\cite{deMoura2021Lean4}:} The $15$
+  \item \textbf{Six-Kernel Lean~4.35.0 Formal Suite~\cite{deMoura2021Lean4}:} The $17$
   headline theorems in \texttt{Challenge.lean} and \texttt{Solution.lean} build via
   \texttt{lake} \texttt{build} \texttt{--wfail} (zero warnings, zero \texttt{sorry}, zero
-  Mathlib). Running \texttt{Verify\allowbreak Axioms.lean} confirms axioms strictly within
+  Mathlib). Running \texttt{Verify\allowbreak Axioms.lean} confirms all $28$ audited
+  declarations depend strictly on
   \texttt{propext}, \texttt{Classical.\allowbreak choice}, and \texttt{Quot.\allowbreak sound}
-  (zero \texttt{Lean.\allowbreak of\allowbreak Reduce\allowbreak Bool}). All $15$ theorems
+  (zero \texttt{Lean.\allowbreak of\allowbreak Reduce\allowbreak Bool}). All $17$ theorems
   are accepted by all six Palomar kernels (\texttt{lean}, paranoid \texttt{leanchecker},
   \texttt{lean4lean}, \texttt{nanoda}, \texttt{con-leche}, and \texttt{con-ron}).
   Constructive field towers in \texttt{lean/\allowbreak Non\allowbreak Vacuity.lean}
-  inhabit every universal $*$-field theorem over $\Q$, $\Q(i)$, $\Q(\sqrt{-3})$,
-  $\Q(\sqrt{-7})$, $\Q(\sqrt{-23})$, $\Q(\sqrt{5})$, and $\Q(\sqrt{5}, \sqrt{6}, i)$,
-  while \texttt{lean/\allowbreak Adversarial\allowbreak Tests.lean} proves sharpness and
-  single-entry mutation kills.
+  inhabit every universal $*$-field theorem (save $D_5(20)$) over $\Q$, $\Q(i)$,
+  $\Q(\sqrt{-3})$, $\Q(\sqrt{-7})$, $\Q(\sqrt{-23})$, $\Q(\sqrt{5})$,
+  $\Q(\sqrt{5}, \sqrt{6}, i)$, and the $4$-step tower $\Q(\sqrt{5}, b, a, i)$ for
+  $D_5(11)$, while \texttt{lean/\allowbreak Adversarial\allowbreak Tests.lean} proves
+  sharpness and single-entry mutation kills.
   \item \textbf{Tsotchke Scientific Engines:} Eshkol~v1.3.6-evolve dual-number forward-mode
   AD verified tangent orthonormality ($\le 1.5 \times 10^{-16}$) and discovered~\eqref{eq:genus0};
   Moonlab (\texttt{libquantumsim}) verified the $9$-qubit $\MCISQLS(8)$ tripartite entropies
@@ -544,30 +603,36 @@ is cross-verified across five independent layers:
   $L = 4\pi/\sqrt{7}$; QRNG verified CHSH Bell violation ($S = 2.830830 > 2$) driving
   $10{,}000/10{,}000$ adversarial mutation kills.
   \item \textbf{Polyglot Exact Differential Oracles:} Dual-ABI x86-64 NASM Assembly
-  (\texttt{qldf\_dot.asm}) + C11 ($5/5$ checks), C++20 exact $\Z[i,\sqrt{5},\sqrt{6}]$ and
-  $\Z[i]$ verifier ($2/2$), Zig 128-bit oracle ($3/3$ + unit tests), and Safe Rust
+  (\texttt{qldf\_dot.asm}) + C11 ($7/7$ checks, including $\MCISQLS(11)$ and
+  $\operatorname{Heis}(\F_3)$), C++20 exact $\Z[i,\sqrt{5},\sqrt{6}]$ and
+  $\Z[i]$ verifier ($2/2$), Zig 128-bit oracle ($5/5$ + unit tests), and Safe Rust
   (\texttt{\#![forbid(unsafe\_code)]}) exact oracle + independent RUP/RAT DRAT checker.
   \item \textbf{Symbolic, 100-Digit \& Property Tests:} Independent SymPy, Python
   \texttt{Fraction}, 100-digit \texttt{mpmath}, and \texttt{pytest}/\texttt{Hypothesis}
-  tests checking $120$ randomized rational curve parameters and $30/30$ sign-flip mutants.
+  tests checking $120$ randomized rational curve parameters, $30/30$ $M_7$ and $90/90$
+  $M_{11}$ sign-flip mutants, and full $\operatorname{Heis}(\F_3)$ graph closure.
   \item \textbf{Cryptographic Provenance:} Frozen artifacts are indexed in
   \texttt{MANIFEST.sha256}, timestamped via DigiCert RFC~3161 TSA and OpenTimestamps,
-  preserved in Software Heritage, and mirrored with an interactive WCAG~AA dependency
-  blueprint at \url{https://0thernes.github.io/quantum-latin-design-frontier/blueprint/}.
+  packaged with ready-to-upload archival metadata (\texttt{submission/}), and mirrored with
+  an interactive WCAG~AA dependency blueprint at
+  \url{https://0thernes.github.io/quantum-latin-design-frontier/blueprint/}.
 \end{enumerate}
 
 \section{Limitations, Open Problems, and Governance Disclosures}
 
 \subsection{Limitations and Open Questions}
 \begin{enumerate}[leftmargin=2em]
-  \item Concrete finite-extension Lean \texttt{StarField} non-vacuity towers for cyclotomic
-  $D_5(11)$ and $D_5(20)$ inside \texttt{NonVacuity.lean} are deferred to v1.1 (both
-  theorems are 6-kernel checked over arbitrary $*$-fields and verified over $\C$ via SymPy
-  and $80$-digit \texttt{mpmath} to $< 10^{-50}$).
+  \item While \texttt{NonVacuity.nonvacuity\_d5\_card\_11} now provides an explicit
+  constructive $4$-step Lean \texttt{StarField} tower for $D_5(11)$, constructing a
+  concrete algebraic \texttt{StarField} tower for $D_5(20)$ remains open inside
+  \texttt{NonVacuity.lean} ($D_5(20)$ is 6-kernel checked over arbitrary $*$-fields and
+  verified over $\C$ to $80$-digit \texttt{mpmath} precision with residual $< 10^{-50}$).
   \item $\MCOQLS$ obstructions for $\Z_7$, $\Z_2 \times \Z_4$, and $\Z_2^3$ are DRAT-certified
   in Safe Rust rather than replayed inside the Lean kernel via LRAT.
-  \item Existence of primitive prime $\MCISQLS(p)$ for $p \ge 11$ (outside the multiplicative
-  closure semigroup of $\{7, 8, 9, 4k+2\}$) and non-abelian $\MCOQLS$ groups remain open.
+  \item Existence of primitive prime $\MCISQLS(p)$ for $p \ge 13$ (outside the multiplicative
+  closure semigroup generated by $\{7, 8, 9, 11, 4k+2\}$) and non-abelian $\MCOQLS$
+  classification for intermediate orders $14 \le |G| \le 26$ (where $|G| = 27$ is now closed
+  by $\operatorname{Heis}(\F_3)$) remain open.
   \item Zero ($0/1{,}900$) grand open problems in the Open Problems Mega-Atlas are claimed
   retired (\texttt{docs/MEGA\_ATLAS\_CROSSWALK.md}).
 \end{enumerate}

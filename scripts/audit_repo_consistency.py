@@ -157,12 +157,16 @@ def main() -> int:
         if rel.endswith((".md", ".txt", ".yaml", ".yml", ".tex", ".html", ".lean")) and rel not in (
             "docs/HARDENING_LOG.md",
             "docs/reviews/0001-internal-red-team-audit.md",
+            "CHANGELOG.md",
+            "ROADMAP.md",
+            "UPGRADING.md",
+            "docs/run-log.md",
         ):
             for bad_ref in ("docs/ARCHITECTURE.md", "docs/THREAT_MODEL.md", "docs/FAQ.md", "docs/ADR/"):
                 if bad_ref in txt:
                     issues.append(("error", rel, f"Stale uppercase doc reference: {bad_ref}"))
-            if re.search(r"\b14\s+(headline|kernel-checked|Palomar)", txt, re.IGNORECASE):
-                issues.append(("error", rel, "Stale theorem count (14 instead of 15)"))
+            if re.search(r"\b(?:14|15)\s+(headline|kernel-checked|Palomar)", txt, re.IGNORECASE):
+                issues.append(("error", rel, "Stale theorem count (14 or 15 instead of 17)"))
 
         if (
             rel.endswith((".md", ".lean", ".tex", ".py", ".c", ".cpp", ".rs", ".zig"))

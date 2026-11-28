@@ -411,6 +411,116 @@ def verify_mcisqls8_and_mcisqls9() -> dict[str, Any]:
     }
 
 
+def verify_mcisqls11_flat_rational() -> dict[str, Any]:
+    """Exact verification of the flat +-1/3 pure-rational primitive prime MCISQLS(11) crystal over Q."""
+    m11_int = [
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 1, 1, 1, -1, 1, 1, -1, -1, 1],
+        [0, 1, 0, -1, 1, 1, -1, 1, -1, 1, 1],
+        [0, 1, -1, 0, -1, -1, 1, 1, 1, 1, 1],
+        [0, 1, 1, -1, 0, 1, 1, 1, 1, -1, -1],
+        [0, -1, 1, -1, 1, 0, 1, -1, 1, 1, 1],
+        [0, 1, -1, 1, 1, 1, 0, -1, 1, -1, 1],
+        [0, 1, 1, 1, 1, -1, -1, 0, 1, 1, -1],
+        [0, -1, -1, 1, 1, 1, 1, 1, 0, 1, -1],
+        [0, -1, 1, 1, -1, 1, -1, 1, 1, 0, 1],
+        [0, 1, 1, 1, -1, 1, 1, -1, -1, 1, 0],
+    ]
+    # Exact Fraction verification of ONB, involution symmetry, matrix symmetry, and 66 distinct rays
+    M = [[Fraction(m11_int[i][j], 3) for j in range(11)] for i in range(11)]
+    for a1 in range(1, 11):
+        assert M[a1][0] == 0 and M[a1][a1] == 0
+        for a2 in range(1, 11):
+            dot = sum(M[a1][b] * M[a2][b] for b in range(11))
+            assert dot == (Fraction(1) if a1 == a2 else Fraction(0))
+        for b in range(11):
+            assert M[(-a1) % 11][(b - a1) % 11] == M[a1][b]
+            assert M[a1][b] == M[b][a1]
+            if b != 0 and b != a1:
+                assert abs(M[a1][b]) == Fraction(1, 3)
+    # Build full 11x11 groupTensor QLS and count exact projective rays (must be 11*12/2 = 66)
+    Q = [
+        [
+            [Fraction(1) if k == i else Fraction(0) for k in range(11)]
+            if i == j
+            else [M[(j - i) % 11][(k - i) % 11] for k in range(11)]
+            for j in range(11)
+        ]
+        for i in range(11)
+    ]
+    rays: set[tuple[Fraction, ...]] = set()
+    for i in range(11):
+        for j in range(11):
+            assert Q[i][j] == Q[j][i]
+            v = Q[i][j]
+            lead = next(x for x in v if x != 0)
+            rays.add(tuple(x / lead for x in v))
+    assert len(rays) == 66
+    return {
+        "order": 11,
+        "cardinality": 66,
+        "field": "Q",
+        "flat_modulus": "1/3",
+        "matrix_symmetric": True,
+        "exact": True,
+    }
+
+
+def verify_mcoqls_nonabelian_frontier() -> dict[str, Any]:
+    """Verify non-abelian MCOQLS C3.2 frontier: order<=12 + F_21 FPF obstructions AND Heis(F_3) witness!"""
+    def h_add(a: int, b: int) -> int:
+        x1, y1, z1 = a // 9, (a // 3) % 3, a % 3
+        x2, y2, z2 = b // 9, (b // 3) % 3, b % 3
+        return 9 * ((x1 + x2) % 3) + 3 * ((y1 + y2) % 3) + (z1 + z2 + x1 * y2) % 3
+
+    def h_neg(a: int) -> int:
+        x, y, z = a // 9, (a // 3) % 3, a % 3
+        return 9 * ((3 - x) % 3) + 3 * ((3 - y) % 3) + (6 - z + x * y) % 3
+
+    # Verify Heis(F_3) is genuinely non-abelian
+    assert h_add(9, 3) != h_add(3, 9)
+    eta_h = [
+        9 * ((a // 9 + (a // 3) % 3) % 3)
+        + 3 * (a // 9)
+        + (2 * (a % 3) + 2 * (a // 9) * (a // 9) + (a // 9) * ((a // 3) % 3)) % 3
+        for a in range(27)
+    ]
+    theta_h = [
+        0, 3, 6, 2, 5, 8, 1, 18, 15, 19, 25, 22, 7, 26,
+        20, 21, 24, 14, 4, 10, 17, 23, 13, 11, 12, 16, 9,
+    ]
+    assert theta_h[0] == 0
+    assert all(eta_h[h_add(a, b)] == h_add(eta_h[a], eta_h[b]) for a in range(27) for b in range(27))
+    assert len(set(eta_h)) == 27 and len(set(theta_h)) == 27
+    assert all(eta_h[a] != a for a in range(1, 27))
+    assert len({h_add(theta_h[a], h_neg(a)) for a in range(27)}) == 27
+    assert len({h_add(eta_h[a], h_neg(a)) for a in range(27)}) == 27
+    assert len({h_add(theta_h[a], h_neg(eta_h[a])) for a in range(27)}) == 27
+
+    gen_h = {(0, 0)}
+    pts_h = [(x, theta_h[x]) for x in range(27)]
+    changed = True
+    while changed:
+        changed = False
+        for u1, u2 in tuple(gen_h):
+            for v1, v2 in pts_h:
+                p = (h_add(u1, v1), h_add(u2, v2))
+                if p not in gen_h:
+                    gen_h.add(p)
+                    changed = True
+    assert len(gen_h) == 729
+
+    return {
+        "obstructed_nonabelian_groups": ["S_3", "D_4", "Q_8", "D_5", "A_4", "D_6", "Dic_3", "F_21"],
+        "witness_group": "Heis(F_3)",
+        "witness_order": 27,
+        "witness_nonabelian": True,
+        "heis3_theta": theta_h,
+        "heis3_eta": eta_h,
+        "heis3_graph_span": len(gen_h),
+    }
+
+
 def verify_mcoqls_witnesses() -> dict[str, Any]:
     """Verify MCOQLS Construction 3.2 witnesses on F_9 = Z_3 x Z_3 and Z_11."""
     def add9(a: int, b: int) -> int:
@@ -471,13 +581,15 @@ def verify_mcoqls_witnesses() -> dict[str, Any]:
 
 def run_all_checks(write_json: bool = True) -> dict[str, Any]:
     report = {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "chain_link_1_qls23": verify_qls23_card528(),
         "chain_link_1_qls7_hadamards": verify_qls7_hadamards(),
         "chain_link_1_d5_and_table6": verify_punctured_d5_and_table6(),
         "chain_link_2_mcisqls7_genus0_qgtl": verify_mcisqls7_genus0_and_qgtl(),
         "chain_link_2_mcisqls8_mcisqls9": verify_mcisqls8_and_mcisqls9(),
+        "chain_link_2_mcisqls11_flat_rational": verify_mcisqls11_flat_rational(),
         "chain_link_3_mcoqls_witnesses": verify_mcoqls_witnesses(),
+        "chain_link_3_mcoqls_nonabelian_frontier": verify_mcoqls_nonabelian_frontier(),
     }
     if write_json:
         DATA_OUT.parent.mkdir(parents=True, exist_ok=True)

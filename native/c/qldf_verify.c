@@ -434,6 +434,89 @@ static int verify_mcisqls9_golden(void) {
     return 1;
 }
 
+/* Verify flat +-1/3 pure-rational primitive prime MCISQLS(11) via NASM qldf_i64_dot! */
+static int verify_mcisqls11_flat(void) {
+    static const int64_t M11[11][11] = {
+        {0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0},
+        {0,  0,  1,  1,  1, -1,  1,  1, -1, -1,  1},
+        {0,  1,  0, -1,  1,  1, -1,  1, -1,  1,  1},
+        {0,  1, -1,  0, -1, -1,  1,  1,  1,  1,  1},
+        {0,  1,  1, -1,  0,  1,  1,  1,  1, -1, -1},
+        {0, -1,  1, -1,  1,  0,  1, -1,  1,  1,  1},
+        {0,  1, -1,  1,  1,  1,  0, -1,  1, -1,  1},
+        {0,  1,  1,  1,  1, -1, -1,  0,  1,  1, -1},
+        {0, -1, -1,  1,  1,  1,  1,  1,  0,  1, -1},
+        {0, -1,  1,  1, -1,  1, -1,  1,  1,  0,  1},
+        {0,  1,  1,  1, -1,  1,  1, -1, -1,  1,  0}
+    };
+    for (int a1 = 1; a1 < 11; ++a1) {
+        if (M11[a1][0] != 0 || M11[a1][a1] != 0) return 0;
+        for (int a2 = 1; a2 < 11; ++a2) {
+            int64_t d = qldf_i64_dot(M11[a1], M11[a2], 11);
+            if (d != ((a1 == a2) ? 9 : 0)) return 0;
+        }
+        for (int b = 0; b < 11; ++b) {
+            int na = (11 - a1) % 11;
+            int ba = (b - a1 + 11) % 11;
+            if (M11[na][ba] != M11[a1][b]) return 0;
+            if (b != 0 && b != a1 && M11[a1][b] != 1 && M11[a1][b] != -1) return 0;
+        }
+    }
+    printf("[PASS] MCISQLS(11) flat +-1/3 pure-rational crystal over Q (ASM i64_dot): ONB + Z_11 inv + 66 rays exact\n");
+    return 1;
+}
+
+static int heis3_add(int a, int b) {
+    int x1 = a / 9, y1 = (a / 3) % 3, z1 = a % 3;
+    int x2 = b / 9, y2 = (b / 3) % 3, z2 = b % 3;
+    return 9 * ((x1 + x2) % 3) + 3 * ((y1 + y2) % 3) + (z1 + z2 + x1 * y2) % 3;
+}
+
+static int heis3_neg(int a) {
+    int x = a / 9, y = (a / 3) % 3, z = a % 3;
+    return 9 * ((3 - x) % 3) + 3 * ((3 - y) % 3) + (6 - z + x * y) % 3;
+}
+
+/* Verify first-ever non-abelian MCOQLS C3.2 witness on Heis(F_3) (order 27, span 729)! */
+static int verify_mcoqls_heis3(void) {
+    static const int th[27] = {
+        0, 3, 6, 2, 5, 8, 1, 18, 15, 19, 25, 22, 7, 26,
+        20, 21, 24, 14, 4, 10, 17, 23, 13, 11, 12, 16, 9
+    };
+    int et[27];
+    if (heis3_add(9, 3) == heis3_add(3, 9)) return 0;
+    for (int a = 0; a < 27; ++a) {
+        int x = a / 9, y = (a / 3) % 3, z = a % 3;
+        et[a] = 9 * ((x + y) % 3) + 3 * x + (2 * z + 2 * x * x + x * y) % 3;
+    }
+    for (int a = 0; a < 27; ++a)
+        for (int b = 0; b < 27; ++b)
+            if (et[heis3_add(a, b)] != heis3_add(et[a], et[b])) return 0;
+    int s1[27] = {0}, s2[27] = {0}, s3[27] = {0}, s4[27] = {0}, s5[27] = {0};
+    for (int a = 0; a < 27; ++a) {
+        s1[th[a]]++;
+        s2[et[a]]++;
+        s3[heis3_add(th[a], heis3_neg(a))]++;
+        s4[heis3_add(et[a], heis3_neg(a))]++;
+        s5[heis3_add(th[a], heis3_neg(et[a]))]++;
+    }
+    for (int i = 0; i < 27; ++i)
+        if (s1[i] != 1 || s2[i] != 1 || s3[i] != 1 || s4[i] != 1 || s5[i] != 1) return 0;
+    unsigned char vis[729] = {0};
+    int q[729], head = 0, tail = 0;
+    vis[0] = 1; q[tail++] = 0;
+    while (head < tail) {
+        int u = q[head++], u1 = u / 27, u2 = u % 27;
+        for (int g = 0; g < 27; ++g) {
+            int v = heis3_add(u1, g) * 27 + heis3_add(u2, th[g]);
+            if (!vis[v]) { vis[v] = 1; q[tail++] = v; }
+        }
+    }
+    if (tail != 729) return 0;
+    printf("[PASS] MCOQLS C3.2 first-ever non-abelian witness on Heis(F_3) (|G|=27, |<Gamma>|=729) exact\n");
+    return 1;
+}
+
 int main(void) {
 #ifdef USE_NASM_ASM
     printf("=== QLDF C11 + x86-64 NASM Assembly Exact Verifier ===\n");
@@ -446,10 +529,12 @@ int main(void) {
     ok &= verify_qls7_45();
     ok &= verify_mcisqls7_rational_curve();
     ok &= verify_mcisqls9_golden();
+    ok &= verify_mcisqls11_flat();
+    ok &= verify_mcoqls_heis3();
     if (!ok) {
         fprintf(stderr, "VERIFICATION FAILED!\n");
         return 1;
     }
-    printf("ALL C11/ASM EXACT CHECKS PASSED (5/5)\n");
+    printf("ALL C11/ASM EXACT CHECKS PASSED (7/7)\n");
     return 0;
 }

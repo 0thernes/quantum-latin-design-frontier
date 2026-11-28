@@ -75,6 +75,15 @@ theorem theorem_mcisqls_multiplicative_closure : Stmt_MCISQLS_MultiplicativeClos
 theorem theorem_mcoqls_obstructions_and_witnesses : Stmt_MCOQLS_Obstructions_And_Witnesses :=
   ⟨c32_unsat_zmod_even, c32_unsat_z3, c32_unsat_z2xz2, c32_unsat_z5, c32_sat_z3xz3, c32_sat_z11⟩
 
+theorem theorem_mcisqls_11_flat : Stmt_MCISQLS_11_Flat :=
+  ⟨fun h3 => mcisqls_11_flat h3, mcisqls_11_flat_ratK⟩
+
+theorem theorem_mcoqls_nonabelian_frontier : Stmt_MCOQLS_NonAbelian_Frontier :=
+  ⟨fun {_n} {_G} h2 {_η} hη => aut_isOrthomorphism_iff_fpf h2 hη,
+   c32_unsat_s3, c32_unsat_d4, c32_unsat_q8, c32_unsat_d5,
+   c32_unsat_a4, c32_unsat_d6, c32_unsat_dic3, c32_unsat_f21,
+   heis3_nonabelian, c32_sat_heis3⟩
+
 end
 
 end Solution

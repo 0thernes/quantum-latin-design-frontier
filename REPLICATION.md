@@ -27,7 +27,7 @@ lake comparator --config comparator.json --paranoid --inadvisably-no-sandbox
 
 Expected result: zero warnings, zero errors, every theorem strictly within
 `[propext, Classical.choice, Quot.sound]`, and all 6 kernels (`lean`, `leanchecker`,
-`lean4lean`, `nanoda_bin`, `con-leche`, `con-ron`) accept all 15 headline theorems.
+`lean4lean`, `nanoda_bin`, `con-leche`, `con-ron`) accept all 17 headline theorems.
 
 ## 3. Layer 2 & 3 — Native, Assembly & Tsotchke Differential Oracles
 
