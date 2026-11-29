@@ -11,6 +11,8 @@
 
 > **Machine-verified resolution of three linked 2026 open frontiers in Quantum Combinatorial Design Theory (`v1.1.0`):** complete closure of all 101 remaining Table 6 QLS cardinality cases + constructive `D_5(11)` tower (`arXiv:2607.19969v2`), parity-free `MCISQLS(n)` crystals (`n = 7, 8, 9, 11`) & Eshkol-discovered genus-0 Fubini–Study manifold (`arXiv:2609.24653v1`), and exact abelian + non-abelian `MCOQLS` Construction 3.2 obstruction horizons & witnesses including `𝔽_9`, `ℤ_11`, and `Heis(𝔽_3)` (`arXiv:2609.29070v1`).
 
+The Lean theorem for the 101 Table 6 entries checks the bridge construction and the arithmetic assembly of the cardinalities. Some base squares enter through the cited literature. Lean contains a concrete field witness for D₅(11). For D₅(20) the theorem assumes a field with the required roots, and the complex instance has an 80-digit numerical check. Separate DRAT certificates establish the obstructions for ℤ₇, ℤ₂ × ℤ₄ and ℤ₂³. [Detailed proof coverage](LIMITATIONS.md)
+
 ![Quantum Latin Design Frontier Summary Banner](docs/media/social-preview.png)
 
 > **Epistemic Status Notice:** This repository accompanies an independent **research preprint (not peer reviewed; AI-assisted under human direction)** by **Alexander Stephen Donahue** ([ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648), Independent Researcher, Spokane, WA, USA). Every headline claim is partitioned strictly into 4 verification tiers in [`CLAIMS.md`](CLAIMS.md) and audited in [`docs/STATEMENT_FIDELITY.md`](docs/STATEMENT_FIDELITY.md) and [`LIMITATIONS.md`](LIMITATIONS.md). **Mega-Atlas grand problems retired: `0 / 1,900`** ([`docs/MEGA_ATLAS_CROSSWALK.md`](docs/MEGA_ATLAS_CROSSWALK.md)).

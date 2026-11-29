@@ -37,7 +37,7 @@ theorems:
   - "Palomar.theorem_mcoqls_nonabelian_frontier"
 open_problems_addressed:
   - source: "arXiv:2607.19969v2"
-    description: "All 101 remaining open QLS cardinality values (v = 7, 9, 11, 23; Table 6) + constructive StarField NonVacuity for D_5(11)"
+    description: "Bridge and arithmetic assembly using cited base squares for all 101 QLS cardinality values (v = 7, 9, 11, 23; Table 6) + constructive StarField NonVacuity for D_5(11)"
   - source: "arXiv:2609.24653v1"
     description: "Breaking the n = 2 (mod 4) barrier for MCISQLS(n) (n = 7, 8, 9, flat rational ±1/3 n = 11, and multiplicative closure)"
   - source: "arXiv:2609.29070v1"
