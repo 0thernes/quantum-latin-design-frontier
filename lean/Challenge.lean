@@ -107,10 +107,10 @@ abbrev Stmt_QLS7_RealO4_And_Comp34 : Prop :=
       (∀ k : Fin 3, IsONB (fun t : Fin 5 => if t.val = 0 then a k else p4Apply I (t.val - 1) (v k))) →
       (∀ k : Fin 3, IsONB (fun t : Fin 5 => if t.val = 0 then a k else p4Apply I (t.val - 1) (u k))) →
       IsONB (fun t : Fin 5 => match t with
-        | ⟨0,_⟩ => u ⟨0, by decide⟩ | ⟨1,_⟩ => u ⟨1, by decide⟩ | ⟨2,_⟩ => u ⟨2, by decide⟩
+        | ⟨0,_⟩ => u ⟨0, lt_0_3⟩ | ⟨1,_⟩ => u ⟨1, lt_1_3⟩ | ⟨2,_⟩ => u ⟨2, lt_2_3⟩
         | ⟨3,_⟩ => p4Apply I 2 w2   | ⟨4,_⟩ => p4Apply I 1 w3) →
       IsONB (fun t : Fin 5 => match t with
-        | ⟨0,_⟩ => v ⟨0, by decide⟩ | ⟨1,_⟩ => v ⟨1, by decide⟩ | ⟨2,_⟩ => v ⟨2, by decide⟩
+        | ⟨0,_⟩ => v ⟨0, lt_0_3⟩ | ⟨1,_⟩ => v ⟨1, lt_1_3⟩ | ⟨2,_⟩ => v ⟨2, lt_2_3⟩
         | ⟨3,_⟩ => w2               | ⟨4,_⟩ => w3) →
       IsQLS (comp34QLS7 I v u a w2 w3 e f))
 
@@ -139,10 +139,10 @@ abbrev Stmt_MCISQLS_7_Family : Prop :=
     a ≠ 0 → b ≠ 0 → c ≠ 0 →
     ofNatK 3 * (a * a) + b * b + c * c = 1 →
     (a - b) * c = a * (a + b) →
-    IsMCISQLS (groupTensor (FinAbGroup.cyclic 7 (by decide)) (matM7 a b c))
+    IsMCISQLS (groupTensor (FinAbGroup.cyclic 7 lt_0_7) (matM7 a b c))
 
 abbrev Stmt_MCISQLS_7_RatK : Prop :=
-  IsMCISQLS (K := RatK) (groupTensor (FinAbGroup.cyclic 7 (by decide))
+  IsMCISQLS (K := RatK) (groupTensor (FinAbGroup.cyclic 7 lt_0_7)
     (matM7 (ofNatK (K := RatK) 2 * StarField.inv (ofNatK 7))
            (1 * StarField.inv (ofNatK 7))
            (ofNatK (K := RatK) 6 * StarField.inv (ofNatK 7))))
@@ -153,7 +153,7 @@ abbrev Stmt_MCISQLS_7_Genus0_Curve : Prop :=
     t ≠ 0 → t - 1 ≠ 0 → t + 1 ≠ 0 →
     ofNatK 2 * (t * t) - t + 1 ≠ 0 →
     let invD := StarField.inv (ofNatK 2 * (t * t) - t + 1)
-    IsMCISQLS (groupTensor (FinAbGroup.cyclic 7 (by decide))
+    IsMCISQLS (groupTensor (FinAbGroup.cyclic 7 lt_0_7)
       (matM7 (t * (t - 1) * invD) ((t - 1) * invD) (t * (t + 1) * invD)))
 
 abbrev Stmt_MCISQLS_8_Complex : Prop :=
@@ -162,7 +162,7 @@ abbrev Stmt_MCISQLS_8_Complex : Prop :=
     s5 * s5 = ofNatK 5 → StarRing.star s5 = s5 →
     s6 * s6 = ofNatK 6 → StarRing.star s6 = s6 →
     ofNatK (K := K) 6 ≠ 0 →
-    IsMCISQLS (groupTensor (FinAbGroup.cyclic 8 (by decide)) (matM8 I s5 s6))
+    IsMCISQLS (groupTensor (FinAbGroup.cyclic 8 lt_0_8) (matM8 I s5 s6))
 
 abbrev Stmt_MCISQLS_9_Golden : Prop :=
   ∀ {K : Type} [StarField K] (s5 : K),
@@ -178,31 +178,31 @@ abbrev Stmt_MCISQLS_MultiplicativeClosure : Prop :=
 
 abbrev Stmt_MCOQLS_Obstructions_And_Witnesses : Prop :=
   (∀ (k : Nat) (hk : 0 < k) (θ η : Fin (2 * k) → Fin (2 * k)),
-    ¬ IsConstruction32Pair (ZModG (2 * k) (by omega)) (by omega) θ η) ∧
-  (∀ θ η : Fin 3 → Fin 3, ¬ IsConstruction32Pair (ZModG 3 (by decide)) (by decide) θ η) ∧
-  (∀ θ η : Fin 4 → Fin 4, ¬ IsConstruction32Pair Z2xZ2 (by decide) θ η) ∧
-  (∀ θ η : Fin 5 → Fin 5, ¬ IsConstruction32Pair (ZModG 5 (by decide)) (by decide) θ η) ∧
-  IsConstruction32Pair Z3xZ3 (by decide) thetaF9 etaF9 ∧
-  IsConstruction32Pair (ZModG 11 (by decide)) (by decide) thetaZ11 etaZ11
+    ¬ IsConstruction32Pair (ZModG (2 * k) (mul2_pos hk)) (mul2_pos hk) θ η) ∧
+  (∀ θ η : Fin 3 → Fin 3, ¬ IsConstruction32Pair (ZModG 3 lt_0_3) lt_0_3 θ η) ∧
+  (∀ θ η : Fin 4 → Fin 4, ¬ IsConstruction32Pair Z2xZ2 lt_0_4 θ η) ∧
+  (∀ θ η : Fin 5 → Fin 5, ¬ IsConstruction32Pair (ZModG 5 lt_0_5) lt_0_5 θ η) ∧
+  IsConstruction32Pair Z3xZ3 lt_0_9 thetaF9 etaF9 ∧
+  IsConstruction32Pair (ZModG 11 lt_0_11) lt_0_11 thetaZ11 etaZ11
 
 abbrev Stmt_MCISQLS_11_Flat : Prop :=
   (∀ {K : Type} [StarField K], ofNatK (K := K) 3 ≠ 0 →
-    IsMCISQLS (groupTensor (FinAbGroup.cyclic 11 (by decide)) (matM11 (K := K)))) ∧
-  IsMCISQLS (K := RatK) (groupTensor (FinAbGroup.cyclic 11 (by decide)) (matM11 (K := RatK)))
+    IsMCISQLS (groupTensor (FinAbGroup.cyclic 11 lt_0_11) (matM11 (K := K)))) ∧
+  IsMCISQLS (K := RatK) (groupTensor (FinAbGroup.cyclic 11 lt_0_11) (matM11 (K := RatK)))
 
 abbrev Stmt_MCOQLS_NonAbelian_Frontier : Prop :=
   (∀ {n : Nat} {G : FinGroup n}, IsTwoSidedGroup G → ∀ {η : Fin n → Fin n}, IsGroupAut G η →
     (IsOrthomorphism G η ↔ ∀ x : Fin n, η x = x → x = G.zero)) ∧
-  (∀ θ η : Fin 6 → Fin 6, ¬ IsConstruction32Pair S3Group (by decide) θ η) ∧
-  (∀ θ η : Fin 8 → Fin 8, ¬ IsConstruction32Pair D4Group (by decide) θ η) ∧
-  (∀ θ η : Fin 8 → Fin 8, ¬ IsConstruction32Pair Q8Group (by decide) θ η) ∧
-  (∀ θ η : Fin 10 → Fin 10, ¬ IsConstruction32Pair D5Group (by decide) θ η) ∧
-  (∀ θ η : Fin 12 → Fin 12, ¬ IsConstruction32Pair A4Group (by decide) θ η) ∧
-  (∀ θ η : Fin 12 → Fin 12, ¬ IsConstruction32Pair D6Group (by decide) θ η) ∧
-  (∀ θ η : Fin 12 → Fin 12, ¬ IsConstruction32Pair Dic3Group (by decide) θ η) ∧
-  (∀ θ η : Fin 21 → Fin 21, ¬ IsConstruction32Pair F21Group (by decide) θ η) ∧
+  (∀ θ η : Fin 6 → Fin 6, ¬ IsConstruction32Pair S3Group lt_0_6 θ η) ∧
+  (∀ θ η : Fin 8 → Fin 8, ¬ IsConstruction32Pair D4Group lt_0_8 θ η) ∧
+  (∀ θ η : Fin 8 → Fin 8, ¬ IsConstruction32Pair Q8Group lt_0_8 θ η) ∧
+  (∀ θ η : Fin 10 → Fin 10, ¬ IsConstruction32Pair D5Group lt_0_10 θ η) ∧
+  (∀ θ η : Fin 12 → Fin 12, ¬ IsConstruction32Pair A4Group lt_0_12 θ η) ∧
+  (∀ θ η : Fin 12 → Fin 12, ¬ IsConstruction32Pair D6Group lt_0_12 θ η) ∧
+  (∀ θ η : Fin 12 → Fin 12, ¬ IsConstruction32Pair Dic3Group lt_0_12 θ η) ∧
+  (∀ θ η : Fin 21 → Fin 21, ¬ IsConstruction32Pair F21Group lt_0_21 θ η) ∧
   (∃ a b : Fin 27, Heis3Group.add a b ≠ Heis3Group.add b a) ∧
-  IsConstruction32Pair Heis3Group (by decide) thetaHeis3 etaHeis3
+  IsConstruction32Pair Heis3Group lt_0_27 thetaHeis3 etaHeis3
 
 end
 

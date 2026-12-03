@@ -466,8 +466,8 @@ def mult5 : Fin 4 → Nat
 
 /-- Inverse map from shift `d ∈ Fin 4` (representing `d + 1 ∈ {1,2,3,4}`) to multiplicative log `p`. -/
 def invMult5 : Fin 4 → Fin 4
-  | ⟨0, _⟩ => ⟨0, by decide⟩ | ⟨1, _⟩ => ⟨1, by decide⟩
-  | ⟨2, _⟩ => ⟨3, by decide⟩ | ⟨3, _⟩ => ⟨2, by decide⟩
+  | ⟨0, _⟩ => ⟨0, lt_0_4⟩ | ⟨1, _⟩ => ⟨1, lt_1_4⟩
+  | ⟨2, _⟩ => ⟨3, lt_3_4⟩ | ⟨3, _⟩ => ⟨2, lt_2_4⟩
 
 /-- 4-point DFT inverse generator `c_k = (1/4) ∑_j I^(k*j) h_j`. -/
 def dft4Inv (I : K) (h : Fin 4 → K) (k : Fin 4) : K :=
@@ -624,7 +624,7 @@ theorem hankel4_rows_orthonormal (I : K) (h4 : ofNatK (K := K) 4 ≠ 0)
 def d5_20_P (z : K) : Fin 4 → K := fun r => npowK z (mult5 r)
 
 def d5_20_V (I : K) (h : Fin 4 → K) : Fin 4 → Fin 4 → K :=
-  fun d r => dft4Inv I h ⟨((invMult5 d).val + r.val) % 4, Nat.mod_lt _ (by decide)⟩
+  fun d r => dft4Inv I h ⟨((invMult5 d).val + r.val) % 4, Nat.mod_lt _ lt_0_4⟩
 
 theorem d5_c20_hankel_isPunctured (I z : K) (h4 : ofNatK (K := K) 4 ≠ 0)
     (hI2 : I * I = -(1 : K)) (hI_star : StarRing.star I = -I)
@@ -991,12 +991,12 @@ theorem contSplitQLS7_isQLS {S : Fin 7 → Fin 7 → Vec K 3} {T : Fin 7 → Fin
     Assembles ANY `ℤ_4`-covariant `comp(3, 4)` witness `(v, u, a, w2, w3)` in `K^5` with
     `P_4 = diag(1, I, -1, -I, 1)` and ANY two ONBs `(e0, e1)` and `(f0, f1)` of `K^2`
     (`(f0, f1) = (e0, e1) → c = 37`; `(f0, f1) = rot2(3/5, 4/5) → c = 39`) into a literal `QLS(7)`! -/
-def p4Apply (I : K) (j : Nat) (v : Vec K 5) : Vec K 5
-  | ⟨0, _⟩ => v ⟨0, by decide⟩
-  | ⟨1, _⟩ => npowK I j * v ⟨1, by decide⟩
-  | ⟨2, _⟩ => npowK (-(1 : K)) j * v ⟨2, by decide⟩
-  | ⟨3, _⟩ => npowK (-I) j * v ⟨3, by decide⟩
-  | ⟨4, _⟩ => v ⟨4, by decide⟩
+def p4Apply (I : K) (j : Nat) (v : Vec K 5) (t : Fin 5) : K :=
+  if t.val = 0 then v t
+  else if t.val = 1 then npowK I j * v t
+  else if t.val = 2 then npowK (-(1 : K)) j * v t
+  else if t.val = 3 then npowK (-I) j * v t
+  else v t
 
 theorem inner_p4Apply (I : K) (hI2 : I * I = -(1 : K)) (hI_star : StarRing.star I = -I)
     (j : Nat) (u v : Vec K 5) : inner (p4Apply I j u) (p4Apply I j v) = inner u v := by
@@ -1009,13 +1009,13 @@ theorem inner_p4Apply (I : K) (hI2 : I * I = -(1 : K)) (hI_star : StarRing.star 
     intro x hx m; induction m with
     | zero => simp [npowK, StarRing.star_one, StarRing.one_mul]
     | succ k ih => simp only [npowK, StarRing.star_mul]; rw [mul_four_swap, hx, StarRing.one_mul, ih]
-  simp only [inner, finSum, p4Apply, StarRing.star_mul]
-  rw [mul_four_swap (StarRing.star (npowK I j)) (StarRing.star (u ⟨1, by decide⟩)), hpow_unit I hI_unit j, StarRing.one_mul,
-      mul_four_swap (StarRing.star (npowK (-1) j)) (StarRing.star (u ⟨2, by decide⟩)), hpow_unit (-1) hm1_unit j, StarRing.one_mul,
-      mul_four_swap (StarRing.star (npowK (-I) j)) (StarRing.star (u ⟨3, by decide⟩)), hpow_unit (-I) hmI_unit j, StarRing.one_mul]
+  simp [inner, finSum, p4Apply, StarRing.star_mul]
+  rw [mul_four_swap (StarRing.star (npowK I j)) (StarRing.star (u 1)), hpow_unit I hI_unit j, StarRing.one_mul,
+      mul_four_swap (StarRing.star (npowK (-1) j)) (StarRing.star (u 2)), hpow_unit (-1) hm1_unit j, StarRing.one_mul,
+      mul_four_swap (StarRing.star (npowK (-I) j)) (StarRing.star (u 3)), hpow_unit (-I) hmI_unit j, StarRing.one_mul]
 
 def embed5 (v : Vec K 5) : Vec K 7 := fun r => if hr : r.val < 5 then v ⟨r.val, hr⟩ else 0
-def embed2 (v : Vec K 2) : Vec K 7 := fun r => if hr : r.val < 5 then 0 else v ⟨r.val - 5, by omega⟩
+def embed2 (v : Vec K 2) : Vec K 7 := fun r => if hr : r.val < 5 then 0 else v ⟨r.val - 5, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hr) r.isLt⟩
 
 def comp34QLS7 (I : K)
     (v u a : Fin 3 → Vec K 5) (w2 w3 : Vec K 5)

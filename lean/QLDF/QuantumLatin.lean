@@ -357,7 +357,7 @@ def embedV1 {k : Nat} (u : Vec K (k + 1)) : Vec K ((k + 1) + k) :=
 /-- Embed `v ∈ K^k` into the last `k` coordinates of `K^{2k+1}`. -/
 def embedV2 {k : Nat} (v : Vec K k) : Vec K ((k + 1) + k) :=
   fun idx =>
-    if h : idx.val < k + 1 then 0 else v ⟨idx.val - (k + 1), by omega⟩
+    if h : idx.val < k + 1 then 0 else v ⟨idx.val - (k + 1), Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt h) idx.isLt⟩
 
 theorem inner_embedV1 {k : Nat} (u v : Vec K (k + 1)) :
     inner (embedV1 u) (embedV1 v) = inner u v := by
@@ -445,15 +445,15 @@ def bridgeQLS {k : Nat}
       if hc : c.val < k then
         embedV2 (C ⟨r.val, hr⟩ ⟨c.val, hc⟩)
       else
-        embedV1 (A ⟨r.val, Nat.lt_succ_of_lt hr⟩ ⟨c.val - k, by omega⟩)
+        embedV1 (A ⟨r.val, Nat.lt_succ_of_lt hr⟩ ⟨c.val - k, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hc) (Nat.add_comm (k + 1) k ▸ c.isLt)⟩)
     else
       if hc : c.val < k then
-        embedV1 (B ⟨r.val - k, by omega⟩ ⟨c.val, Nat.lt_succ_of_lt hc⟩)
+        embedV1 (B ⟨r.val - k, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hr) (Nat.add_comm (k + 1) k ▸ r.isLt)⟩ ⟨c.val, Nat.lt_succ_of_lt hc⟩)
       else
         if r.val = c.val then
-          embedV1 (A ⟨k, Nat.lt_succ_self k⟩ ⟨c.val - k, by omega⟩)
+          embedV1 (A ⟨k, Nat.lt_succ_self k⟩ ⟨c.val - k, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hc) (Nat.add_comm (k + 1) k ▸ c.isLt)⟩)
         else
-          embedV2 (D ⟨r.val - k, by omega⟩ ⟨c.val - k, by omega⟩)
+          embedV2 (D ⟨r.val - k, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hr) (Nat.add_comm (k + 1) k ▸ r.isLt)⟩ ⟨c.val - k, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hc) (Nat.add_comm (k + 1) k ▸ c.isLt)⟩)
 
 /-- **THEOREM (General `(k + 1, k)` QLS Bridge Theorem):**
     Given ANY two `QLS(k + 1)`s `A, B` whose row `k` of `A` matches column `k` of `B`
@@ -652,14 +652,22 @@ theorem bridgeQLS_isQLS {k : Nat}
 
 theorem cyclicDiff_bounds {k : Nat} (i j : Fin (k + 1)) (hne : i ≠ j) :
     0 < (j.val + (k + 1) - i.val) % (k + 1) ∧ (j.val + (k + 1) - i.val) % (k + 1) < k + 1 := by
-  have hi := i.isLt; have hj := j.isLt
   have hne_v : i.val ≠ j.val := fun h => hne (Fin.ext h)
   constructor
   · by_cases hlt : i.val < j.val
-    · have h1 : j.val + (k + 1) - i.val = (j.val - i.val) + (k + 1) := by omega
-      rw [h1, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]; omega
-    · rw [Nat.mod_eq_of_lt (by omega)]; omega
-  · exact Nat.mod_lt _ (by omega)
+    · have hle : i.val ≤ j.val := Nat.le_of_lt hlt
+      have h1 : j.val + (k + 1) - i.val = (j.val - i.val) + (k + 1) := by
+        rw [Nat.add_comm j.val (k + 1), Nat.add_sub_assoc hle, Nat.add_comm]
+      have hsub_lt : j.val - i.val < k + 1 := Nat.lt_of_le_of_lt (Nat.sub_le _ _) j.isLt
+      rw [h1, Nat.add_mod_right, Nat.mod_eq_of_lt hsub_lt]
+      exact Nat.sub_pos_of_lt hlt
+    · have hji : j.val < i.val := Nat.lt_of_le_of_ne (Nat.le_of_not_lt hlt) (fun h => hne_v h.symm)
+      have hsub_lt : j.val + (k + 1) - i.val < k + 1 :=
+        Nat.sub_lt_left_of_lt_add (Nat.le_of_lt (Nat.lt_of_lt_of_le i.isLt (Nat.le_add_left _ _)))
+          (Nat.add_comm (k + 1) i.val ▸ Nat.add_lt_add_right hji (k + 1))
+      rw [Nat.mod_eq_of_lt hsub_lt]
+      exact Nat.sub_pos_of_lt (Nat.lt_of_lt_of_le i.isLt (Nat.le_add_left _ _))
+  · exact Nat.mod_lt _ (Nat.zero_lt_succ k)
 
 /-- Build a punctured `(k + 1) × (k + 1)` array in `K^k` from a unitary `V` and diagonal
     order-`(k + 1)` eigenvalues `P : Fin k → K`. -/
@@ -670,7 +678,7 @@ def cyclicSchurPunctured {k : Nat} (P : Fin k → K) (V : Fin k → Vec K k) :
     else
       let d := (j.val + (k + 1) - i.val) % (k + 1)
       have hb := cyclicDiff_bounds i j h
-      npowK (P r) i.val * V ⟨d - 1, by omega⟩ r
+      npowK (P r) i.val * V ⟨d - 1, Nat.sub_lt_right_of_lt_add hb.1 hb.2⟩ r
 
 /-- **THEOREM (Cyclic Schur-Unitary Punctured-Array Theorem):**
     If `P r` are `(k + 1)`-th roots of unity, `V` is an ONB of `K^k`, and `W[d]_r = star((P r)^(d+1)) * V[d]_r`

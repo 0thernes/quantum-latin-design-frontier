@@ -16,6 +16,36 @@ namespace QLDF.Algebra
 
 @[expose] public section
 
+theorem lt_0_3 : 0 < 3 := Nat.zero_lt_succ 2
+theorem lt_1_3 : 1 < 3 := Nat.succ_lt_succ (Nat.zero_lt_succ 1)
+theorem lt_2_3 : 2 < 3 := Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))
+theorem lt_0_4 : 0 < 4 := Nat.zero_lt_succ 3
+theorem lt_1_4 : 1 < 4 := Nat.succ_lt_succ (Nat.zero_lt_succ 2)
+theorem lt_2_4 : 2 < 4 := Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 1))
+theorem lt_3_4 : 3 < 4 := Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0)))
+theorem lt_0_5 : 0 < 5 := Nat.zero_lt_succ 4
+theorem lt_0_6 : 0 < 6 := Nat.zero_lt_succ 5
+theorem lt_0_7 : 0 < 7 := Nat.zero_lt_succ 6
+theorem lt_0_8 : 0 < 8 := Nat.zero_lt_succ 7
+theorem lt_0_9 : 0 < 9 := Nat.zero_lt_succ 8
+theorem lt_0_10 : 0 < 10 := Nat.zero_lt_succ 9
+theorem lt_0_11 : 0 < 11 := Nat.zero_lt_succ 10
+theorem lt_0_12 : 0 < 12 := Nat.zero_lt_succ 11
+theorem lt_0_21 : 0 < 21 := Nat.zero_lt_succ 20
+theorem lt_0_27 : 0 < 27 := Nat.zero_lt_succ 26
+theorem mul2_pos {k : Nat} (hk : 0 < k) : 0 < 2 * k := Nat.mul_pos (Nat.zero_lt_succ 1) hk
+
+theorem mul_add_lt {q r a b : Nat} (hq : q < a) (hr : r < b) : q * b + r < a * b := by
+  have h1 : q * b + r < q * b + b := Nat.add_lt_add_left hr (q * b)
+  have h2 : q * b + b = (q + 1) * b := by rw [Nat.add_mul, Nat.one_mul]
+  exact Nat.lt_of_lt_of_le (h2 ▸ h1) (Nat.mul_le_mul_right b hq)
+
+theorem mul_add_lt' {q r a b : Nat} (hq : q < a) (hr : r < b) : b * q + r < b * a :=
+  Nat.mul_comm q b ▸ Nat.mul_comm a b ▸ mul_add_lt hq hr
+
+theorem int_mul4 (a b c d : Int) : (a * b) * (c * d) = (a * c) * (b * d) := by
+  rw [Int.mul_assoc, ← Int.mul_assoc b c d, Int.mul_comm b c, Int.mul_assoc c b d, ← Int.mul_assoc]
+
 /-- A commutative ring with an involutive conjugation `star`, extending Lean's native
     notation classes so `+`, `*`, `-`, `0`, `1` unify syntactically everywhere. -/
 class StarRing (K : Type) extends Zero K, One K, Add K, Neg K, Mul K where
@@ -379,7 +409,11 @@ theorem preRatEquiv_trans {a b c : PreRat} (h1 : preRatEquiv a b) (h2 : preRatEq
     preRatEquiv a c := by
   apply Int.eq_of_mul_eq_mul_right b.den_ne
   unfold preRatEquiv at h1 h2
-  grind
+  calc (a.num * c.den) * b.den = (a.num * b.den) * c.den := by rw [Int.mul_assoc, Int.mul_comm c.den b.den, ← Int.mul_assoc]
+    _ = (b.num * a.den) * c.den := by rw [h1]
+    _ = (b.num * c.den) * a.den := by rw [Int.mul_assoc, Int.mul_comm a.den c.den, ← Int.mul_assoc]
+    _ = (c.num * b.den) * a.den := by rw [h2]
+    _ = (c.num * a.den) * b.den := by rw [Int.mul_assoc, Int.mul_comm b.den a.den, ← Int.mul_assoc]
 
 instance preRatSetoid : Setoid PreRat where
   r := preRatEquiv
@@ -405,7 +439,13 @@ def add : RatK → RatK → RatK :=
              (a₂.num * b₂.den + b₂.num * a₂.den) * (a₁.den * b₁.den)
       change a₁.num * a₂.den = a₂.num * a₁.den at ha
       change b₁.num * b₂.den = b₂.num * b₁.den at hb
-      grind)
+      rw [Int.add_mul, Int.add_mul]
+      have t1 : (a₁.num * b₁.den) * (a₂.den * b₂.den) = (a₂.num * b₂.den) * (a₁.den * b₁.den) := by
+        rw [int_mul4, ha, Int.mul_comm b₁.den b₂.den, int_mul4]
+      have t2 : (b₁.num * a₁.den) * (a₂.den * b₂.den) = (b₂.num * a₂.den) * (a₁.den * b₁.den) := by
+        rw [Int.mul_comm a₂.den b₂.den, int_mul4, hb, Int.mul_comm a₁.den a₂.den, int_mul4,
+            Int.mul_comm b₁.den a₁.den]
+      rw [t1, t2])
 
 def neg : RatK → RatK :=
   Quotient.lift
@@ -414,7 +454,7 @@ def neg : RatK → RatK :=
       apply Quotient.sound
       change (-a₁.num) * a₂.den = (-a₂.num) * a₁.den
       change a₁.num * a₂.den = a₂.num * a₁.den at ha
-      grind)
+      rw [Int.neg_mul, Int.neg_mul, ha])
 
 def mul : RatK → RatK → RatK :=
   Quotient.lift₂
@@ -424,7 +464,7 @@ def mul : RatK → RatK → RatK :=
       change (a₁.num * b₁.num) * (a₂.den * b₂.den) = (a₂.num * b₂.num) * (a₁.den * b₁.den)
       change a₁.num * a₂.den = a₂.num * a₁.den at ha
       change b₁.num * b₂.den = b₂.num * b₁.den at hb
-      grind)
+      rw [int_mul4, ha, hb, ← int_mul4])
 
 def inv : RatK → RatK :=
   Quotient.lift
@@ -435,14 +475,14 @@ def inv : RatK → RatK :=
       · have h2 : a₂.num = 0 := by
           rw [h1, Int.zero_mul] at ha
           exact (Int.mul_eq_zero.mp ha.symm).resolve_right a₁.den_ne
-        simp [h1, h2]
+        simp only [h1, h2, ↓reduceDIte]
       · have h2 : a₂.num ≠ 0 := by
           intro hz; rw [hz, Int.zero_mul] at ha
           exact h1 ((Int.mul_eq_zero.mp ha).resolve_right a₂.den_ne)
         simp only [h1, h2, ↓reduceDIte]
         apply Quotient.sound
         change a₁.den * a₂.num = a₂.den * a₁.num
-        grind)
+        rw [Int.mul_comm a₁.den, Int.mul_comm a₂.den, ha.symm])
 
 instance : Zero RatK := ⟨zero⟩
 instance : One RatK := ⟨one⟩
@@ -457,45 +497,60 @@ instance : StarRing RatK where
     apply Quotient.sound
     change ((x.num * y.den + y.num * x.den) * z.den + z.num * (x.den * y.den)) * (x.den * (y.den * z.den)) =
            (x.num * (y.den * z.den) + (y.num * z.den + z.num * y.den) * x.den) * ((x.den * y.den) * z.den)
-    grind
+    rw [Int.mul_assoc x.den y.den z.den]
+    apply congrArg (· * (x.den * (y.den * z.den)))
+    rw [Int.add_mul, Int.add_mul, Int.add_assoc, Int.mul_assoc x.num y.den z.den,
+        Int.mul_assoc y.num x.den z.den, Int.mul_comm x.den z.den, ← Int.mul_assoc y.num z.den x.den,
+        Int.mul_comm x.den y.den, ← Int.mul_assoc z.num y.den x.den]
   add_comm a b := by
     refine Quotient.inductionOn₂ a b fun x y => ?_
     apply Quotient.sound
     change (x.num * y.den + y.num * x.den) * (y.den * x.den) =
            (y.num * x.den + x.num * y.den) * (x.den * y.den)
-    grind
+    rw [Int.add_comm (x.num * y.den), Int.mul_comm y.den x.den]
   zero_add a := by
     refine Quotient.inductionOn a fun x => ?_
     apply Quotient.sound
     change (0 * x.den + x.num * 1) * x.den = x.num * (1 * x.den)
-    grind
+    rw [Int.zero_mul, Int.zero_add, Int.mul_one, Int.one_mul]
   add_neg a := by
     refine Quotient.inductionOn a fun x => ?_
     apply Quotient.sound
     change (x.num * x.den + (-x.num) * x.den) * 1 = 0 * (x.den * x.den)
-    grind
+    rw [Int.neg_mul, Int.add_right_neg, Int.zero_mul, Int.zero_mul]
   mul_assoc a b c := by
     refine Quotient.inductionOn₃ a b c fun x y z => ?_
     apply Quotient.sound
     change ((x.num * y.num) * z.num) * (x.den * (y.den * z.den)) =
            (x.num * (y.num * z.num)) * ((x.den * y.den) * z.den)
-    grind
+    rw [Int.mul_assoc x.num, Int.mul_assoc x.den]
   mul_comm a b := by
     refine Quotient.inductionOn₂ a b fun x y => ?_
     apply Quotient.sound
     change (x.num * y.num) * (y.den * x.den) = (y.num * x.num) * (x.den * y.den)
-    grind
+    rw [Int.mul_comm x.num, Int.mul_comm y.den]
   one_mul a := by
     refine Quotient.inductionOn a fun x => ?_
     apply Quotient.sound
     change (1 * x.num) * x.den = x.num * (1 * x.den)
-    grind
+    rw [Int.one_mul, Int.one_mul]
   left_distrib a b c := by
     refine Quotient.inductionOn₃ a b c fun x y z => ?_
     apply Quotient.sound
     change (x.num * (y.num * z.den + z.num * y.den)) * ((x.den * y.den) * (x.den * z.den)) =
            ((x.num * y.num) * (x.den * z.den) + (x.num * z.num) * (x.den * y.den)) * (x.den * (y.den * z.den))
-    grind
+    rw [Int.mul_add, Int.add_mul, Int.add_mul]
+    have t1 : (x.num * (y.num * z.den)) * ((x.den * y.den) * (x.den * z.den)) =
+              ((x.num * y.num) * (x.den * z.den)) * (x.den * (y.den * z.den)) := by
+      rw [← Int.mul_assoc x.num y.num z.den, Int.mul_comm (x.den * y.den) (x.den * z.den),
+          int_mul4, Int.mul_comm z.den (x.den * y.den), Int.mul_assoc x.den y.den z.den]
+    have t2 : (x.num * (z.num * y.den)) * ((x.den * y.den) * (x.den * z.den)) =
+              ((x.num * z.num) * (x.den * y.den)) * (x.den * (y.den * z.den)) := by
+      rw [← Int.mul_assoc x.num z.num y.den, Int.mul_assoc (x.num * z.num) y.den,
+          Int.mul_comm y.den ((x.den * y.den) * (x.den * z.den)), Int.mul_assoc (x.den * y.den) (x.den * z.den) y.den,
+          Int.mul_comm (x.den * z.den) y.den, Int.mul_comm x.den z.den, ← Int.mul_assoc y.den z.den x.den,
+          Int.mul_comm (y.den * z.den) x.den, ← Int.mul_assoc (x.num * z.num)]
+    rw [t1, t2]
   star_zero := rfl
   star_one := rfl
   star_add _ _ := rfl
@@ -508,20 +563,22 @@ instance : StarField RatK where
     intro h
     have heq := Quotient.exact h
     change (1 : Int) * 1 = 0 * 1 at heq
-    omega
+    rw [Int.mul_one, Int.zero_mul] at heq
+    exact Int.zero_ne_one heq.symm
   mul_inv a ha := by
     refine Quotient.inductionOn a (fun x hx => ?_) ha
     have hnz : x.num ≠ 0 := by
       intro hz; apply hx; apply Quotient.sound
-      change x.num * 1 = 0 * x.den; omega
+      change x.num * 1 = 0 * x.den
+      rw [hz, Int.zero_mul, Int.zero_mul]
     change mul (Quotient.mk preRatSetoid x) (if h : x.num = 0 then zero else mk x.den x.num h) = one
     simp only [hnz, ↓reduceDIte]
     apply Quotient.sound
     change (x.num * x.den) * 1 = 1 * (x.den * x.num)
-    grind
+    rw [Int.mul_one, Int.one_mul, Int.mul_comm]
   inv_zero := by
     change (if h : (0 : Int) = 0 then zero else mk 1 0 h) = zero
-    simp
+    simp only [↓reduceDIte]
   star_inv _ := rfl
 
 theorem ofNatK_eq (n : Nat) : ofNatK (K := RatK) n = ofInt n := by

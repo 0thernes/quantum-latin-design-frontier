@@ -502,23 +502,23 @@ def cyclic (n : Nat) (hn : 0 < n) : FinAbGroup n where
   zero_add a := by apply Fin.ext; simp [Nat.mod_eq_of_lt a.isLt]
   add_neg a := by
     apply Fin.ext
-    have hlt := a.isLt
     by_cases ha : a.val = 0
-    · simp [ha]
-    · have h1 : (n - a.val) % n = n - a.val := Nat.mod_eq_of_lt (by omega)
-      simp [h1, show a.val + (n - a.val) = n by omega]
+    · simp only [ha, Nat.sub_zero, Nat.mod_self, Nat.add_zero, Nat.zero_mod]
+    · have h1 : (n - a.val) % n = n - a.val :=
+        Nat.mod_eq_of_lt (Nat.sub_lt (Nat.lt_of_le_of_lt (Nat.zero_le _) a.isLt) (Nat.pos_of_ne_zero ha))
+      simp only [h1, Nat.add_sub_of_le (Nat.le_of_lt a.isLt), Nat.mod_self]
 
 /-- Elementary abelian group `ℤ_3 × ℤ_3` on `Fin 9` via `x = 3*q + r`. -/
 def z3xz3 : FinAbGroup 9 where
   add a b :=
     let q := (a.val / 3 + b.val / 3) % 3
     let r := (a.val % 3 + b.val % 3) % 3
-    ⟨3 * q + r, by omega⟩
+    ⟨3 * q + r, mul_add_lt' (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3)⟩
   neg a :=
     let q := (3 - a.val / 3) % 3
     let r := (3 - a.val % 3) % 3
-    ⟨3 * q + r, by omega⟩
-  zero := ⟨0, by decide⟩
+    ⟨3 * q + r, mul_add_lt' (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3)⟩
+  zero := ⟨0, lt_0_9⟩
   add_assoc := by decide
   add_comm := by decide
   zero_add := by decide

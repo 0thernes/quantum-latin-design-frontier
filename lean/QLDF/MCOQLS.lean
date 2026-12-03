@@ -2,6 +2,8 @@ module
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Alexander Stephen Donahue
 
+public import QLDF.MCISQLSCrystals
+
 /-!
 # Exact Obstructions and Witnesses for `MCOQLS(n)` (`QLDF.MCOQLS`)
 
@@ -20,6 +22,8 @@ Literal formalization of Construction 3.2 (orthogonal orthomorphism pairs `(θ, 
 
 namespace QLDF.MCOQLS
 
+open QLDF.Algebra
+
 @[expose] public section
 
 /-! ### Finite Group Structure on `Fin n` -/
@@ -33,47 +37,31 @@ structure FinGroup (n : Nat) where
   zero_add : ∀ a, add zero a = a
   add_neg : ∀ a, add a (neg a) = zero
 
+/-- Forget commutativity of a `FinAbGroup n` to obtain a `FinGroup n`. -/
+def FinGroup.ofAbelian {n : Nat} (G : QLDF.MCISQLSCrystals.FinAbGroup n) : FinGroup n where
+  add := G.add
+  neg := G.neg
+  zero := G.zero
+  add_assoc := G.add_assoc
+  zero_add := G.zero_add
+  add_neg := G.add_neg
+
 /-- The cyclic group `ℤ_n` (for `n > 0`). -/
-def ZModG (n : Nat) (hn : 0 < n) : FinGroup n where
-  add a b := ⟨(a.val + b.val) % n, Nat.mod_lt _ hn⟩
-  neg a := ⟨(n - a.val) % n, Nat.mod_lt _ hn⟩
-  zero := ⟨0, hn⟩
-  add_assoc a b c := by
-    apply Fin.ext
-    change ((a.val + b.val) % n + c.val) % n = (a.val + (b.val + c.val) % n) % n
-    rw [Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
-  zero_add a := by apply Fin.ext; simp [Nat.mod_eq_of_lt a.isLt]
-  add_neg a := by
-    apply Fin.ext
-    have hlt := a.isLt
-    by_cases ha : a.val = 0
-    · simp [ha]
-    · have h1 : (n - a.val) % n = n - a.val := Nat.mod_eq_of_lt (by omega)
-      simp [h1, show a.val + (n - a.val) = n by omega]
+def ZModG (n : Nat) (hn : 0 < n) : FinGroup n :=
+  FinGroup.ofAbelian (QLDF.MCISQLSCrystals.FinAbGroup.cyclic n hn)
 
 /-- The elementary abelian group `ℤ_2 × ℤ_2` on `Fin 4`. -/
 def Z2xZ2 : FinGroup 4 where
-  add a b := ⟨(a.val ^^^ b.val) % 4, Nat.mod_lt _ (by decide)⟩
+  add a b := ⟨(a.val ^^^ b.val) % 4, Nat.mod_lt _ lt_0_4⟩
   neg a := a
-  zero := ⟨0, by decide⟩
+  zero := ⟨0, lt_0_4⟩
   add_assoc := by decide
   zero_add := by decide
   add_neg := by decide
 
 /-- The elementary abelian group `ℤ_3 × ℤ_3` (`𝔽_9^+`) on `Fin 9`. -/
-def Z3xZ3 : FinGroup 9 where
-  add a b :=
-    let q := (a.val / 3 + b.val / 3) % 3
-    let r := (a.val % 3 + b.val % 3) % 3
-    ⟨3 * q + r, by omega⟩
-  neg a :=
-    let q := (3 - a.val / 3) % 3
-    let r := (3 - a.val % 3) % 3
-    ⟨3 * q + r, by omega⟩
-  zero := ⟨0, by decide⟩
-  add_assoc := by decide
-  zero_add := by decide
-  add_neg := by decide
+def Z3xZ3 : FinGroup 9 :=
+  FinGroup.ofAbelian QLDF.MCISQLSCrystals.FinAbGroup.z3xz3
 
 /-- A subset `H : Fin n → Bool` is a proper subgroup of `G`. -/
 def IsProperSubgroup {n : Nat} (G : FinGroup n) (H : Fin n → Bool) : Prop :=
@@ -97,11 +85,8 @@ def IsGroupAut {n : Nat} (G : FinGroup n) (η : Fin n → Fin n) : Prop :=
   (∀ x y, η (G.add x y) = G.add (η x) (η y)) ∧
   (∀ x y, η x = η y → x = y)
 
-theorem pair_lt_sq {n : Nat} (x y : Fin n) : x.val * n + y.val < n * n := by
-  have h1 : x.val + 1 ≤ n := x.isLt
-  have h2 : (x.val + 1) * n ≤ n * n := Nat.mul_le_mul_right n h1
-  have h3 : x.val * n + n = (x.val + 1) * n := by rw [Nat.add_mul, Nat.one_mul]
-  omega
+theorem pair_lt_sq {n : Nat} (x y : Fin n) : x.val * n + y.val < n * n :=
+  mul_add_lt x.isLt y.isLt
 
 /-- Encode `(x, y) ∈ Fin n × Fin n` into `Fin (n * n)`. -/
 def pairIdx {n : Nat} (x y : Fin n) : Fin (n * n) :=
@@ -154,6 +139,165 @@ def IsConstruction32Pair {n : Nat} (G : FinGroup n) (hn : 0 < n)
   IsGroupAut G η ∧
   AreOrthogonalOrthos G θ η ∧
   HasFullRankGraph G hn θ
+
+theorem nat_lt2_cases {q : Nat} (hq : q < 2) : q = 0 ∨ q = 1 := by
+  cases q with
+  | zero => exact Or.inl rfl
+  | succ k => cases k with
+    | zero => exact Or.inr rfl
+    | succ r => exact absurd hq (Nat.not_lt_of_ge (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le r))))
+
+theorem nat_ite01_lt2 (c : Bool) : (if c then 0 else 1) < 2 := by
+  cases c
+  · exact Nat.succ_lt_succ (Nat.zero_lt_succ 0)
+  · exact Nat.zero_lt_succ 1
+
+theorem nat_ite_mod_lt {m a1 a2 : Nat} (hm : 0 < m) (c : Bool) :
+    (if c then a1 % m else a2 % m) < m := by
+  cases c <;> exact Nat.mod_lt _ hm
+
+theorem div_add_mod_eq {q r m : Nat} (hm : 0 < m) (hr : r < m) : (q * m + r) / m = q := by
+  rw [Nat.mul_comm, Nat.mul_add_div hm, Nat.div_eq_of_lt hr, Nat.add_zero]
+
+theorem mod_add_mod_eq {q r m : Nat} (hr : r < m) : (q * m + r) % m = r := by
+  rw [Nat.mul_comm, Nat.mul_add_mod, Nat.mod_eq_of_lt hr]
+
+theorem dih_h10 {m a b c : Nat} (hb : b < m) (hc : c < m) :
+    ((a + (m - b)) % m + (m - c)) % m = (a + (m - (b + c) % m)) % m := by
+  rw [Nat.mod_add_mod]
+  have hle2 : b ≤ m := Nat.le_of_lt hb
+  have hle3 : c ≤ m := Nat.le_of_lt hc
+  have hpair : (m - b + (m - c)) + (b + c) = m + m := by
+    calc (m - b + (m - c)) + (b + c)
+        = (m - b + b) + (m - c + c) := by
+            rw [Nat.add_assoc (m - b), ← Nat.add_assoc (m - c) b c, Nat.add_comm (m - c) b,
+                Nat.add_assoc b (m - c) c, ← Nat.add_assoc (m - b) b]
+      _ = m + m := by rw [Nat.sub_add_cancel hle2, Nat.sub_add_cancel hle3]
+  by_cases hbc : b + c < m
+  · rw [Nat.mod_eq_of_lt hbc]
+    have hsub : m - b + (m - c) = m - (b + c) + m := by
+      apply Nat.add_right_cancel (m := b + c)
+      rw [hpair, Nat.add_assoc (m - (b + c)), Nat.add_comm m (b + c), ← Nat.add_assoc,
+          Nat.sub_add_cancel (Nat.le_of_lt hbc)]
+    rw [Nat.add_assoc a, hsub, ← Nat.add_assoc, Nat.add_mod_right]
+  · have hge : m ≤ b + c := Nat.le_of_not_lt hbc
+    have hlt2 : b + c - m < m := Nat.sub_lt_left_of_lt_add hge (Nat.add_lt_add hb hc)
+    rw [Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt hlt2]
+    have hsub : m - b + (m - c) = m - (b + c - m) := by
+      apply Nat.add_right_cancel (m := b + c)
+      calc m - b + (m - c) + (b + c) = m + m := hpair
+        _ = (m - (b + c - m) + (b + c - m)) + m := congrArg (· + m) (Nat.sub_add_cancel (Nat.le_of_lt hlt2)).symm
+        _ = m - (b + c - m) + ((b + c - m) + m) := Nat.add_assoc _ _ _
+        _ = m - (b + c - m) + (b + c) := by rw [Nat.sub_add_cancel hge]
+    rw [Nat.add_assoc a, hsub]
+
+theorem dih_h11 {m a b c : Nat} (hb : b < m) (hc : c < m) :
+    ((a + (m - b)) % m + c) % m = (a + (m - (b + (m - c)) % m)) % m := by
+  rw [Nat.mod_add_mod]
+  have hle_b : b ≤ m := Nat.le_of_lt hb
+  have hle_c : c ≤ m := Nat.le_of_lt hc
+  by_cases hbc : b < c
+  · have hlt : b + (m - c) < m := by
+      have h1 : b + (m - c) + c = b + m := by rw [Nat.add_assoc, Nat.sub_add_cancel hle_c]
+      exact Nat.lt_of_add_lt_add_right (h1.symm ▸ Nat.add_comm c m ▸ Nat.add_lt_add_right hbc m)
+    rw [Nat.mod_eq_of_lt hlt]
+    have hsub : m - b + c = m - (b + (m - c)) + m := by
+      apply Nat.add_right_cancel (m := b + (m - c))
+      have h1 : (m - b + c) + (b + (m - c)) = (m - b + b) + (c + (m - c)) := by
+        rw [Nat.add_assoc (m - b), ← Nat.add_assoc c b, Nat.add_comm c b, Nat.add_assoc b c, ← Nat.add_assoc (m - b)]
+      rw [h1, Nat.sub_add_cancel hle_b, Nat.add_comm c (m - c), Nat.sub_add_cancel hle_c,
+          Nat.add_assoc (m - (b + (m - c))), Nat.add_comm m (b + (m - c)), ← Nat.add_assoc,
+          Nat.sub_add_cancel (Nat.le_of_lt hlt)]
+    rw [Nat.add_assoc a, hsub, ← Nat.add_assoc, Nat.add_mod_right]
+  · have hcb : c ≤ b := Nat.le_of_not_lt hbc
+    have hbc_eq : b + (m - c) = (b - c) + m := by
+      calc b + (m - c) = ((b - c) + c) + (m - c) := by rw [Nat.sub_add_cancel hcb]
+        _ = (b - c) + (c + (m - c)) := Nat.add_assoc _ _ _
+        _ = (b - c) + m := by rw [Nat.add_comm c (m - c), Nat.sub_add_cancel hle_c]
+    have hge : m ≤ b + (m - c) := hbc_eq ▸ Nat.le_add_left m (b - c)
+    have hdiff : b + (m - c) - m = b - c := hbc_eq ▸ Nat.add_sub_cancel (b - c) m
+    have hlt_bc : b - c < m := Nat.lt_of_le_of_lt (Nat.sub_le b c) hb
+    rw [Nat.mod_eq_sub_mod hge, hdiff, Nat.mod_eq_of_lt hlt_bc]
+    have hsub : m - b + c = m - (b - c) := by
+      apply Nat.add_right_cancel (m := b - c)
+      rw [Nat.add_assoc (m - b), Nat.add_comm c (b - c), Nat.sub_add_cancel hcb,
+          Nat.sub_add_cancel hle_b, Nat.sub_add_cancel (Nat.le_of_lt hlt_bc)]
+    rw [Nat.add_assoc a, hsub]
+
+/-- Dihedral group `D_m` of order `2m` (`(b, a) ↦ b * m + a`, `s * r = r^{-1} * s`). -/
+def DihedralG (m : Nat) (hm : 0 < m) : FinGroup (2 * m) where
+  add x y :=
+    let b1 := x.val / m; let a1 := x.val % m
+    let b2 := y.val / m; let a2 := y.val % m
+    let b := if b1 == b2 then 0 else 1
+    let a := if b1 == 0 then (a1 + a2) % m else (a1 + (m - a2)) % m
+    ⟨b * m + a, mul_add_lt (nat_ite01_lt2 (b1 == b2)) (nat_ite_mod_lt hm (b1 == 0))⟩
+  neg x :=
+    let b := x.val / m; let a := x.val % m
+    let a' := if b == 0 then (m - a) % m else a
+    ⟨b * m + a', mul_add_lt (Nat.div_lt_of_lt_mul (Nat.mul_comm 2 m ▸ x.isLt)) (nat_ite_mod_lt hm (b == 0))⟩
+  zero := ⟨0, mul2_pos hm⟩
+  add_assoc a b c := by
+    apply Fin.ext
+    have hb1 : a.val / m < 2 := Nat.div_lt_of_lt_mul (Nat.mul_comm 2 m ▸ a.isLt)
+    have hb2 : b.val / m < 2 := Nat.div_lt_of_lt_mul (Nat.mul_comm 2 m ▸ b.isLt)
+    have hb3 : c.val / m < 2 := Nat.div_lt_of_lt_mul (Nat.mul_comm 2 m ▸ c.isLt)
+    have ha2 : b.val % m < m := Nat.mod_lt _ hm
+    have ha3 : c.val % m < m := Nat.mod_lt _ hm
+    dsimp only
+    rw [div_add_mod_eq hm (nat_ite_mod_lt hm _), mod_add_mod_eq (nat_ite_mod_lt hm _),
+        div_add_mod_eq hm (nat_ite_mod_lt hm _), mod_add_mod_eq (nat_ite_mod_lt hm _)]
+    have h00 : ∀ x y z : Nat, ((x + y) % m + z) % m = (x + (y + z) % m) % m :=
+      fun x y z => by rw [Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
+    rcases nat_lt2_cases hb1 with e1 | e1 <;> rcases nat_lt2_cases hb2 with e2 | e2 <;> rcases nat_lt2_cases hb3 with e3 | e3 <;>
+      simp only [e1, e2, e3, beq_self_eq_true, ↓reduceIte,
+                 show ((0 : Nat) == 1) = false by decide,
+                 show ((1 : Nat) == 0) = false by decide,
+                 Bool.false_eq_true, Nat.zero_mul, Nat.one_mul, Nat.zero_add]
+    · rw [h00]
+    · rw [h00]
+    · rw [h00]
+    · rw [h00]
+    · exact congrArg (m + ·) (dih_h10 ha2 ha3)
+    · exact dih_h10 ha2 ha3
+    · exact dih_h11 ha2 ha3
+    · exact congrArg (m + ·) (dih_h11 ha2 ha3)
+  zero_add a := by
+    apply Fin.ext
+    have hb : a.val / m < 2 := Nat.div_lt_of_lt_mul (Nat.mul_comm 2 m ▸ a.isLt)
+    dsimp only
+    rw [Nat.zero_div m, Nat.zero_mod m]
+    simp only [beq_self_eq_true, ↓reduceIte, Nat.zero_add, Nat.mod_mod]
+    have hdm := Nat.div_add_mod a.val m
+    rcases nat_lt2_cases hb with e | e
+    · simp only [e, beq_self_eq_true, ↓reduceIte, Nat.zero_mul, Nat.zero_add]
+      rw [e, Nat.mul_zero, Nat.zero_add] at hdm; exact hdm
+    · simp only [e, show ((0 : Nat) == 1) = false by decide, Bool.false_eq_true, ↓reduceIte, Nat.one_mul]
+      rw [e, Nat.mul_one] at hdm; exact hdm
+  add_neg a := by
+    apply Fin.ext
+    have hb : a.val / m < 2 := Nat.div_lt_of_lt_mul (Nat.mul_comm 2 m ▸ a.isLt)
+    have ha : a.val % m < m := Nat.mod_lt _ hm
+    dsimp only
+    rcases nat_lt2_cases hb with e | e
+    · simp only [e, beq_self_eq_true, ↓reduceIte, Nat.zero_mul, Nat.zero_add]
+      rw [Nat.div_eq_of_lt (Nat.mod_lt _ hm), Nat.mod_mod]
+      simp only [beq_self_eq_true, ↓reduceIte, Nat.zero_mul, Nat.zero_add, Nat.add_mod_mod]
+      rw [Nat.add_sub_of_le (Nat.le_of_lt ha), Nat.mod_self]
+    · simp only [e, show ((1 : Nat) == 0) = false by decide, Bool.false_eq_true, ↓reduceIte, Nat.one_mul]
+      have h1div : (m + a.val % m) / m = 1 := by
+        have := div_add_mod_eq hm ha (q := 1); simp only [Nat.one_mul] at this; exact this
+      have h1mod : (m + a.val % m) % m = a.val % m := by
+        have := mod_add_mod_eq ha (q := 1); simp only [Nat.one_mul] at this; exact this
+      rw [h1div, h1mod]
+      simp only [beq_self_eq_true, ↓reduceIte, Nat.zero_mul, Nat.zero_add]
+      rw [Nat.add_sub_of_le (Nat.le_of_lt ha), Nat.mod_self]
+
+/-- The dihedral non-abelian groups of order `≤ 12` (`S_3, D_4, D_5, D_6`). -/
+def S3Group : FinGroup 6 := DihedralG 3 lt_0_3
+def D4Group : FinGroup 8 := DihedralG 4 lt_0_4
+def D5Group : FinGroup 10 := DihedralG 5 lt_0_5
+def D6Group : FinGroup 12 := DihedralG 6 lt_0_6
 
 /-! ### Finite Sum & Bijection Helpers over `Nat` -/
 
@@ -413,7 +557,7 @@ theorem c32_unsat_z3 :
   intro θ η ⟨hθ0, hηaut, ⟨hθ, hη, horth⟩, _⟩
   change θ ⟨0, by decide⟩ = ⟨0, by decide⟩ at hθ0
   have hη0 : η ⟨0, by decide⟩ = ⟨0, by decide⟩ :=
-    aut_zero_of_add_zero (fun a => by apply Fin.ext; simp [ZModG, Nat.mod_eq_of_lt a.isLt]) hηaut
+    aut_zero_of_add_zero (fun a => by apply Fin.ext; simp [ZModG, FinGroup.ofAbelian, QLDF.MCISQLSCrystals.FinAbGroup.cyclic, Nat.mod_eq_of_lt a.isLt]) hηaut
   have hθ1_ne0 : θ ⟨1, by decide⟩ ≠ ⟨0, by decide⟩ := fun h =>
     absurd (hθ.1 ⟨1, by decide⟩ ⟨0, by decide⟩ (h.trans hθ0.symm)) (by decide)
   have hη1_ne0 : η ⟨1, by decide⟩ ≠ ⟨0, by decide⟩ := fun h =>
@@ -632,12 +776,12 @@ theorem c32_unsat_z5 :
 /-! ### Kernel-Checked Exact SAT Witnesses (`𝔽_9 = ℤ_3 × ℤ_3` and `ℤ_11`) -/
 
 def thetaF9 : Fin 9 → Fin 9
-  | ⟨0, _⟩ => ⟨0, by decide⟩ | ⟨1, _⟩ => ⟨3, by decide⟩ | ⟨2, _⟩ => ⟨6, by decide⟩
+  | ⟨0, _⟩ => ⟨0, lt_0_9⟩ | ⟨1, _⟩ => ⟨3, by decide⟩ | ⟨2, _⟩ => ⟨6, by decide⟩
   | ⟨3, _⟩ => ⟨2, by decide⟩ | ⟨4, _⟩ => ⟨7, by decide⟩ | ⟨5, _⟩ => ⟨4, by decide⟩
   | ⟨6, _⟩ => ⟨1, by decide⟩ | ⟨7, _⟩ => ⟨8, by decide⟩ | ⟨8, _⟩ => ⟨5, by decide⟩
 
 def etaF9 : Fin 9 → Fin 9
-  | ⟨0, _⟩ => ⟨0, by decide⟩ | ⟨1, _⟩ => ⟨2, by decide⟩ | ⟨2, _⟩ => ⟨1, by decide⟩
+  | ⟨0, _⟩ => ⟨0, lt_0_9⟩ | ⟨1, _⟩ => ⟨2, by decide⟩ | ⟨2, _⟩ => ⟨1, by decide⟩
   | ⟨3, _⟩ => ⟨6, by decide⟩ | ⟨4, _⟩ => ⟨8, by decide⟩ | ⟨5, _⟩ => ⟨7, by decide⟩
   | ⟨6, _⟩ => ⟨3, by decide⟩ | ⟨7, _⟩ => ⟨5, by decide⟩ | ⟨8, _⟩ => ⟨4, by decide⟩
 
@@ -906,145 +1050,7 @@ theorem two_gen_no_c32 {n : Nat} (G : FinGroup n) (hn : 0 < n) (h2 : IsTwoSidedG
     exact hev
   exact hx_ne ((aut_isOrthomorphism_iff_fpf h2 hη).mp hη_ortho x hfix)
 
-/-- Dihedral group `D_m` of order `2m` (`(b, a) ↦ b * m + a`, `s * r = r^{-1} * s`). -/
-def DihedralG (m : Nat) (hm : 0 < m) : FinGroup (2 * m) where
-  add x y :=
-    let b1 := x.val / m; let a1 := x.val % m
-    let b2 := y.val / m; let a2 := y.val % m
-    let b := if b1 == b2 then 0 else 1
-    let a := if b1 == 0 then (a1 + a2) % m else (a1 + (m - a2)) % m
-    ⟨b * m + a, by
-      have ha : a < m := by dsimp only [a]; split <;> exact Nat.mod_lt _ hm
-      by_cases hb : b1 == b2 <;> simp [b, hb] <;> omega⟩
-  neg x :=
-    let b := x.val / m; let a := x.val % m
-    let a' := if b == 0 then (m - a) % m else a
-    ⟨b * m + a', by
-      have hxlt : x.val < m * 2 := by have := x.isLt; omega
-      have hdiv : x.val / m < 2 := Nat.div_lt_of_lt_mul hxlt
-      have ha' : a' < m := by
-        dsimp only [a']
-        split
-        · exact Nat.mod_lt _ hm
-        · exact Nat.mod_lt _ hm
-      dsimp only [b]
-      match h : x.val / m with
-      | 0 => simp [Nat.zero_mul]; omega
-      | 1 => simp [Nat.one_mul]; omega
-      | _ + 2 => omega⟩
-  zero := ⟨0, by omega⟩
-  add_assoc a b c := by
-    apply Fin.ext
-    have hb1 : a.val / m < 2 := Nat.div_lt_of_lt_mul (by have := a.isLt; omega : a.val < m * 2)
-    have hb2 : b.val / m < 2 := Nat.div_lt_of_lt_mul (by have := b.isLt; omega : b.val < m * 2)
-    have hb3 : c.val / m < 2 := Nat.div_lt_of_lt_mul (by have := c.isLt; omega : c.val < m * 2)
-    have ha1 : a.val % m < m := Nat.mod_lt _ hm
-    have ha2 : b.val % m < m := Nat.mod_lt _ hm
-    have ha3 : c.val % m < m := Nat.mod_lt _ hm
-    have hmod_div : ∀ (q r : Nat), r < m → (q * m + r) / m = q := fun q r hr => by
-      rw [Nat.mul_comm, Nat.mul_add_div hm, Nat.div_eq_of_lt hr, Nat.add_zero]
-    have hmod_mod : ∀ (q r : Nat), r < m → (q * m + r) % m = r := fun q r hr => by
-      rw [Nat.mul_comm, Nat.mul_add_mod, Nat.mod_eq_of_lt hr]
-    dsimp only
-    rw [hmod_div _ _ (by split <;> exact Nat.mod_lt _ hm),
-        hmod_mod _ _ (by split <;> exact Nat.mod_lt _ hm),
-        hmod_div _ _ (by split <;> exact Nat.mod_lt _ hm),
-        hmod_mod _ _ (by split <;> exact Nat.mod_lt _ hm)]
-    have h1 : a.val / m = 0 ∨ a.val / m = 1 := by
-      have := Nat.zero_le (a.val / m); omega
-    have h2 : b.val / m = 0 ∨ b.val / m = 1 := by
-      have := Nat.zero_le (b.val / m); omega
-    have h3 : c.val / m = 0 ∨ c.val / m = 1 := by
-      have := Nat.zero_le (c.val / m); omega
-    have h10 : ((a.val % m + (m - b.val % m)) % m + (m - c.val % m)) % m =
-               (a.val % m + (m - (b.val % m + c.val % m) % m)) % m := by
-      rw [Nat.mod_add_mod]
-      by_cases hbc : b.val % m + c.val % m < m
-      · rw [Nat.mod_eq_of_lt hbc]
-        have heq : a.val % m + (m - b.val % m) + (m - c.val % m) =
-                   (a.val % m + (m - (b.val % m + c.val % m))) + m := by omega
-        rw [heq, Nat.add_mod_right]
-      · have hmod : (b.val % m + c.val % m) % m = b.val % m + c.val % m - m := by
-          rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
-        rw [hmod]; congr 1; omega
-    have h11 : ((a.val % m + (m - b.val % m)) % m + c.val % m) % m =
-               (a.val % m + (m - (b.val % m + (m - c.val % m)) % m)) % m := by
-      rw [Nat.mod_add_mod]
-      by_cases hbc : b.val % m < c.val % m
-      · rw [Nat.mod_eq_of_lt (by omega : b.val % m + (m - c.val % m) < m)]
-        have heq : a.val % m + (m - b.val % m) + c.val % m =
-                   (a.val % m + (m - (b.val % m + (m - c.val % m)))) + m := by omega
-        rw [heq, Nat.add_mod_right]
-      · have hmod : (b.val % m + (m - c.val % m)) % m = b.val % m - c.val % m := by
-          rw [Nat.mod_eq_sub_mod (by omega),
-              show b.val % m + (m - c.val % m) - m = b.val % m - c.val % m by omega,
-              Nat.mod_eq_of_lt (by omega)]
-        rw [hmod]; congr 1; omega
-    have h00 : ∀ x y z : Nat, ((x + y) % m + z) % m = (x + (y + z) % m) % m :=
-      fun x y z => by rw [Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
-    rcases h1 with e1 | e1 <;> rcases h2 with e2 | e2 <;> rcases h3 with e3 | e3 <;>
-      simp only [e1, e2, e3, beq_self_eq_true, ↓reduceIte,
-                 show ((0 : Nat) == 1) = false by decide,
-                 show ((1 : Nat) == 0) = false by decide,
-                 Bool.false_eq_true, Nat.zero_mul, Nat.one_mul, Nat.zero_add]
-    · rw [h00]
-    · rw [h00]
-    · rw [h00]
-    · rw [h00]
-    · rw [h10]
-    · rw [h10]
-    · rw [h11]
-    · rw [h11]
-  zero_add a := by
-    apply Fin.ext
-    have hb : a.val / m < 2 := Nat.div_lt_of_lt_mul (by have := a.isLt; omega : a.val < m * 2)
-    have h0div : 0 / m = 0 := Nat.zero_div m
-    have h0mod : 0 % m = 0 := Nat.zero_mod m
-    dsimp only
-    rw [h0div, h0mod]
-    simp only [beq_self_eq_true, ↓reduceIte, Nat.zero_add, Nat.mod_mod]
-    have h1 : a.val / m = 0 ∨ a.val / m = 1 := by
-      have := Nat.zero_le (a.val / m); omega
-    have hdm := Nat.div_add_mod a.val m
-    rcases h1 with e | e
-    · simp only [e, beq_self_eq_true, ↓reduceIte, Nat.zero_mul, Nat.zero_add]
-      rw [e, Nat.mul_zero, Nat.zero_add] at hdm; exact hdm
-    · simp only [e, show ((0 : Nat) == 1) = false by decide, Bool.false_eq_true, ↓reduceIte, Nat.one_mul]
-      rw [e, Nat.mul_one] at hdm; exact hdm
-  add_neg a := by
-    apply Fin.ext
-    have hb : a.val / m < 2 := Nat.div_lt_of_lt_mul (by have := a.isLt; omega : a.val < m * 2)
-    have ha : a.val % m < m := Nat.mod_lt _ hm
-    have hmod_div : ∀ (q r : Nat), r < m → (q * m + r) / m = q := fun q r hr => by
-      rw [Nat.mul_comm, Nat.mul_add_div hm, Nat.div_eq_of_lt hr, Nat.add_zero]
-    have hmod_mod : ∀ (q r : Nat), r < m → (q * m + r) % m = r := fun q r hr => by
-      rw [Nat.mul_comm, Nat.mul_add_mod, Nat.mod_eq_of_lt hr]
-    dsimp only
-    have h1 : a.val / m = 0 ∨ a.val / m = 1 := by
-      have := Nat.zero_le (a.val / m); omega
-    rcases h1 with e | e
-    · simp only [e, beq_self_eq_true, ↓reduceIte, Nat.zero_mul, Nat.zero_add]
-      have hdiv0 : (m - a.val % m) % m / m = 0 := Nat.div_eq_of_lt (Nat.mod_lt _ hm)
-      have hmod0 : (m - a.val % m) % m % m = (m - a.val % m) % m := Nat.mod_mod _ _
-      rw [hdiv0, hmod0]
-      simp only [beq_self_eq_true, ↓reduceIte, Nat.zero_mul, Nat.zero_add, Nat.add_mod_mod]
-      by_cases hz : a.val % m = 0
-      · simp [hz]
-      · rw [show a.val % m + (m - a.val % m) = m by omega, Nat.mod_self]
-    · simp only [e, show ((1 : Nat) == 0) = false by decide, Bool.false_eq_true, ↓reduceIte, Nat.one_mul]
-      have h1div : (m + a.val % m) / m = 1 := by
-        have := hmod_div 1 (a.val % m) ha; simp only [Nat.one_mul] at this; exact this
-      have h1mod : (m + a.val % m) % m = a.val % m := by
-        have := hmod_mod 1 (a.val % m) ha; simp only [Nat.one_mul] at this; exact this
-      rw [h1div, h1mod]
-      simp only [beq_self_eq_true, ↓reduceIte, Nat.zero_mul, Nat.zero_add]
-      rw [show a.val % m + (m - a.val % m) = m by omega, Nat.mod_self]
-
-/-- The 7 non-abelian groups of order `≤ 12` (`S_3, D_4, Q_8, D_5, A_4, D_6, Dic_3`) plus `F_21`. -/
-def S3Group : FinGroup 6 := DihedralG 3 (by decide)
-def D4Group : FinGroup 8 := DihedralG 4 (by decide)
-def D5Group : FinGroup 10 := DihedralG 5 (by decide)
-def D6Group : FinGroup 12 := DihedralG 6 (by decide)
+/-- The remaining non-abelian groups of order `≤ 12` (`Q_8, A_4, Dic_3`) plus `F_21`. -/
 
 def q8Mul : Fin 8 → Fin 8 → Fin 8
   | ⟨0, _⟩, y => y
@@ -1075,54 +1081,37 @@ def Q8Group : FinGroup 8 where
   zero_add := by decide
   add_neg := by decide
 
-def v4Xor : Nat → Nat → Nat
-  | 0, y => y % 4
-  | x, 0 => x % 4
-  | 1, 1 => 0 | 1, 2 => 3 | 1, 3 => 2
-  | 2, 1 => 3 | 2, 2 => 0 | 2, 3 => 1
-  | 3, 1 => 2 | 3, 2 => 1 | 3, 3 => 0
-  | _, _ => 0
+def v4Xor (x y : Nat) : Nat := (x ^^^ y) % 4
 
 def a4Rot (c v : Nat) : Nat :=
   if v == 0 then 0 else ((v - 1 + c) % 3) + 1
 
-private theorem a4_v_assoc : ∀ (c1 c2 : Fin 3) (v1 v2 v3 : Fin 4),
+theorem a4_v_assoc : ∀ (c1 c2 : Fin 3) (v1 v2 v3 : Fin 4),
     v4Xor (v4Xor v1.val (a4Rot c1.val v2.val)) (a4Rot ((c1.val + c2.val) % 3) v3.val) =
     v4Xor v1.val (a4Rot c1.val (v4Xor v2.val (a4Rot c2.val v3.val))) := by decide
 
-private theorem v4Xor_lt4 (a b : Nat) : v4Xor a b < 4 := by
-  match a, b with
-  | 0, y => simp only [v4Xor]; exact Nat.mod_lt y (by decide)
-  | x + 1, 0 => simp only [v4Xor]; exact Nat.mod_lt (x + 1) (by decide)
-  | 1, 1 | 1, 2 | 1, 3 | 2, 1 | 2, 2 | 2, 3 | 3, 1 | 3, 2 | 3, 3 => decide
-  | _ + 4, _ + 1 => simp only [v4Xor]; decide
-  | 1, _ + 4 | 2, _ + 4 | 3, _ + 4 => simp only [v4Xor]; decide
+theorem v4Xor_lt4 (a b : Nat) : v4Xor a b < 4 := Nat.mod_lt _ lt_0_4
 
 def A4Group : FinGroup 12 where
   add x y :=
     let c1 := x.val / 4; let v1 := x.val % 4
     let c2 := y.val / 4; let v2 := y.val % 4
-    ⟨((c1 + c2) % 3) * 4 + v4Xor v1 (a4Rot c1 v2), by
-      have h1 : (c1 + c2) % 3 < 3 := Nat.mod_lt _ (by decide)
-      have h2 : v4Xor v1 (a4Rot c1 v2) < 4 := v4Xor_lt4 _ _
-      omega⟩
+    ⟨((c1 + c2) % 3) * 4 + v4Xor v1 (a4Rot c1 v2), mul_add_lt (Nat.mod_lt _ lt_0_3) (v4Xor_lt4 _ _)⟩
   neg x :=
     let c := x.val / 4; let v := x.val % 4
     let ci := (3 - c) % 3
-    ⟨ci * 4 + a4Rot ci v % 4, by omega⟩
-  zero := ⟨0, by decide⟩
+    ⟨ci * 4 + a4Rot ci v % 4, mul_add_lt (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_4)⟩
+  zero := ⟨0, lt_0_12⟩
   add_assoc a b c := by
     apply Fin.ext
-    have hc1 : a.val / 4 < 3 := Nat.div_lt_of_lt_mul (by omega)
-    have hc2 : b.val / 4 < 3 := Nat.div_lt_of_lt_mul (by omega)
-    have hv1 : a.val % 4 < 4 := Nat.mod_lt _ (by decide)
-    have hv2 : b.val % 4 < 4 := Nat.mod_lt _ (by decide)
-    have hv3 : c.val % 4 < 4 := Nat.mod_lt _ (by decide)
-    have hd4 : ∀ q r, r < 4 → (q * 4 + r) / 4 = q := fun q r hr => by omega
-    have hm4 : ∀ q r, r < 4 → (q * 4 + r) % 4 = r := fun q r hr => by omega
+    have hc1 : a.val / 4 < 3 := Nat.div_lt_of_lt_mul (Nat.mul_comm 3 4 ▸ a.isLt)
+    have hc2 : b.val / 4 < 3 := Nat.div_lt_of_lt_mul (Nat.mul_comm 3 4 ▸ b.isLt)
+    have hv1 : a.val % 4 < 4 := Nat.mod_lt _ lt_0_4
+    have hv2 : b.val % 4 < 4 := Nat.mod_lt _ lt_0_4
+    have hv3 : c.val % 4 < 4 := Nat.mod_lt _ lt_0_4
     dsimp only
-    rw [hd4 _ _ (v4Xor_lt4 _ _), hm4 _ _ (v4Xor_lt4 _ _),
-        hd4 _ _ (v4Xor_lt4 _ _), hm4 _ _ (v4Xor_lt4 _ _)]
+    rw [div_add_mod_eq lt_0_4 (v4Xor_lt4 _ _), mod_add_mod_eq (v4Xor_lt4 _ _),
+        div_add_mod_eq lt_0_4 (v4Xor_lt4 _ _), mod_add_mod_eq (v4Xor_lt4 _ _)]
     have hC : ((a.val / 4 + b.val / 4) % 3 + c.val / 4) % 3 =
               (a.val / 4 + (b.val / 4 + c.val / 4) % 3) % 3 := by
       rw [Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
@@ -1136,89 +1125,60 @@ def dic3AddVal (x y : Nat) : Nat :=
   if k1 == 0 then k2 * 6 + (i1 + i2) % 6
   else (1 - k2) * 6 + (i1 + 6 - i2 + 3 * k2) % 6
 
-private theorem dic3_assoc_val : ∀ k1 k2 k3 : Fin 2, ∀ i1 i2 i3 : Fin 6,
-    dic3AddVal (dic3AddVal (k1.val * 6 + i1.val) (k2.val * 6 + i2.val)) (k3.val * 6 + i3.val) =
-    dic3AddVal (k1.val * 6 + i1.val) (dic3AddVal (k2.val * 6 + i2.val) (k3.val * 6 + i3.val)) := by
-  intro k1 k2 k3 i1 i2 i3
-  have hk1 := k1.isLt; have hk2 := k2.isLt; have hk3 := k3.isLt
-  have hi1 := i1.isLt; have hi2 := i2.isLt; have hi3 := i3.isLt
-  have hd0 : ∀ i, i < 6 → (0 * 6 + i) / 6 = 0 := by omega
-  have hm0 : ∀ i, i < 6 → (0 * 6 + i) % 6 = i := by omega
-  have hd1 : ∀ i, i < 6 → (1 * 6 + i) / 6 = 1 := by omega
-  have hm1 : ∀ i, i < 6 → (1 * 6 + i) % 6 = i := by omega
-  have hdq : ∀ q r, r < 6 → (q * 6 + r) / 6 = q := by omega
-  have hmq : ∀ q r, r < 6 → (q * 6 + r) % 6 = r := by omega
-  have h1 : k1.val = 0 ∨ k1.val = 1 := by omega
-  have h2 : k2.val = 0 ∨ k2.val = 1 := by omega
-  have h3 : k3.val = 0 ∨ k3.val = 1 := by omega
-  rcases h1 with e1 | e1 <;> rcases h2 with e2 | e2 <;> rcases h3 with e3 | e3 <;>
-    (simp only [dic3AddVal, e1, e2, e3, hd0 _ hi1, hm0 _ hi1, hd0 _ hi2, hm0 _ hi2, hd0 _ hi3, hm0 _ hi3,
-                hd1 _ hi1, hm1 _ hi1, hd1 _ hi2, hm1 _ hi2, hd1 _ hi3, hm1 _ hi3,
-                hdq _ _ (Nat.mod_lt _ (by decide)), hmq _ _ (Nat.mod_lt _ (by decide)),
-                beq_self_eq_true, show ((1 : Nat) == 0) = false by decide, ↓reduceIte, Bool.false_eq_true]
-     omega)
+theorem dic3AddVal_lt12 : ∀ x y : Fin 12, dic3AddVal x.val y.val < 12 := by decide
+
+theorem dic3_assoc_val : ∀ x y z : Fin 12,
+    dic3AddVal (dic3AddVal x.val y.val) z.val = dic3AddVal x.val (dic3AddVal y.val z.val) := by decide
 
 def Dic3Group : FinGroup 12 where
-  add x y := ⟨dic3AddVal x.val y.val, by
-    dsimp only [dic3AddVal]
-    have hk2 : y.val / 6 < 2 := Nat.div_lt_of_lt_mul (by omega)
-    split <;> omega⟩
+  add x y := ⟨dic3AddVal x.val y.val, dic3AddVal_lt12 x y⟩
   neg x :=
     let k := x.val / 6; let i := x.val % 6
-    if k == 0 then ⟨(6 - i) % 6, by omega⟩
-    else ⟨6 + (i + 3) % 6, by omega⟩
-  zero := ⟨0, by decide⟩
-  add_assoc a b c := by
-    apply Fin.ext
-    have hk1 : a.val / 6 < 2 := Nat.div_lt_of_lt_mul (by omega)
-    have hk2 : b.val / 6 < 2 := Nat.div_lt_of_lt_mul (by omega)
-    have hk3 : c.val / 6 < 2 := Nat.div_lt_of_lt_mul (by omega)
-    have hi1 : a.val % 6 < 6 := Nat.mod_lt _ (by decide)
-    have hi2 : b.val % 6 < 6 := Nat.mod_lt _ (by decide)
-    have hi3 : c.val % 6 < 6 := Nat.mod_lt _ (by decide)
-    have hda : a.val / 6 * 6 + a.val % 6 = a.val := by omega
-    have hdb : b.val / 6 * 6 + b.val % 6 = b.val := by omega
-    have hdc : c.val / 6 * 6 + c.val % 6 = c.val := by omega
-    have h := dic3_assoc_val ⟨a.val / 6, hk1⟩ ⟨b.val / 6, hk2⟩ ⟨c.val / 6, hk3⟩
-                             ⟨a.val % 6, hi1⟩ ⟨b.val % 6, hi2⟩ ⟨c.val % 6, hi3⟩
-    rw [hda, hdb, hdc] at h
-    exact h
+    if k == 0 then ⟨(6 - i) % 6, Nat.lt_of_lt_of_le (Nat.mod_lt _ lt_0_6) (Nat.le_add_right 6 6)⟩
+    else ⟨6 + (i + 3) % 6, Nat.add_lt_add_left (Nat.mod_lt _ lt_0_6) 6⟩
+  zero := ⟨0, lt_0_12⟩
+  add_assoc a b c := Fin.ext (dic3_assoc_val a b c)
   zero_add := by decide
   add_neg := by decide
 
-def f21Pow2 : Nat → Nat
-  | 0 => 1
-  | 1 => 2
-  | _ => 4
+def f21Pow2 (c : Nat) : Nat :=
+  if c == 0 then 1 else if c == 1 then 2 else 4
+
+theorem f21_pow2_mul : ∀ c1 c2 : Fin 3,
+    (f21Pow2 c1.val * f21Pow2 c2.val) % 7 = f21Pow2 ((c1.val + c2.val) % 3) := by decide
+
+theorem f21_a_assoc (c1 c2 : Fin 3) (a1 a2 a3 : Nat) :
+    ((a1 + f21Pow2 c1.val * a2) % 7 + f21Pow2 ((c1.val + c2.val) % 3) * a3) % 7 =
+    (a1 + f21Pow2 c1.val * ((a2 + f21Pow2 c2.val * a3) % 7)) % 7 := by
+  rw [Nat.mod_add_mod, Nat.add_assoc, Nat.add_mod a1, Nat.add_mod a1 (f21Pow2 c1.val * _),
+      Nat.mul_mod (f21Pow2 c1.val), Nat.mod_mod, ← Nat.mul_mod, Nat.mul_add, ← Nat.mul_assoc]
+  have h1 : (f21Pow2 c1.val * a2 + f21Pow2 ((c1.val + c2.val) % 3) * a3) % 7 =
+            (f21Pow2 c1.val * a2 + f21Pow2 c1.val * f21Pow2 c2.val * a3) % 7 := by
+    rw [Nat.add_mod, Nat.add_mod (f21Pow2 c1.val * a2),
+        Nat.mul_mod (f21Pow2 c1.val * f21Pow2 c2.val), f21_pow2_mul c1 c2, Nat.mul_mod_mod]
+  rw [h1]
 
 def F21Group : FinGroup 21 where
   add x y :=
     let c1 := x.val / 7; let a1 := x.val % 7
     let c2 := y.val / 7; let a2 := y.val % 7
-    ⟨((c1 + c2) % 3) * 7 + (a1 + f21Pow2 c1 * a2) % 7, by omega⟩
+    ⟨((c1 + c2) % 3) * 7 + (a1 + f21Pow2 c1 * a2) % 7, mul_add_lt (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_7)⟩
   neg x :=
     let c := x.val / 7; let a := x.val % 7
     let ci := (3 - c) % 3
-    ⟨ci * 7 + (28 - f21Pow2 ci * a) % 7, by omega⟩
-  zero := ⟨0, by decide⟩
+    ⟨ci * 7 + (28 - f21Pow2 ci * a) % 7, mul_add_lt (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_7)⟩
+  zero := ⟨0, lt_0_21⟩
   add_assoc a b c := by
     apply Fin.ext
-    have hc1 : a.val / 7 < 3 := Nat.div_lt_of_lt_mul (by omega)
-    have hc2 : b.val / 7 < 3 := Nat.div_lt_of_lt_mul (by omega)
-    have hc3 : c.val / 7 < 3 := Nat.div_lt_of_lt_mul (by omega)
-    have ha1 : a.val % 7 < 7 := Nat.mod_lt _ (by decide)
-    have ha2 : b.val % 7 < 7 := Nat.mod_lt _ (by decide)
-    have ha3 : c.val % 7 < 7 := Nat.mod_lt _ (by decide)
-    have hdiv7 : ∀ q r, r < 7 → (q * 7 + r) / 7 = q := fun q r hr => by omega
-    have hmod7 : ∀ q r, r < 7 → (q * 7 + r) % 7 = r := fun q r hr => by omega
+    have hc1 : a.val / 7 < 3 := Nat.div_lt_of_lt_mul (Nat.mul_comm 3 7 ▸ a.isLt)
+    have hc2 : b.val / 7 < 3 := Nat.div_lt_of_lt_mul (Nat.mul_comm 3 7 ▸ b.isLt)
     dsimp only
-    rw [hdiv7 _ _ (Nat.mod_lt _ (by decide)), hmod7 _ _ (Nat.mod_lt _ (by decide)),
-        hdiv7 _ _ (Nat.mod_lt _ (by decide)), hmod7 _ _ (Nat.mod_lt _ (by decide))]
-    have h1 : a.val / 7 = 0 ∨ a.val / 7 = 1 ∨ a.val / 7 = 2 := by omega
-    have h2 : b.val / 7 = 0 ∨ b.val / 7 = 1 ∨ b.val / 7 = 2 := by omega
-    have h3 : c.val / 7 = 0 ∨ c.val / 7 = 1 ∨ c.val / 7 = 2 := by omega
-    rcases h1 with e1 | e1 | e1 <;> rcases h2 with e2 | e2 | e2 <;> rcases h3 with e3 | e3 | e3 <;>
-      (simp only [e1, e2, e3, f21Pow2]; omega)
+    rw [div_add_mod_eq lt_0_7 (Nat.mod_lt _ lt_0_7), mod_add_mod_eq (Nat.mod_lt _ lt_0_7),
+        div_add_mod_eq lt_0_7 (Nat.mod_lt _ lt_0_7), mod_add_mod_eq (Nat.mod_lt _ lt_0_7)]
+    have hC : ((a.val / 7 + b.val / 7) % 3 + c.val / 7) % 3 =
+              (a.val / 7 + (b.val / 7 + c.val / 7) % 3) % 3 := by
+      rw [Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
+    rw [hC, f21_a_assoc ⟨a.val / 7, hc1⟩ ⟨b.val / 7, hc2⟩ (a.val % 7) (b.val % 7) (c.val % 7)]
   zero_add := by decide
   add_neg := by decide
 
@@ -1321,32 +1281,46 @@ theorem c32_unsat_f21 : ∀ θ η : Fin 21 → Fin 21, ¬ IsConstruction32Pair F
       have hv := congrArg Fin.val h; dsimp only [F21Group] at hv; omega
     exact hne0 (hfpf _ hfix)
 
-private theorem heis3_z_mod : ∀ (x1 x2 y2 y3 : Fin 3),
+theorem heis3_z_mod : ∀ (x1 x2 y2 y3 : Fin 3),
     (x1.val * y2.val + (x1.val + x2.val) % 3 * y3.val) % 3 =
     (x2.val * y3.val + x1.val * ((y2.val + y3.val) % 3)) % 3 := by decide
 
-private theorem heis3_pack_div9 (x y z : Nat) (_hx : x < 3) (hy : y < 3) (hz : z < 3) :
-    (9 * x + 3 * y + z) / 9 = x := by omega
-private theorem heis3_pack_div3 (x y z : Nat) (_hx : x < 3) (hy : y < 3) (hz : z < 3) :
-    ((9 * x + 3 * y + z) / 3) % 3 = y := by omega
-private theorem heis3_pack_mod3 (x y z : Nat) (_hx : x < 3) (_hy : y < 3) (hz : z < 3) :
-    (9 * x + 3 * y + z) % 3 = z := by omega
+theorem heis3_pack_lt27 {x y z : Nat} (hx : x < 3) (hy : y < 3) (hz : z < 3) :
+    9 * x + 3 * y + z < 27 :=
+  Nat.add_assoc (9 * x) (3 * y) z ▸ mul_add_lt' hx (mul_add_lt' hy hz)
 
-private theorem heis3_mod3_drop_mid (a b c : Nat) : (a + b % 3 + c) % 3 = (a + b + c) % 3 := by omega
-private theorem heis3_mod3_drop_two (a b c : Nat) : (a % 3 + b % 3 + c) % 3 = (a + b + c) % 3 := by omega
+theorem heis3_pack_div9 (x y z : Nat) (_hx : x < 3) (hy : y < 3) (hz : z < 3) :
+    (9 * x + 3 * y + z) / 9 = x := by
+  rw [Nat.add_assoc, Nat.mul_add_div lt_0_9, Nat.div_eq_of_lt (mul_add_lt' hy hz), Nat.add_zero]
 
-private theorem heis3_assoc_coords (x1 y1 z1 x2 y2 z2 x3 y3 z3 : Fin 3) :
+theorem heis3_pack_div3 (x y z : Nat) (_hx : x < 3) (hy : y < 3) (hz : z < 3) :
+    ((9 * x + 3 * y + z) / 3) % 3 = y := by
+  have h1 : 9 * x + 3 * y = 3 * (3 * x + y) := by rw [Nat.mul_add, ← Nat.mul_assoc]
+  rw [h1, Nat.mul_add_div lt_0_3, Nat.div_eq_of_lt hz, Nat.add_zero, Nat.mul_add_mod, Nat.mod_eq_of_lt hy]
+
+theorem heis3_pack_mod3 (x y z : Nat) (_hx : x < 3) (_hy : y < 3) (hz : z < 3) :
+    (9 * x + 3 * y + z) % 3 = z := by
+  have h1 : 9 * x + 3 * y = 3 * (3 * x + y) := by rw [Nat.mul_add, ← Nat.mul_assoc]
+  rw [h1, Nat.mul_add_mod, Nat.mod_eq_of_lt hz]
+
+theorem heis3_mod3_drop_mid (a b c : Nat) : (a + b % 3 + c) % 3 = (a + b + c) % 3 := by
+  rw [← Nat.mod_add_mod (a + b % 3), Nat.add_mod_mod, Nat.mod_add_mod]
+
+theorem heis3_mod3_drop_two (a b c : Nat) : (a % 3 + b % 3 + c) % 3 = (a + b + c) % 3 := by
+  rw [← Nat.mod_add_mod (a % 3 + b % 3), Nat.mod_add_mod a, Nat.add_mod_mod a, Nat.mod_add_mod]
+
+theorem heis3_assoc_coords (x1 y1 z1 x2 y2 z2 x3 y3 z3 : Fin 3) :
     let ab := 9 * ((x1.val + x2.val) % 3) + 3 * ((y1.val + y2.val) % 3) + (z1.val + z2.val + x1.val * y2.val) % 3
     let bc := 9 * ((x2.val + x3.val) % 3) + 3 * ((y2.val + y3.val) % 3) + (z2.val + z3.val + x2.val * y3.val) % 3
     9 * ((ab / 9 + x3.val) % 3) + 3 * (((ab / 3) % 3 + y3.val) % 3) + (ab % 3 + z3.val + ab / 9 * y3.val) % 3 =
     9 * ((x1.val + bc / 9) % 3) + 3 * ((y1.val + (bc / 3) % 3) % 3) + (z1.val + bc % 3 + x1.val * ((bc / 3) % 3)) % 3 := by
   dsimp only
-  have hlt1 := Nat.mod_lt (x1.val + x2.val) (by decide : 0 < 3)
-  have hlt2 := Nat.mod_lt (y1.val + y2.val) (by decide : 0 < 3)
-  have hlt3 := Nat.mod_lt (z1.val + z2.val + x1.val * y2.val) (by decide : 0 < 3)
-  have hlt4 := Nat.mod_lt (x2.val + x3.val) (by decide : 0 < 3)
-  have hlt5 := Nat.mod_lt (y2.val + y3.val) (by decide : 0 < 3)
-  have hlt6 := Nat.mod_lt (z2.val + z3.val + x2.val * y3.val) (by decide : 0 < 3)
+  have hlt1 := Nat.mod_lt (x1.val + x2.val) lt_0_3
+  have hlt2 := Nat.mod_lt (y1.val + y2.val) lt_0_3
+  have hlt3 := Nat.mod_lt (z1.val + z2.val + x1.val * y2.val) lt_0_3
+  have hlt4 := Nat.mod_lt (x2.val + x3.val) lt_0_3
+  have hlt5 := Nat.mod_lt (y2.val + y3.val) lt_0_3
+  have hlt6 := Nat.mod_lt (z2.val + z3.val + x2.val * y3.val) lt_0_3
   rw [heis3_pack_div9 _ _ _ hlt1 hlt2 hlt3, heis3_pack_div3 _ _ _ hlt1 hlt2 hlt3, heis3_pack_mod3 _ _ _ hlt1 hlt2 hlt3,
       heis3_pack_div9 _ _ _ hlt4 hlt5 hlt6, heis3_pack_div3 _ _ _ hlt4 hlt5 hlt6, heis3_pack_mod3 _ _ _ hlt4 hlt5 hlt6]
   have hX : ((x1.val + x2.val) % 3 + x3.val) % 3 = (x1.val + (x2.val + x3.val) % 3) % 3 := by
@@ -1355,8 +1329,11 @@ private theorem heis3_assoc_coords (x1 y1 z1 x2 y2 z2 x3 y3 z3 : Fin 3) :
     rw [Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
   have hZ : ((z1.val + z2.val + x1.val * y2.val) % 3 + z3.val + (x1.val + x2.val) % 3 * y3.val) % 3 =
             (z1.val + (z2.val + z3.val + x2.val * y3.val) % 3 + x1.val * ((y2.val + y3.val) % 3)) % 3 := by
-    have hreL : ∀ u v w p q : Nat, (u + v + p) + (w + q) = (u + v + w) + (p + q) := by intro u v w p q; omega
-    have hreR : ∀ u v w p q : Nat, (u + (v + w + p)) + q = (u + v + w) + (p + q) := by intro u v w p q; omega
+    have hreL : ∀ u v w p q : Nat, (u + v + p) + (w + q) = (u + v + w) + (p + q) := fun u v w p q => by
+      rw [Nat.add_assoc (u + v), Nat.add_comm p (w + q), Nat.add_assoc w q p, Nat.add_comm q p,
+          ← Nat.add_assoc (u + v)]
+    have hreR : ∀ u v w p q : Nat, (u + (v + w + p)) + q = (u + v + w) + (p + q) := fun u v w p q => by
+      rw [← Nat.add_assoc u (v + w) p, ← Nat.add_assoc u v w, Nat.add_assoc]
     rw [Nat.add_assoc ((z1.val + z2.val + x1.val * y2.val) % 3), Nat.mod_add_mod, hreL,
         heis3_mod3_drop_mid, hreR, Nat.add_mod, Nat.add_mod (z1.val + z2.val + z3.val),
         heis3_z_mod x1 x2 y2 y3]
@@ -1367,17 +1344,19 @@ def Heis3Group : FinGroup 27 where
   add a b :=
     let x1 := a.val / 9; let y1 := (a.val / 3) % 3; let z1 := a.val % 3
     let x2 := b.val / 9; let y2 := (b.val / 3) % 3; let z2 := b.val % 3
-    ⟨9 * ((x1 + x2) % 3) + 3 * ((y1 + y2) % 3) + (z1 + z2 + x1 * y2) % 3, by omega⟩
+    ⟨9 * ((x1 + x2) % 3) + 3 * ((y1 + y2) % 3) + (z1 + z2 + x1 * y2) % 3,
+      heis3_pack_lt27 (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3)⟩
   neg a :=
     let x := a.val / 9; let y := (a.val / 3) % 3; let z := a.val % 3
-    ⟨9 * ((3 - x) % 3) + 3 * ((3 - y) % 3) + (6 - z + x * y) % 3, by omega⟩
-  zero := ⟨0, by decide⟩
+    ⟨9 * ((3 - x) % 3) + 3 * ((3 - y) % 3) + (6 - z + x * y) % 3,
+      heis3_pack_lt27 (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3)⟩
+  zero := ⟨0, lt_0_27⟩
   add_assoc a b c := by
     apply Fin.ext
     exact heis3_assoc_coords
-      ⟨a.val / 9, Nat.div_lt_of_lt_mul (by omega)⟩ ⟨(a.val / 3) % 3, Nat.mod_lt _ (by decide)⟩ ⟨a.val % 3, Nat.mod_lt _ (by decide)⟩
-      ⟨b.val / 9, Nat.div_lt_of_lt_mul (by omega)⟩ ⟨(b.val / 3) % 3, Nat.mod_lt _ (by decide)⟩ ⟨b.val % 3, Nat.mod_lt _ (by decide)⟩
-      ⟨c.val / 9, Nat.div_lt_of_lt_mul (by omega)⟩ ⟨(c.val / 3) % 3, Nat.mod_lt _ (by decide)⟩ ⟨c.val % 3, Nat.mod_lt _ (by decide)⟩
+      ⟨a.val / 9, Nat.div_lt_of_lt_mul (Nat.mul_comm 3 9 ▸ a.isLt)⟩ ⟨(a.val / 3) % 3, Nat.mod_lt _ lt_0_3⟩ ⟨a.val % 3, Nat.mod_lt _ lt_0_3⟩
+      ⟨b.val / 9, Nat.div_lt_of_lt_mul (Nat.mul_comm 3 9 ▸ b.isLt)⟩ ⟨(b.val / 3) % 3, Nat.mod_lt _ lt_0_3⟩ ⟨b.val % 3, Nat.mod_lt _ lt_0_3⟩
+      ⟨c.val / 9, Nat.div_lt_of_lt_mul (Nat.mul_comm 3 9 ▸ c.isLt)⟩ ⟨(c.val / 3) % 3, Nat.mod_lt _ lt_0_3⟩ ⟨c.val % 3, Nat.mod_lt _ lt_0_3⟩
   zero_add := by decide
   add_neg := by decide
 
@@ -1388,7 +1367,8 @@ theorem heis3_nonabelian :
 /-- Fixed-point-free automorphism `η(x, y, z) = (x + y, x, 2z + 2x² + xy) mod 3` of `Heis(𝔽_3)`. -/
 def etaHeis3 : Fin 27 → Fin 27 := fun a =>
   let x := a.val / 9; let y := (a.val / 3) % 3; let z := a.val % 3
-  ⟨9 * ((x + y) % 3) + 3 * x + (2 * z + 2 * x * x + x * y) % 3, by omega⟩
+  ⟨9 * ((x + y) % 3) + 3 * x + (2 * z + 2 * x * x + x * y) % 3,
+    heis3_pack_lt27 (Nat.mod_lt _ lt_0_3) (Nat.div_lt_of_lt_mul (Nat.mul_comm 3 9 ▸ a.isLt)) (Nat.mod_lt _ lt_0_3)⟩
 
 /-- Exact orthogonal orthomorphism partner `θ` of `etaHeis3` on `Heis(𝔽_3)` with full-rank graph `|⟨Γ(θ)⟩| = 729`. -/
 def thetaHeis3 (x : Fin 27) : Fin 27 :=
