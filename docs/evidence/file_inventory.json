@@ -1,6 +1,6 @@
 {
   "file_count": 150,
-  "total_bytes": 3344094,
+  "total_bytes": 3344009,
   "total_lines": 71008,
   "files": [
     {
@@ -233,7 +233,7 @@
     },
     {
       "path": ".github/workflows/palomar-preflight.yml",
-      "bytes": 2033,
+      "bytes": 2053,
       "lines": 53,
       "binary": false
     },
@@ -491,13 +491,13 @@
     },
     {
       "path": "docs/evidence/timestamps/MANIFEST.sha256.alice.ots",
-      "bytes": 272,
+      "bytes": 237,
       "lines": 0,
       "binary": true
     },
     {
       "path": "docs/evidence/timestamps/MANIFEST.sha256.bob.ots",
-      "bytes": 340,
+      "bytes": 270,
       "lines": 0,
       "binary": true
     },

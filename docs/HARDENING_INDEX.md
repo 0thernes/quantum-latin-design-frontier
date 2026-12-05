@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Repository Hardening Index & Table of Contents (`docs/HARDENING_INDEX.md`)
 
-Complete audited inventory of all **150 tracked repository artifacts** (**71,008 source lines**, **3,344,094 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
+Complete audited inventory of all **150 tracked repository artifacts** (**71,008 source lines**, **3,344,009 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
 
 ## Table of Contents by Verification Surface
 
@@ -56,7 +56,7 @@ Complete audited inventory of all **150 tracked repository artifacts** (**71,008
 | `.github/ISSUE_TEMPLATE/bug_report.md` | text | 19 | 335 |
 | `.github/ISSUE_TEMPLATE/math_finding.md` | text | 23 | 606 |
 | `.github/workflows/ci.yml` | text | 191 | 8140 |
-| `.github/workflows/palomar-preflight.yml` | text | 53 | 2033 |
+| `.github/workflows/palomar-preflight.yml` | text | 53 | 2053 |
 | `.github/workflows/release.yml` | text | 52 | 1751 |
 | `blueprint/index.html` | text | 308 | 17128 |
 | `certificates/mcoqls_c32_z2x2x2.cnf` | text | 6274 | 89506 |
@@ -99,8 +99,8 @@ Complete audited inventory of all **150 tracked repository artifacts** (**71,008
 | `docs/evidence/comparator_6kernel.txt` | text | 49 | 4446 |
 | `docs/evidence/rust_drat_verification.txt` | text | 16 | 1021 |
 | `docs/evidence/verify_axioms.txt` | text | 28 | 2683 |
-| `docs/evidence/timestamps/MANIFEST.sha256.alice.ots` | binary | — | 272 |
-| `docs/evidence/timestamps/MANIFEST.sha256.bob.ots` | binary | — | 340 |
+| `docs/evidence/timestamps/MANIFEST.sha256.alice.ots` | binary | — | 237 |
+| `docs/evidence/timestamps/MANIFEST.sha256.bob.ots` | binary | — | 270 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsq` | binary | — | 59 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsr` | binary | — | 5995 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsr.txt` | text | 19 | 507 |
