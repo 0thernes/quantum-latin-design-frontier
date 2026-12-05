@@ -1,7 +1,7 @@
 {
   "file_count": 150,
-  "total_bytes": 3308982,
-  "total_lines": 70476,
+  "total_bytes": 3323165,
+  "total_lines": 70616,
   "files": [
     {
       "path": ".editorconfig",
@@ -563,8 +563,8 @@
     },
     {
       "path": "lean/PalomarChallenge.lean",
-      "bytes": 44000,
-      "lines": 730,
+      "bytes": 51182,
+      "lines": 800,
       "binary": false
     },
     {
@@ -623,8 +623,8 @@
     },
     {
       "path": "lean/QLDF/Algebra.lean",
-      "bytes": 19233,
-      "lines": 508,
+      "bytes": 23261,
+      "lines": 547,
       "binary": false
     },
     {
@@ -635,14 +635,14 @@
     },
     {
       "path": "lean/QLDF/MCOQLS.lean",
-      "bytes": 76713,
-      "lines": 1385,
+      "bytes": 79181,
+      "lines": 1412,
       "binary": false
     },
     {
       "path": "lean/QLDF/QuantumLatin.lean",
-      "bytes": 55750,
-      "lines": 1085,
+      "bytes": 56255,
+      "lines": 1089,
       "binary": false
     },
     {

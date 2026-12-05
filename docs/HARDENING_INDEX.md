@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Repository Hardening Index & Table of Contents (`docs/HARDENING_INDEX.md`)
 
-Complete audited inventory of all **150 tracked repository artifacts** (**70,476 source lines**, **3,308,982 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
+Complete audited inventory of all **150 tracked repository artifacts** (**70,616 source lines**, **3,323,165 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
 
 ## Table of Contents by Verification Surface
 
@@ -111,7 +111,7 @@ Complete audited inventory of all **150 tracked repository artifacts** (**70,476
 | `lean/AdversarialTests.lean` | text | 221 | 12376 |
 | `lean/Challenge.lean` | text | 209 | 10742 |
 | `lean/NonVacuity.lean` | text | 1396 | 79008 |
-| `lean/PalomarChallenge.lean` | text | 730 | 44000 |
+| `lean/PalomarChallenge.lean` | text | 800 | 51182 |
 | `lean/PalomarSolution.lean` | text | 40 | 2057 |
 | `lean/QLDF.lean` | text | 10 | 287 |
 | `lean/Solution.lean` | text | 89 | 3446 |
@@ -121,10 +121,10 @@ Complete audited inventory of all **150 tracked repository artifacts** (**70,476
 | `lean/lake-manifest.json` | text | 6 | 136 |
 | `lean/lakefile.toml` | text | 31 | 539 |
 | `lean/lean-toolchain` | text | 1 | 25 |
-| `lean/QLDF/Algebra.lean` | text | 508 | 19233 |
+| `lean/QLDF/Algebra.lean` | text | 547 | 23261 |
 | `lean/QLDF/MCISQLSCrystals.lean` | text | 1772 | 87839 |
-| `lean/QLDF/MCOQLS.lean` | text | 1385 | 76713 |
-| `lean/QLDF/QuantumLatin.lean` | text | 1085 | 55750 |
+| `lean/QLDF/MCOQLS.lean` | text | 1412 | 79181 |
+| `lean/QLDF/QuantumLatin.lean` | text | 1089 | 56255 |
 | `lean/QLDF/SpectrumClosures.lean` | text | 1603 | 99098 |
 | `lean/QLDF/SpectrumHadamard.lean` | text | 1400 | 80828 |
 | `native/asm/qldf_dot.asm` | text | 133 | 3937 |

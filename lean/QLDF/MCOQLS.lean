@@ -953,9 +953,20 @@ def Dic3Group : FinGroup 12 where
 
 def f21Pow2 (c : Nat) : Nat := if c == 0 then 1 else if c == 1 then 2 else 4
 
-theorem f21_a_assoc : ∀ (c1 c2 : Fin 3) (a2 a3 : Fin 7),
-    (f21Pow2 c1.val * a2.val + f21Pow2 ((c1.val + c2.val) % 3) * a3.val) % 7 =
-    (f21Pow2 c1.val * ((a2.val + f21Pow2 c2.val * a3.val) % 7)) % 7 := by decide
+theorem f21_pow2_mul : ∀ c1 c2 : Fin 3, (f21Pow2 c1.val * f21Pow2 c2.val) % 7 = f21Pow2 ((c1.val + c2.val) % 3) := by decide
+
+theorem f21_a_assoc (c1 c2 : Fin 3) (a1 a2 a3 : Nat) :
+    ((a1 + f21Pow2 c1.val * a2) % 7 + f21Pow2 ((c1.val + c2.val) % 3) * a3) % 7 =
+    (a1 + f21Pow2 c1.val * ((a2 + f21Pow2 c2.val * a3) % 7)) % 7 := by
+  rw [Nat.mod_add_mod, Nat.add_assoc, Nat.add_mod a1, Nat.add_mod a1 (f21Pow2 c1.val * _), Nat.mul_mod (f21Pow2 c1.val), Nat.mod_mod, ← Nat.mul_mod, Nat.mul_add, ← Nat.mul_assoc]
+  have h1 : (f21Pow2 c1.val * a2 + f21Pow2 ((c1.val + c2.val) % 3) * a3) % 7 = (f21Pow2 c1.val * a2 + f21Pow2 c1.val * f21Pow2 c2.val * a3) % 7 := by
+    rw [Nat.add_mod, Nat.add_mod (f21Pow2 c1.val * a2), Nat.mul_mod (f21Pow2 c1.val * f21Pow2 c2.val), f21_pow2_mul c1 c2, Nat.mul_mod_mod]
+  rw [h1]
+
+theorem div_add_mod_7 {q r : Nat} (hr : r < 7) : (q * 7 + r) / 7 = q := by
+  rw [Nat.mul_comm, Nat.mul_add_div lt_0_7, Nat.div_eq_of_lt hr, Nat.add_zero]
+theorem mod_add_mod_7 {q r : Nat} (hr : r < 7) : (q * 7 + r) % 7 = r := by
+  rw [Nat.mul_comm, Nat.mul_add_mod, Nat.mod_eq_of_lt hr]
 
 def F21Group : FinGroup 21 where
   add x y :=
@@ -966,14 +977,10 @@ def F21Group : FinGroup 21 where
     ⟨ci * 7 + (28 - f21Pow2 ci * (x.val % 7)) % 7, mul_add_lt (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_7)⟩
   zero := ⟨0, lt_0_21⟩
   add_assoc a b c := by
-    apply Fin.ext; have := a.isLt; have := b.isLt; have := c.isLt
-    have h := f21_a_assoc ⟨a.val / 7, by omega⟩ ⟨b.val / 7, by omega⟩ ⟨b.val % 7, by omega⟩ ⟨c.val % 7, by omega⟩
-    dsimp only at h ⊢
-    have h1 : (((a.val / 7 + b.val / 7) % 3) * 7 + (a.val % 7 + f21Pow2 (a.val / 7) * (b.val % 7)) % 7) / 7 = (a.val / 7 + b.val / 7) % 3 := by omega
-    have h2 : (((a.val / 7 + b.val / 7) % 3) * 7 + (a.val % 7 + f21Pow2 (a.val / 7) * (b.val % 7)) % 7) % 7 = (a.val % 7 + f21Pow2 (a.val / 7) * (b.val % 7)) % 7 := by omega
-    have h3 : (((b.val / 7 + c.val / 7) % 3) * 7 + (b.val % 7 + f21Pow2 (b.val / 7) * (c.val % 7)) % 7) / 7 = (b.val / 7 + c.val / 7) % 3 := by omega
-    have h4 : (((b.val / 7 + c.val / 7) % 3) * 7 + (b.val % 7 + f21Pow2 (b.val / 7) * (c.val % 7)) % 7) % 7 = (b.val % 7 + f21Pow2 (b.val / 7) * (c.val % 7)) % 7 := by omega
-    rw [h1, h2, h3, h4]; omega
+    apply Fin.ext; dsimp only
+    rw [div_add_mod_7 (Nat.mod_lt _ lt_0_7), mod_add_mod_7 (Nat.mod_lt _ lt_0_7), div_add_mod_7 (Nat.mod_lt _ lt_0_7), mod_add_mod_7 (Nat.mod_lt _ lt_0_7)]
+    have hC : ((a.val / 7 + b.val / 7) % 3 + c.val / 7) % 3 = (a.val / 7 + (b.val / 7 + c.val / 7) % 3) % 3 := by rw [Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
+    rw [hC, f21_a_assoc ⟨a.val / 7, Nat.div_lt_of_lt_mul (Nat.mul_comm 3 7 ▸ a.isLt)⟩ ⟨b.val / 7, Nat.div_lt_of_lt_mul (Nat.mul_comm 3 7 ▸ b.isLt)⟩ (a.val % 7) (b.val % 7) (c.val % 7)]
   zero_add := by decide
   add_neg := by decide
 
@@ -1081,7 +1088,30 @@ theorem heis3_z_mod : ∀ (x1 x2 y2 y3 : Fin 3),
     (x2.val * y3.val + x1.val * ((y2.val + y3.val) % 3)) % 3 := by decide
 
 theorem heis3_pack_lt27 {x y z : Nat} (hx : x < 3) (hy : y < 3) (hz : z < 3) :
-    9 * x + 3 * y + z < 27 := by omega
+    9 * x + 3 * y + z < 27 :=
+  Nat.add_assoc (9 * x) (3 * y) z ▸ mul_add_lt' hx (mul_add_lt' hy hz)
+
+theorem heis3_div9 (x y z : Nat) (hy : y < 3) (hz : z < 3) : (9 * x + 3 * y + z) / 9 = x := by
+  rw [Nat.add_assoc, Nat.mul_add_div lt_0_9, Nat.div_eq_of_lt (mul_add_lt' hy hz), Nat.add_zero]
+theorem heis3_div3 (x y z : Nat) (hy : y < 3) (hz : z < 3) : ((9 * x + 3 * y + z) / 3) % 3 = y := by
+  have h1 : 9 * x + 3 * y = 3 * (3 * x + y) := by rw [Nat.mul_add, ← Nat.mul_assoc]
+  rw [h1, Nat.mul_add_div lt_0_3, Nat.div_eq_of_lt hz, Nat.add_zero, Nat.mul_add_mod, Nat.mod_eq_of_lt hy]
+theorem heis3_mod3 (x y z : Nat) (hz : z < 3) : (9 * x + 3 * y + z) % 3 = z := by
+  have h1 : 9 * x + 3 * y = 3 * (3 * x + y) := by rw [Nat.mul_add, ← Nat.mul_assoc]
+  rw [h1, Nat.mul_add_mod, Nat.mod_eq_of_lt hz]
+theorem heis3_mod3_mid (a b c : Nat) : (a + b % 3 + c) % 3 = (a + b + c) % 3 := by
+  rw [← Nat.mod_add_mod (a + b % 3), Nat.add_mod_mod, Nat.mod_add_mod]
+theorem mod3_assoc (u v w : Nat) : ((u + v) % 3 + w) % 3 = (u + (v + w) % 3) % 3 := by
+  rw [Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
+theorem heis3_z_step (z1 z2 z3 : Nat) (x1 x2 y2 y3 : Fin 3) :
+    ((z1 + z2 + x1.val * y2.val) % 3 + z3 + (x1.val + x2.val) % 3 * y3.val) % 3 =
+    (z1 + (z2 + z3 + x2.val * y3.val) % 3 + x1.val * ((y2.val + y3.val) % 3)) % 3 := by
+  have hreL : ∀ u v w p q : Nat, (u + v + p) + (w + q) = (u + v + w) + (p + q) := fun u v w p q => by
+    rw [Nat.add_assoc (u + v), Nat.add_comm p (w + q), Nat.add_assoc w q p, Nat.add_comm q p, ← Nat.add_assoc (u + v)]
+  have hreR : ∀ u v w p q : Nat, (u + (v + w + p)) + q = (u + v + w) + (p + q) := fun u v w p q => by
+    rw [← Nat.add_assoc u (v + w) p, ← Nat.add_assoc u v w, Nat.add_assoc]
+  rw [Nat.add_assoc ((z1 + z2 + x1.val * y2.val) % 3), Nat.mod_add_mod, hreL, heis3_mod3_mid, hreR,
+      Nat.add_mod, Nat.add_mod (z1 + z2 + z3), heis3_z_mod x1 x2 y2 y3]
 
 /-- The non-abelian Heisenberg group `Heis(𝔽_3)` of order `27` (`(x, y, z) ↦ 9x + 3y + z`). -/
 def Heis3Group : FinGroup 27 where
@@ -1096,14 +1126,11 @@ def Heis3Group : FinGroup 27 where
       heis3_pack_lt27 (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3)⟩
   zero := ⟨0, lt_0_27⟩
   add_assoc a b c := by
-    apply Fin.ext; have := a.isLt; have := b.isLt; have := c.isLt
-    have hz := heis3_z_mod ⟨a.val / 9, by omega⟩ ⟨b.val / 9, by omega⟩ ⟨(b.val / 3) % 3, by omega⟩ ⟨(c.val / 3) % 3, by omega⟩
-    have hp : ∀ u v w : Nat, u < 3 → v < 3 → w < 3 →
-        (9 * u + 3 * v + w) / 9 = u ∧ ((9 * u + 3 * v + w) / 3) % 3 = v ∧ (9 * u + 3 * v + w) % 3 = w := by omega
-    dsimp only at hz ⊢
-    obtain ⟨h1, h2, h3⟩ := hp _ _ _ (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3)
-    obtain ⟨h4, h5, h6⟩ := hp _ _ _ (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3)
-    rw [h1, h2, h3, h4, h5, h6]; omega
+    apply Fin.ext; dsimp only
+    rw [heis3_div9 _ _ _ (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3), heis3_div3 _ _ _ (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3), heis3_mod3 _ _ _ (Nat.mod_lt _ lt_0_3),
+        heis3_div9 _ _ _ (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3), heis3_div3 _ _ _ (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3), heis3_mod3 _ _ _ (Nat.mod_lt _ lt_0_3),
+        mod3_assoc (a.val / 9), mod3_assoc ((a.val / 3) % 3),
+        heis3_z_step (a.val % 3) (b.val % 3) (c.val % 3) ⟨a.val / 9, Nat.div_lt_of_lt_mul (Nat.mul_comm 3 9 ▸ a.isLt)⟩ ⟨b.val / 9, Nat.div_lt_of_lt_mul (Nat.mul_comm 3 9 ▸ b.isLt)⟩ ⟨(b.val / 3) % 3, Nat.mod_lt _ lt_0_3⟩ ⟨(c.val / 3) % 3, Nat.mod_lt _ lt_0_3⟩]
   zero_add := by decide
   add_neg := by decide
 
