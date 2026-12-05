@@ -645,8 +645,8 @@ def isNQR7 (d : Nat) : Bool := !(d == 0 || d == 1 || d == 2 || d == 4)
 def b7Flag (i j : Fin 7) : Bool := isNQR7 ((j.val + 7 - i.val) % 7)
 def b7Exp (i j : Fin 7) : Int := if b7Flag i j then 1 else 0
 
-def permB7 : Fin 7 → Fin 7
-  | ⟨4, _⟩ => ⟨5, by decide⟩ | ⟨5, _⟩ => ⟨6, by decide⟩ | ⟨6, _⟩ => ⟨4, by decide⟩ | x => x
+def permB7 (x : Fin 7) : Fin 7 :=
+  ⟨#[0, 1, 2, 3, 5, 6, 4].getD x.val 0 % 7, Nat.mod_lt _ lt_0_7⟩
 
 def eB7 (i j k : Fin 7) : Int := b7Exp i k - b7Exp (permB7 k) j
 def normExpB7 (i j k : Fin 7) : Int := eB7 i j k - eB7 i j ⟨0, by decide⟩
@@ -884,12 +884,11 @@ end Order7Bjorck
 
 section Order7Petrescu
 
-def p7Row : Nat → Nat
-  | 1 => 375560 | 2 => 382560 | 3 => 836328 | 4 => 825688 | 5 => 1446616 | 6 => 1226312 | _ => 0
-def p7Exp (i j : Fin 7) : Nat := (p7Row i.val / (8 ^ j.val)) % 8
+def p7Exp (i j : Fin 7) : Nat :=
+  (#[0, 375560, 382560, 836328, 825688, 1446616, 1226312].getD i.val 0 / (8 ^ j.val)) % 8
 
-def permP7 : Fin 7 → Fin 7
-  | ⟨4, _⟩ => ⟨5, by decide⟩ | ⟨5, _⟩ => ⟨4, by decide⟩ | x => x
+def permP7 (x : Fin 7) : Fin 7 :=
+  ⟨#[0, 1, 2, 3, 5, 4, 6].getD x.val 0 % 7, Nat.mod_lt _ lt_0_7⟩
 
 def eP7Mod (i j k : Fin 7) : Nat := (p7Exp i k + 6 - p7Exp (permP7 k) j) % 6
 def normExpP7 (i j k : Fin 7) : Int := (((eP7Mod i j k + 6 - eP7Mod i j ⟨0, by decide⟩) % 6 : Nat) : Int)

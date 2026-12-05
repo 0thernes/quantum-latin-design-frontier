@@ -854,11 +854,9 @@ inductive M7Sym where
 deriving DecidableEq
 
 /-- Entry table for the 1-parameter continuous real `MCISQLS(7)` matrix `M7(a, b, c)`. -/
-def m7Row : Nat → Nat
-  | 1 => 436288 | 2 => 863240 | 3 => 332128 | 4 => 1442440 | 5 => 275632 | 6 => 54536 | _ => 0
-def m7Decode : Nat → M7Sym
-  | 1 => .pa | 2 => .na | 3 => .pb | 4 => .nb | 5 => .pc | 6 => .nc | _ => .z
-def m7Code (i j : Fin 7) : M7Sym := m7Decode ((m7Row i.val / (8 ^ j.val)) % 8)
+def m7Code (i j : Fin 7) : M7Sym :=
+  #[.z, .pa, .na, .pb, .nb, .pc, .nc].getD
+    ((#[0, 436288, 863240, 332128, 1442440, 275632, 54536].getD i.val 0 / (8 ^ j.val)) % 8) .z
 
 def evalM7Code (a b c : K) : M7Sym → K
   | .z  => 0
@@ -1265,12 +1263,9 @@ def r8NegS6 : Ring8 := ⟨0, 0, 0, 0, -1, 0, 0, 0⟩
 def r8NegIS6 : Ring8 := ⟨0, 0, 0, 0, 0, -1, 0, 0⟩
 
 /-- Exact `8 × 8` table of `6 * M8` in `ℤ[i, √5, √6]` (zero border & zero diagonal). -/
-def m8Row : Nat → Nat
-  | 1 => 610751488 | 2 => 1477910544 | 3 => 1663566672 | 4 => 2878385040 | 5 => 889598592 | 6 => 274208544 | 7 => 38171968 | _ => 0
-def m8Decode : Nat → Ring8
-  | 1 => r8Const 1 | 2 => r8Const 4 | 3 => r8I | 4 => r8NegI | 5 => r8M1pI5 | 6 => r8P1pI5
-  | 7 => r8M5pI | 8 => r8P5mI | 9 => r8S6 | 10 => r8NegS6 | 11 => r8NegIS6 | _ => r8Zero
-def m8Table (a b : Fin 8) : Ring8 := m8Decode ((m8Row a.val / (16 ^ b.val)) % 16)
+def m8Table (a b : Fin 8) : Ring8 :=
+  #[r8Zero, r8Const 1, r8Const 4, r8I, r8NegI, r8M1pI5, r8P1pI5, r8M5pI, r8P5mI, r8S6, r8NegS6, r8NegIS6].getD
+    ((#[0, 610751488, 1477910544, 1663566672, 2878385040, 889598592, 274208544, 38171968].getD a.val 0 / (16 ^ b.val)) % 16) r8Zero
 
 def r8FinSum : (n : Nat) → (Fin n → Ring8) → Ring8
   | 0, _ => r8Zero
@@ -1525,11 +1520,9 @@ def r5C  : Ring5 := ⟨-1, 1⟩
 def r5nC : Ring5 := ⟨1, -1⟩
 
 /-- Exact `9 × 9` table of `6 * M9` on `ℤ_3 × ℤ_3` in `ℤ[√5]`. -/
-def m9Row : Nat → Nat
-  | 1 => 92973120 | 2 => 45241352 | 3 => 57205128 | 4 => 47744600 | 5 => 21249432 | 6 => 102872176 | 7 => 51974896 | 8 => 3091656 | _ => 0
-def m9Decode : Nat → Ring5
-  | 1 => r5A | 2 => r5nA | 3 => r5B | 4 => r5nB | 5 => r5C | 6 => r5nC | _ => r5Zero
-def m9Table (a b : Fin 9) : Ring5 := m9Decode ((m9Row a.val / (8 ^ b.val)) % 8)
+def m9Table (a b : Fin 9) : Ring5 :=
+  #[r5Zero, r5A, r5nA, r5B, r5nB, r5C, r5nC].getD
+    ((#[0, 92973120, 45241352, 57205128, 47744600, 21249432, 102872176, 51974896, 3091656].getD a.val 0 / (8 ^ b.val)) % 8) r5Zero
 
 def r5FinSum : (n : Nat) → (Fin n → Ring5) → Ring5
   | 0, _ => r5Zero
@@ -1670,10 +1663,9 @@ deriving DecidableEq
 
 /-- Exact `11 × 11` flat `{-1, 0, +1}` table for `3 * M11` on `ℤ_11`
     (`QR_11`-covariant, `ℤ_11`-involution-symmetric, and matrix-symmetric). -/
-def m11Row : Nat → Nat
-  | 1 => 1726800 | 2 => 1467780 | 3 => 1399332 | 4 => 2708628 | 5 => 1413528 | 6 => 1672548 | 7 => 2435412 | 8 => 2381160 | 9 => 1140312 | 10 => 431700 | _ => 0
-def m11Decode : Nat → M11Sym | 1 => .p | 2 => .n | _ => .z
-def m11Code (a b : Fin 11) : M11Sym := m11Decode ((m11Row a.val / (4 ^ b.val)) % 4)
+def m11Code (a b : Fin 11) : M11Sym :=
+  #[.z, .p, .n].getD
+    ((#[0, 1726800, 1467780, 1399332, 2708628, 1413528, 1672548, 2435412, 2381160, 1140312, 431700].getD a.val 0 / (4 ^ b.val)) % 4) .z
 
 def m11ToInt : M11Sym → Int
   | .z => 0

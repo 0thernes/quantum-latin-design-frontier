@@ -652,22 +652,11 @@ theorem bridgeQLS_isQLS {k : Nat}
 
 theorem cyclicDiff_bounds {k : Nat} (i j : Fin (k + 1)) (hne : i ≠ j) :
     0 < (j.val + (k + 1) - i.val) % (k + 1) ∧ (j.val + (k + 1) - i.val) % (k + 1) < k + 1 := by
-  have hne_v : i.val ≠ j.val := fun h => hne (Fin.ext h)
-  constructor
-  · by_cases hlt : i.val < j.val
-    · have hle : i.val ≤ j.val := Nat.le_of_lt hlt
-      have h1 : j.val + (k + 1) - i.val = (j.val - i.val) + (k + 1) := by
-        rw [Nat.add_comm j.val (k + 1), Nat.add_sub_assoc hle, Nat.add_comm]
-      have hsub_lt : j.val - i.val < k + 1 := Nat.lt_of_le_of_lt (Nat.sub_le _ _) j.isLt
-      rw [h1, Nat.add_mod_right, Nat.mod_eq_of_lt hsub_lt]
-      exact Nat.sub_pos_of_lt hlt
-    · have hji : j.val < i.val := Nat.lt_of_le_of_ne (Nat.le_of_not_lt hlt) (fun h => hne_v h.symm)
-      have hsub_lt : j.val + (k + 1) - i.val < k + 1 :=
-        Nat.sub_lt_left_of_lt_add (Nat.le_of_lt (Nat.lt_of_lt_of_le i.isLt (Nat.le_add_left _ _)))
-          (Nat.add_comm (k + 1) i.val ▸ Nat.add_lt_add_right hji (k + 1))
-      rw [Nat.mod_eq_of_lt hsub_lt]
-      exact Nat.sub_pos_of_lt (Nat.lt_of_lt_of_le i.isLt (Nat.le_add_left _ _))
-  · exact Nat.mod_lt _ (Nat.zero_lt_succ k)
+  have : i.val ≠ j.val := fun h => hne (Fin.ext h); have := i.isLt; have := j.isLt
+  refine ⟨?_, Nat.mod_lt _ (Nat.zero_lt_succ k)⟩
+  by_cases h : i.val < j.val
+  · rw [show j.val + (k + 1) - i.val = (j.val - i.val) + (k + 1) by omega, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]; omega
+  · rw [Nat.mod_eq_of_lt (by omega)]; omega
 
 /-- Build a punctured `(k + 1) × (k + 1)` array in `K^k` from a unitary `V` and diagonal
     order-`(k + 1)` eigenvalues `P : Fin k → K`. -/

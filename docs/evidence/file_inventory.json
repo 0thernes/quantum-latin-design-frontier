@@ -1,7 +1,7 @@
 {
   "file_count": 150,
-  "total_bytes": 3344009,
-  "total_lines": 71008,
+  "total_bytes": 3308982,
+  "total_lines": 70476,
   "files": [
     {
       "path": ".editorconfig",
@@ -491,7 +491,7 @@
     },
     {
       "path": "docs/evidence/timestamps/MANIFEST.sha256.alice.ots",
-      "bytes": 237,
+      "bytes": 272,
       "lines": 0,
       "binary": true
     },
@@ -509,7 +509,7 @@
     },
     {
       "path": "docs/evidence/timestamps/MANIFEST.sha256.tsr",
-      "bytes": 5995,
+      "bytes": 5996,
       "lines": 0,
       "binary": true
     },
@@ -563,8 +563,8 @@
     },
     {
       "path": "lean/PalomarChallenge.lean",
-      "bytes": 61418,
-      "lines": 923,
+      "bytes": 44000,
+      "lines": 730,
       "binary": false
     },
     {
@@ -623,26 +623,26 @@
     },
     {
       "path": "lean/QLDF/Algebra.lean",
-      "bytes": 23929,
-      "lines": 604,
+      "bytes": 19233,
+      "lines": 508,
       "binary": false
     },
     {
       "path": "lean/QLDF/MCISQLSCrystals.lean",
-      "bytes": 88411,
-      "lines": 1780,
+      "bytes": 87839,
+      "lines": 1772,
       "binary": false
     },
     {
       "path": "lean/QLDF/MCOQLS.lean",
-      "bytes": 88334,
-      "lines": 1608,
+      "bytes": 76713,
+      "lines": 1385,
       "binary": false
     },
     {
       "path": "lean/QLDF/QuantumLatin.lean",
-      "bytes": 56394,
-      "lines": 1096,
+      "bytes": 55750,
+      "lines": 1085,
       "binary": false
     },
     {
@@ -653,8 +653,8 @@
     },
     {
       "path": "lean/QLDF/SpectrumHadamard.lean",
-      "bytes": 80940,
-      "lines": 1401,
+      "bytes": 80828,
+      "lines": 1400,
       "binary": false
     },
     {

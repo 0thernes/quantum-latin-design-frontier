@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Repository Hardening Index & Table of Contents (`docs/HARDENING_INDEX.md`)
 
-Complete audited inventory of all **150 tracked repository artifacts** (**71,008 source lines**, **3,344,009 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
+Complete audited inventory of all **150 tracked repository artifacts** (**70,476 source lines**, **3,308,982 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
 
 ## Table of Contents by Verification Surface
 
@@ -99,10 +99,10 @@ Complete audited inventory of all **150 tracked repository artifacts** (**71,008
 | `docs/evidence/comparator_6kernel.txt` | text | 49 | 4446 |
 | `docs/evidence/rust_drat_verification.txt` | text | 16 | 1021 |
 | `docs/evidence/verify_axioms.txt` | text | 28 | 2683 |
-| `docs/evidence/timestamps/MANIFEST.sha256.alice.ots` | binary | — | 237 |
+| `docs/evidence/timestamps/MANIFEST.sha256.alice.ots` | binary | — | 272 |
 | `docs/evidence/timestamps/MANIFEST.sha256.bob.ots` | binary | — | 270 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsq` | binary | — | 59 |
-| `docs/evidence/timestamps/MANIFEST.sha256.tsr` | binary | — | 5995 |
+| `docs/evidence/timestamps/MANIFEST.sha256.tsr` | binary | — | 5996 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsr.txt` | text | 19 | 507 |
 | `docs/media/social-preview.png` | binary | — | 87466 |
 | `docs/reviews/0001-internal-red-team-audit.md` | text | 31 | 4606 |
@@ -111,7 +111,7 @@ Complete audited inventory of all **150 tracked repository artifacts** (**71,008
 | `lean/AdversarialTests.lean` | text | 221 | 12376 |
 | `lean/Challenge.lean` | text | 209 | 10742 |
 | `lean/NonVacuity.lean` | text | 1396 | 79008 |
-| `lean/PalomarChallenge.lean` | text | 923 | 61418 |
+| `lean/PalomarChallenge.lean` | text | 730 | 44000 |
 | `lean/PalomarSolution.lean` | text | 40 | 2057 |
 | `lean/QLDF.lean` | text | 10 | 287 |
 | `lean/Solution.lean` | text | 89 | 3446 |
@@ -121,12 +121,12 @@ Complete audited inventory of all **150 tracked repository artifacts** (**71,008
 | `lean/lake-manifest.json` | text | 6 | 136 |
 | `lean/lakefile.toml` | text | 31 | 539 |
 | `lean/lean-toolchain` | text | 1 | 25 |
-| `lean/QLDF/Algebra.lean` | text | 604 | 23929 |
-| `lean/QLDF/MCISQLSCrystals.lean` | text | 1780 | 88411 |
-| `lean/QLDF/MCOQLS.lean` | text | 1608 | 88334 |
-| `lean/QLDF/QuantumLatin.lean` | text | 1096 | 56394 |
+| `lean/QLDF/Algebra.lean` | text | 508 | 19233 |
+| `lean/QLDF/MCISQLSCrystals.lean` | text | 1772 | 87839 |
+| `lean/QLDF/MCOQLS.lean` | text | 1385 | 76713 |
+| `lean/QLDF/QuantumLatin.lean` | text | 1085 | 55750 |
 | `lean/QLDF/SpectrumClosures.lean` | text | 1603 | 99098 |
-| `lean/QLDF/SpectrumHadamard.lean` | text | 1401 | 80940 |
+| `lean/QLDF/SpectrumHadamard.lean` | text | 1400 | 80828 |
 | `native/asm/qldf_dot.asm` | text | 133 | 3937 |
 | `native/c/cbmc_harness.c` | text | 101 | 4162 |
 | `native/c/fuzz_qldf_dot.c` | text | 79 | 2719 |

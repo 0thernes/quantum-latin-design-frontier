@@ -38,8 +38,6 @@ theorem mul_add_lt {q r a b : Nat} (hq : q < a) (hr : r < b) : q * b + r < a * b
   exact Nat.lt_of_lt_of_le (h2 ▸ h1) (Nat.mul_le_mul_right b hq)
 theorem mul_add_lt' {q r a b : Nat} (hq : q < a) (hr : r < b) : b * q + r < b * a :=
   Nat.mul_comm q b ▸ Nat.mul_comm a b ▸ mul_add_lt hq hr
-theorem int_mul4 (a b c d : Int) : (a * b) * (c * d) = (a * c) * (b * d) := by
-  rw [Int.mul_assoc, ← Int.mul_assoc b c d, Int.mul_comm b c, Int.mul_assoc c b d, ← Int.mul_assoc]
 class StarRing (K : Type) extends Zero K, One K, Add K, Neg K, Mul K where
   star : K → K
   add_assoc : ∀ a b c : K, (a + b) + c = a + (b + c)
@@ -81,13 +79,7 @@ theorem preRatEquiv_refl (a : PreRat) : preRatEquiv a a := rfl
 theorem preRatEquiv_symm {a b : PreRat} (h : preRatEquiv a b) : preRatEquiv b a := h.symm
 theorem preRatEquiv_trans {a b c : PreRat} (h1 : preRatEquiv a b) (h2 : preRatEquiv b c) :
     preRatEquiv a c := by
-  apply Int.eq_of_mul_eq_mul_right b.den_ne
-  unfold preRatEquiv at h1 h2
-  calc (a.num * c.den) * b.den = (a.num * b.den) * c.den := by rw [Int.mul_assoc, Int.mul_comm c.den b.den, ← Int.mul_assoc]
-    _ = (b.num * a.den) * c.den := by rw [h1]
-    _ = (b.num * c.den) * a.den := by rw [Int.mul_assoc, Int.mul_comm a.den c.den, ← Int.mul_assoc]
-    _ = (c.num * b.den) * a.den := by rw [h2]
-    _ = (c.num * a.den) * b.den := by rw [Int.mul_assoc, Int.mul_comm b.den a.den, ← Int.mul_assoc]
+  apply Int.eq_of_mul_eq_mul_right b.den_ne; dsimp [preRatEquiv] at *; grind
 instance preRatSetoid : Setoid PreRat where
   r := preRatEquiv
   iseqv := ⟨preRatEquiv_refl, preRatEquiv_symm, preRatEquiv_trans⟩
@@ -97,39 +89,30 @@ def mk (n d : Int) (hd : d ≠ 0) : RatK := Quotient.mk preRatSetoid ⟨n, d, hd
 def ofInt (n : Int) : RatK := mk n 1 (by decide)
 def zero : RatK := ofInt 0
 def one  : RatK := ofInt 1
+theorem eq_of_cross {a b : PreRat} (h : a.num * b.den = b.num * a.den) :
+    Quotient.mk preRatSetoid a = Quotient.mk preRatSetoid b := Quotient.sound h
 def add : RatK → RatK → RatK :=
   Quotient.lift₂
     (fun a b => mk (a.num * b.den + b.num * a.den) (a.den * b.den) (Int.mul_ne_zero a.den_ne b.den_ne))
-    (fun a₁ b₁ a₂ b₂ ha hb => by
-      apply Quotient.sound
-      change (a₁.num * b₁.den + b₁.num * a₁.den) * (a₂.den * b₂.den) = (a₂.num * b₂.den + b₂.num * a₂.den) * (a₁.den * b₁.den)
-      change a₁.num * a₂.den = a₂.num * a₁.den at ha; change b₁.num * b₂.den = b₂.num * b₁.den at hb
-      rw [Int.add_mul, Int.add_mul]
-      have t1 : (a₁.num * b₁.den) * (a₂.den * b₂.den) = (a₂.num * b₂.den) * (a₁.den * b₁.den) := by
-        rw [int_mul4, ha, Int.mul_comm b₁.den b₂.den, int_mul4]
-      have t2 : (b₁.num * a₁.den) * (a₂.den * b₂.den) = (b₂.num * a₂.den) * (a₁.den * b₁.den) := by
-        rw [Int.mul_comm a₂.den b₂.den, int_mul4, hb, Int.mul_comm a₁.den a₂.den, int_mul4, Int.mul_comm b₁.den a₁.den]
-      rw [t1, t2])
+    (fun _ _ _ _ ha hb => eq_of_cross (by have : _ = _ := ha; have : _ = _ := hb; grind))
 def neg : RatK → RatK :=
   Quotient.lift
     (fun a => mk (-a.num) a.den a.den_ne)
-    (fun a₁ a₂ ha => by
-      apply Quotient.sound; change (-a₁.num) * a₂.den = (-a₂.num) * a₁.den; change a₁.num * a₂.den = a₂.num * a₁.den at ha; rw [Int.neg_mul, Int.neg_mul, ha])
+    (fun _ _ ha => eq_of_cross (by have : _ = _ := ha; grind))
 def mul : RatK → RatK → RatK :=
   Quotient.lift₂
     (fun a b => mk (a.num * b.num) (a.den * b.den) (Int.mul_ne_zero a.den_ne b.den_ne))
-    (fun a₁ b₁ a₂ b₂ ha hb => by
-      apply Quotient.sound; change (a₁.num * b₁.num) * (a₂.den * b₂.den) = (a₂.num * b₂.num) * (a₁.den * b₁.den); change a₁.num * a₂.den = a₂.num * a₁.den at ha; change b₁.num * b₂.den = b₂.num * b₁.den at hb; rw [int_mul4, ha, hb, ← int_mul4])
+    (fun _ _ _ _ ha hb => eq_of_cross (by have : _ = _ := ha; have : _ = _ := hb; grind))
 def inv : RatK → RatK :=
   Quotient.lift
     (fun a => if h : a.num = 0 then zero else mk a.den a.num h)
     (fun a₁ a₂ ha => by
-      change a₁.num * a₂.den = a₂.num * a₁.den at ha
+      have ha' : a₁.num * a₂.den = a₂.num * a₁.den := ha
       by_cases h1 : a₁.num = 0
-      · have h2 : a₂.num = 0 := by rw [h1, Int.zero_mul] at ha; exact (Int.mul_eq_zero.mp ha.symm).resolve_right a₁.den_ne
+      · have h2 : a₂.num = 0 := (Int.mul_eq_zero.mp (by grind)).resolve_right a₁.den_ne
         simp only [h1, h2, ↓reduceDIte]
-      · have h2 : a₂.num ≠ 0 := by intro hz; rw [hz, Int.zero_mul] at ha; exact h1 ((Int.mul_eq_zero.mp ha).resolve_right a₂.den_ne)
-        simp only [h1, h2, ↓reduceDIte]; apply Quotient.sound; change a₁.den * a₂.num = a₂.den * a₁.num; rw [Int.mul_comm a₁.den, Int.mul_comm a₂.den, ha.symm])
+      · have h2 : a₂.num ≠ 0 := fun hz => h1 ((Int.mul_eq_zero.mp (by grind)).resolve_right a₂.den_ne)
+        simp only [h1, h2, ↓reduceDIte]; exact eq_of_cross (by grind))
 instance : Zero RatK := ⟨zero⟩
 instance : One RatK := ⟨one⟩
 instance : Add RatK := ⟨add⟩
@@ -137,32 +120,14 @@ instance : Neg RatK := ⟨neg⟩
 instance : Mul RatK := ⟨mul⟩
 instance : StarRing RatK where
   star := id
-  add_assoc a b c := by
-    refine Quotient.inductionOn₃ a b c fun x y z => ?_; apply Quotient.sound
-    change ((x.num * y.den + y.num * x.den) * z.den + z.num * (x.den * y.den)) * (x.den * (y.den * z.den)) = (x.num * (y.den * z.den) + (y.num * z.den + z.num * y.den) * x.den) * ((x.den * y.den) * z.den)
-    rw [Int.mul_assoc x.den y.den z.den]; apply congrArg (· * (x.den * (y.den * z.den)))
-    rw [Int.add_mul, Int.add_mul, Int.add_assoc, Int.mul_assoc x.num y.den z.den, Int.mul_assoc y.num x.den z.den, Int.mul_comm x.den z.den, ← Int.mul_assoc y.num z.den x.den, Int.mul_comm x.den y.den, ← Int.mul_assoc z.num y.den x.den]
-  add_comm a b := by
-    refine Quotient.inductionOn₂ a b fun x y => ?_; apply Quotient.sound
-    change (x.num * y.den + y.num * x.den) * (y.den * x.den) = (y.num * x.den + x.num * y.den) * (x.den * y.den)
-    rw [Int.add_comm (x.num * y.den), Int.mul_comm y.den x.den]
-  zero_add a := by refine Quotient.inductionOn a fun x => ?_; apply Quotient.sound; change (0 * x.den + x.num * 1) * x.den = x.num * (1 * x.den); rw [Int.zero_mul, Int.zero_add, Int.mul_one, Int.one_mul]
-  add_neg a := by refine Quotient.inductionOn a fun x => ?_; apply Quotient.sound; change (x.num * x.den + (-x.num) * x.den) * 1 = 0 * (x.den * x.den); rw [Int.neg_mul, Int.add_right_neg, Int.zero_mul, Int.zero_mul]
-  mul_assoc a b c := by
-    refine Quotient.inductionOn₃ a b c fun x y z => ?_; apply Quotient.sound
-    change ((x.num * y.num) * z.num) * (x.den * (y.den * z.den)) = (x.num * (y.num * z.num)) * ((x.den * y.den) * z.den)
-    rw [Int.mul_assoc x.num, Int.mul_assoc x.den]
-  mul_comm a b := by refine Quotient.inductionOn₂ a b fun x y => ?_; apply Quotient.sound; change (x.num * y.num) * (y.den * x.den) = (y.num * x.num) * (x.den * y.den); rw [Int.mul_comm x.num, Int.mul_comm y.den]
-  one_mul a := by refine Quotient.inductionOn a fun x => ?_; apply Quotient.sound; change (1 * x.num) * x.den = x.num * (1 * x.den); rw [Int.one_mul, Int.one_mul]
-  left_distrib a b c := by
-    refine Quotient.inductionOn₃ a b c fun x y z => ?_; apply Quotient.sound
-    change (x.num * (y.num * z.den + z.num * y.den)) * ((x.den * y.den) * (x.den * z.den)) = ((x.num * y.num) * (x.den * z.den) + (x.num * z.num) * (x.den * y.den)) * (x.den * (y.den * z.den))
-    rw [Int.mul_add, Int.add_mul, Int.add_mul]
-    have t1 : (x.num * (y.num * z.den)) * ((x.den * y.den) * (x.den * z.den)) = ((x.num * y.num) * (x.den * z.den)) * (x.den * (y.den * z.den)) := by
-      rw [← Int.mul_assoc x.num y.num z.den, Int.mul_comm (x.den * y.den) (x.den * z.den), int_mul4, Int.mul_comm z.den (x.den * y.den), Int.mul_assoc x.den y.den z.den]
-    have t2 : (x.num * (z.num * y.den)) * ((x.den * y.den) * (x.den * z.den)) = ((x.num * z.num) * (x.den * y.den)) * (x.den * (y.den * z.den)) := by
-      rw [← Int.mul_assoc x.num z.num y.den, Int.mul_assoc (x.num * z.num) y.den, Int.mul_comm y.den ((x.den * y.den) * (x.den * z.den)), Int.mul_assoc (x.den * y.den) (x.den * z.den) y.den, Int.mul_comm (x.den * z.den) y.den, Int.mul_comm x.den z.den, ← Int.mul_assoc y.den z.den x.den, Int.mul_comm (y.den * z.den) x.den, ← Int.mul_assoc (x.num * z.num)]
-    rw [t1, t2]
+  add_assoc a b c := Quotient.inductionOn₃ a b c fun _ _ _ => eq_of_cross (by grind)
+  add_comm a b := Quotient.inductionOn₂ a b fun _ _ => eq_of_cross (by grind)
+  zero_add a := Quotient.inductionOn a fun _ => eq_of_cross (by grind)
+  add_neg a := Quotient.inductionOn a fun _ => eq_of_cross (by grind)
+  mul_assoc a b c := Quotient.inductionOn₃ a b c fun _ _ _ => eq_of_cross (by grind)
+  mul_comm a b := Quotient.inductionOn₂ a b fun _ _ => eq_of_cross (by grind)
+  one_mul a := Quotient.inductionOn a fun _ => eq_of_cross (by grind)
+  left_distrib a b c := Quotient.inductionOn₃ a b c fun _ _ _ => eq_of_cross (by grind)
   star_zero := rfl
   star_one := rfl
   star_add _ _ := rfl
@@ -170,11 +135,11 @@ instance : StarRing RatK where
   star_star _ := rfl
 instance : StarField RatK where
   inv := inv
-  one_ne_zero := by intro h; have heq := Quotient.exact h; change (1 : Int) * 1 = 0 * 1 at heq; rw [Int.mul_one, Int.zero_mul] at heq; exact Int.zero_ne_one heq.symm
-  mul_inv a ha := by
-    refine Quotient.inductionOn a (fun x hx => ?_) ha
-    have hnz : x.num ≠ 0 := by intro hz; apply hx; apply Quotient.sound; change x.num * 1 = 0 * x.den; rw [hz, Int.zero_mul, Int.zero_mul]
-    change mul (Quotient.mk preRatSetoid x) (if h : x.num = 0 then zero else mk x.den x.num h) = one; simp only [hnz, ↓reduceDIte]; apply Quotient.sound; change (x.num * x.den) * 1 = 1 * (x.den * x.num); rw [Int.mul_one, Int.one_mul, Int.mul_comm]
+  one_ne_zero := fun h => by have heq : (1 : Int) * 1 = 0 * 1 := Quotient.exact h; omega
+  mul_inv a ha := Quotient.inductionOn a (fun x hx => by
+    have hnz : x.num ≠ 0 := fun hz => hx (eq_of_cross (by grind))
+    change mul (Quotient.mk preRatSetoid x) (if h : x.num = 0 then zero else mk x.den x.num h) = one
+    simp only [hnz, ↓reduceDIte]; exact eq_of_cross (by grind)) ha
   inv_zero := by change (if h : (0 : Int) = 0 then zero else mk 1 0 h) = zero; simp only [↓reduceDIte]
   star_inv _ := rfl
 end RatK
@@ -244,19 +209,11 @@ def bridgeQLS {k : Nat}
       else embedV2 (D ⟨r.val - k, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hr) (Nat.add_comm (k + 1) k ▸ r.isLt)⟩ ⟨c.val - k, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hc) (Nat.add_comm (k + 1) k ▸ c.isLt)⟩)
 theorem cyclicDiff_bounds {k : Nat} (i j : Fin (k + 1)) (hne : i ≠ j) :
     0 < (j.val + (k + 1) - i.val) % (k + 1) ∧ (j.val + (k + 1) - i.val) % (k + 1) < k + 1 := by
-  have hne_v : i.val ≠ j.val := fun h => hne (Fin.ext h)
-  constructor
-  · by_cases hlt : i.val < j.val
-    · have hle : i.val ≤ j.val := Nat.le_of_lt hlt
-      have h1 : j.val + (k + 1) - i.val = (j.val - i.val) + (k + 1) := by rw [Nat.add_comm j.val (k + 1), Nat.add_sub_assoc hle, Nat.add_comm]
-      have hsub_lt : j.val - i.val < k + 1 := Nat.lt_of_le_of_lt (Nat.sub_le _ _) j.isLt
-      rw [h1, Nat.add_mod_right, Nat.mod_eq_of_lt hsub_lt]; exact Nat.sub_pos_of_lt hlt
-    · have hji : j.val < i.val := Nat.lt_of_le_of_ne (Nat.le_of_not_lt hlt) (fun h => hne_v h.symm)
-      have hsub_lt : j.val + (k + 1) - i.val < k + 1 :=
-        Nat.sub_lt_left_of_lt_add (Nat.le_of_lt (Nat.lt_of_lt_of_le i.isLt (Nat.le_add_left _ _)))
-          (Nat.add_comm (k + 1) i.val ▸ Nat.add_lt_add_right hji (k + 1))
-      rw [Nat.mod_eq_of_lt hsub_lt]; exact Nat.sub_pos_of_lt (Nat.lt_of_lt_of_le i.isLt (Nat.le_add_left _ _))
-  · exact Nat.mod_lt _ (Nat.zero_lt_succ k)
+  have : i.val ≠ j.val := fun h => hne (Fin.ext h); have := i.isLt; have := j.isLt
+  refine ⟨?_, Nat.mod_lt _ (Nat.zero_lt_succ k)⟩
+  by_cases h : i.val < j.val
+  · rw [show j.val + (k + 1) - i.val = (j.val - i.val) + (k + 1) by omega, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]; omega
+  · rw [Nat.mod_eq_of_lt (by omega)]; omega
 def cyclicSchurPunctured {k : Nat} (P : Fin k → K) (V : Fin k → Vec K k) :
     Fin (k + 1) → Fin (k + 1) → Vec K k :=
   fun i j r =>
@@ -337,11 +294,9 @@ variable {K : Type} [StarField K]
 inductive M7Sym where
   | z | pa | na | pb | nb | pc | nc
 deriving DecidableEq
-def m7Row : Nat → Nat
-  | 1 => 436288 | 2 => 863240 | 3 => 332128 | 4 => 1442440 | 5 => 275632 | 6 => 54536 | _ => 0
-def m7Decode : Nat → M7Sym
-  | 1 => .pa | 2 => .na | 3 => .pb | 4 => .nb | 5 => .pc | 6 => .nc | _ => .z
-def m7Code (i j : Fin 7) : M7Sym := m7Decode ((m7Row i.val / (8 ^ j.val)) % 8)
+def m7Code (i j : Fin 7) : M7Sym :=
+  #[.z, .pa, .na, .pb, .nb, .pc, .nc].getD
+    ((#[0, 436288, 863240, 332128, 1442440, 275632, 54536].getD i.val 0 / (8 ^ j.val)) % 8) .z
 def evalM7Code (a b c : K) : M7Sym → K
   | .z  => 0 | .pa => a | .na => -a | .pb => b | .nb => -b | .pc => c | .nc => -c
 def matM7 (a b c : K) : Fin 7 → Fin 7 → K :=
@@ -368,12 +323,9 @@ def r8P5mI : Ring8 := ⟨0, -1, 1, 0, 0, 0, 0, 0⟩
 def r8S6 : Ring8 := ⟨0, 0, 0, 0, 1, 0, 0, 0⟩
 def r8NegS6 : Ring8 := ⟨0, 0, 0, 0, -1, 0, 0, 0⟩
 def r8NegIS6 : Ring8 := ⟨0, 0, 0, 0, 0, -1, 0, 0⟩
-def m8Row : Nat → Nat
-  | 1 => 610751488 | 2 => 1477910544 | 3 => 1663566672 | 4 => 2878385040 | 5 => 889598592 | 6 => 274208544 | 7 => 38171968 | _ => 0
-def m8Decode : Nat → Ring8
-  | 1 => r8Const 1 | 2 => r8Const 4 | 3 => r8I | 4 => r8NegI | 5 => r8M1pI5 | 6 => r8P1pI5
-  | 7 => r8M5pI | 8 => r8P5mI | 9 => r8S6 | 10 => r8NegS6 | 11 => r8NegIS6 | _ => r8Zero
-def m8Table (a b : Fin 8) : Ring8 := m8Decode ((m8Row a.val / (16 ^ b.val)) % 16)
+def m8Table (a b : Fin 8) : Ring8 :=
+  #[r8Zero, r8Const 1, r8Const 4, r8I, r8NegI, r8M1pI5, r8P1pI5, r8M5pI, r8P5mI, r8S6, r8NegS6, r8NegIS6].getD
+    ((#[0, 610751488, 1477910544, 1663566672, 2878385040, 889598592, 274208544, 38171968].getD a.val 0 / (16 ^ b.val)) % 16) r8Zero
 def evalR8 {K : Type} [StarRing K] (I s5 s6 : K) (x : Ring8) : K :=
   (ofIntK x.c1 + ofIntK x.ci * I) +
   (ofIntK x.c5 + ofIntK x.ci5 * I) * s5 +
@@ -391,11 +343,9 @@ def r5B  : Ring5 := ⟨1, 1⟩
 def r5nB : Ring5 := ⟨-1, -1⟩
 def r5C  : Ring5 := ⟨-1, 1⟩
 def r5nC : Ring5 := ⟨1, -1⟩
-def m9Row : Nat → Nat
-  | 1 => 92973120 | 2 => 45241352 | 3 => 57205128 | 4 => 47744600 | 5 => 21249432 | 6 => 102872176 | 7 => 51974896 | 8 => 3091656 | _ => 0
-def m9Decode : Nat → Ring5
-  | 1 => r5A | 2 => r5nA | 3 => r5B | 4 => r5nB | 5 => r5C | 6 => r5nC | _ => r5Zero
-def m9Table (a b : Fin 9) : Ring5 := m9Decode ((m9Row a.val / (8 ^ b.val)) % 8)
+def m9Table (a b : Fin 9) : Ring5 :=
+  #[r5Zero, r5A, r5nA, r5B, r5nB, r5C, r5nC].getD
+    ((#[0, 92973120, 45241352, 57205128, 47744600, 21249432, 102872176, 51974896, 3091656].getD a.val 0 / (8 ^ b.val)) % 8) r5Zero
 def evalR5 {K : Type} [StarRing K] (s5 : K) (x : Ring5) : K :=
   ofIntK x.c1 + ofIntK x.c5 * s5
 def matM9 {K : Type} [StarField K] (s5 : K) : Fin 9 → Fin 9 → K :=
@@ -403,10 +353,9 @@ def matM9 {K : Type} [StarField K] (s5 : K) : Fin 9 → Fin 9 → K :=
 inductive M11Sym where
   | z | p | n
 deriving DecidableEq
-def m11Row : Nat → Nat
-  | 1 => 1726800 | 2 => 1467780 | 3 => 1399332 | 4 => 2708628 | 5 => 1413528 | 6 => 1672548 | 7 => 2435412 | 8 => 2381160 | 9 => 1140312 | 10 => 431700 | _ => 0
-def m11Decode : Nat → M11Sym | 1 => .p | 2 => .n | _ => .z
-def m11Code (a b : Fin 11) : M11Sym := m11Decode ((m11Row a.val / (4 ^ b.val)) % 4)
+def m11Code (a b : Fin 11) : M11Sym :=
+  #[.z, .p, .n].getD
+    ((#[0, 1726800, 1467780, 1399332, 2708628, 1413528, 1672548, 2435412, 2381160, 1140312, 431700].getD a.val 0 / (4 ^ b.val)) % 4) .z
 def m11ToInt : M11Sym → Int
   | .z => 0 | .p => 1 | .n => -1
 def matM11 {K : Type} [StarField K] : Fin 11 → Fin 11 → K :=
@@ -491,238 +440,93 @@ def IsConstruction32Pair {n : Nat} (G : FinGroup n) (hn : 0 < n)
   IsGroupAut G η ∧
   AreOrthogonalOrthos G θ η ∧
   HasFullRankGraph G hn θ
-theorem nat_lt2_cases {q : Nat} (hq : q < 2) : q = 0 ∨ q = 1 := by
-  cases q with
-  | zero => exact Or.inl rfl
-  | succ k => cases k with
-    | zero => exact Or.inr rfl
-    | succ r => exact absurd hq (Nat.not_lt_of_ge (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le r))))
-theorem nat_ite01_lt2 (c : Bool) : (if c then 0 else 1) < 2 := by
-  cases c; exact Nat.succ_lt_succ (Nat.zero_lt_succ 0); exact Nat.zero_lt_succ 1
-theorem nat_ite_mod_lt {m a1 a2 : Nat} (hm : 0 < m) (c : Bool) :
-    (if c then a1 % m else a2 % m) < m := by cases c <;> exact Nat.mod_lt _ hm
-theorem div_add_mod_eq {q r m : Nat} (hm : 0 < m) (hr : r < m) : (q * m + r) / m = q := by
-  rw [Nat.mul_comm, Nat.mul_add_div hm, Nat.div_eq_of_lt hr, Nat.add_zero]
-theorem mod_add_mod_eq {q r m : Nat} (hr : r < m) : (q * m + r) % m = r := by
-  rw [Nat.mul_comm, Nat.mul_add_mod, Nat.mod_eq_of_lt hr]
-theorem dih_h10 {m a b c : Nat} (hb : b < m) (hc : c < m) :
-    ((a + (m - b)) % m + (m - c)) % m = (a + (m - (b + c) % m)) % m := by
-  rw [Nat.mod_add_mod]
-  have hle2 : b ≤ m := Nat.le_of_lt hb; have hle3 : c ≤ m := Nat.le_of_lt hc
-  have hpair : (m - b + (m - c)) + (b + c) = m + m := by
-    calc (m - b + (m - c)) + (b + c) = (m - b + b) + (m - c + c) := by rw [Nat.add_assoc (m - b), ← Nat.add_assoc (m - c) b c, Nat.add_comm (m - c) b, Nat.add_assoc b (m - c) c, ← Nat.add_assoc (m - b) b]
-      _ = m + m := by rw [Nat.sub_add_cancel hle2, Nat.sub_add_cancel hle3]
-  by_cases hbc : b + c < m
-  · rw [Nat.mod_eq_of_lt hbc]
-    have hsub : m - b + (m - c) = m - (b + c) + m := by
-      apply Nat.add_right_cancel (m := b + c); rw [hpair, Nat.add_assoc (m - (b + c)), Nat.add_comm m (b + c), ← Nat.add_assoc, Nat.sub_add_cancel (Nat.le_of_lt hbc)]
-    rw [Nat.add_assoc a, hsub, ← Nat.add_assoc, Nat.add_mod_right]
-  · have hge : m ≤ b + c := Nat.le_of_not_lt hbc
-    have hlt2 : b + c - m < m := Nat.sub_lt_left_of_lt_add hge (Nat.add_lt_add hb hc)
-    rw [Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt hlt2]
-    have hsub : m - b + (m - c) = m - (b + c - m) := by
-      apply Nat.add_right_cancel (m := b + c)
-      calc m - b + (m - c) + (b + c) = m + m := hpair
-        _ = (m - (b + c - m) + (b + c - m)) + m := congrArg (· + m) (Nat.sub_add_cancel (Nat.le_of_lt hlt2)).symm
-        _ = m - (b + c - m) + ((b + c - m) + m) := Nat.add_assoc _ _ _
-        _ = m - (b + c - m) + (b + c) := by rw [Nat.sub_add_cancel hge]
-    rw [Nat.add_assoc a, hsub]
-theorem dih_h11 {m a b c : Nat} (hb : b < m) (hc : c < m) :
-    ((a + (m - b)) % m + c) % m = (a + (m - (b + (m - c)) % m)) % m := by
-  rw [Nat.mod_add_mod]
-  have hle_b : b ≤ m := Nat.le_of_lt hb; have hle_c : c ≤ m := Nat.le_of_lt hc
-  by_cases hbc : b < c
-  · have hlt : b + (m - c) < m := by
-      have h1 : b + (m - c) + c = b + m := by rw [Nat.add_assoc, Nat.sub_add_cancel hle_c]
-      exact Nat.lt_of_add_lt_add_right (h1.symm ▸ Nat.add_comm c m ▸ Nat.add_lt_add_right hbc m)
-    rw [Nat.mod_eq_of_lt hlt]
-    have hsub : m - b + c = m - (b + (m - c)) + m := by
-      apply Nat.add_right_cancel (m := b + (m - c))
-      have h1 : (m - b + c) + (b + (m - c)) = (m - b + b) + (c + (m - c)) := by rw [Nat.add_assoc (m - b), ← Nat.add_assoc c b, Nat.add_comm c b, Nat.add_assoc b c, ← Nat.add_assoc (m - b)]
-      rw [h1, Nat.sub_add_cancel hle_b, Nat.add_comm c (m - c), Nat.sub_add_cancel hle_c, Nat.add_assoc (m - (b + (m - c))), Nat.add_comm m (b + (m - c)), ← Nat.add_assoc, Nat.sub_add_cancel (Nat.le_of_lt hlt)]
-    rw [Nat.add_assoc a, hsub, ← Nat.add_assoc, Nat.add_mod_right]
-  · have hcb : c ≤ b := Nat.le_of_not_lt hbc
-    have hbc_eq : b + (m - c) = (b - c) + m := by
-      calc b + (m - c) = ((b - c) + c) + (m - c) := by rw [Nat.sub_add_cancel hcb]
-        _ = (b - c) + (c + (m - c)) := Nat.add_assoc _ _ _
-        _ = (b - c) + m := by rw [Nat.add_comm c (m - c), Nat.sub_add_cancel hle_c]
-    have hge : m ≤ b + (m - c) := hbc_eq ▸ Nat.le_add_left m (b - c)
-    have hdiff : b + (m - c) - m = b - c := hbc_eq ▸ Nat.add_sub_cancel (b - c) m
-    have hlt_bc : b - c < m := Nat.lt_of_le_of_lt (Nat.sub_le b c) hb
-    rw [Nat.mod_eq_sub_mod hge, hdiff, Nat.mod_eq_of_lt hlt_bc]
-    have hsub : m - b + c = m - (b - c) := by
-      apply Nat.add_right_cancel (m := b - c)
-      rw [Nat.add_assoc (m - b), Nat.add_comm c (b - c), Nat.sub_add_cancel hcb, Nat.sub_add_cancel hle_b, Nat.sub_add_cancel (Nat.le_of_lt hlt_bc)]
-    rw [Nat.add_assoc a, hsub]
-def DihedralG (m : Nat) (hm : 0 < m) : FinGroup (2 * m) where
-  add x y :=
-    let b1 := x.val / m; let a1 := x.val % m; let b2 := y.val / m; let a2 := y.val % m
-    let b := if b1 == b2 then 0 else 1; let a := if b1 == 0 then (a1 + a2) % m else (a1 + (m - a2)) % m
-    ⟨b * m + a, mul_add_lt (nat_ite01_lt2 (b1 == b2)) (nat_ite_mod_lt hm (b1 == 0))⟩
-  neg x :=
-    let b := x.val / m; let a := x.val % m; let a' := if b == 0 then (m - a) % m else a
-    ⟨b * m + a', mul_add_lt (Nat.div_lt_of_lt_mul (Nat.mul_comm 2 m ▸ x.isLt)) (nat_ite_mod_lt hm (b == 0))⟩
-  zero := ⟨0, mul2_pos hm⟩
-  add_assoc a b c := by
-    apply Fin.ext
-    have hb1 : a.val / m < 2 := Nat.div_lt_of_lt_mul (Nat.mul_comm 2 m ▸ a.isLt)
-    have hb2 : b.val / m < 2 := Nat.div_lt_of_lt_mul (Nat.mul_comm 2 m ▸ b.isLt)
-    have hb3 : c.val / m < 2 := Nat.div_lt_of_lt_mul (Nat.mul_comm 2 m ▸ c.isLt)
-    have ha2 : b.val % m < m := Nat.mod_lt _ hm; have ha3 : c.val % m < m := Nat.mod_lt _ hm
-    dsimp only
-    rw [div_add_mod_eq hm (nat_ite_mod_lt hm _), mod_add_mod_eq (nat_ite_mod_lt hm _), div_add_mod_eq hm (nat_ite_mod_lt hm _), mod_add_mod_eq (nat_ite_mod_lt hm _)]
-    have h00 : ∀ x y z : Nat, ((x + y) % m + z) % m = (x + (y + z) % m) % m := fun x y z => by rw [Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
-    rcases nat_lt2_cases hb1 with e1 | e1 <;> rcases nat_lt2_cases hb2 with e2 | e2 <;> rcases nat_lt2_cases hb3 with e3 | e3 <;>
-      simp only [e1, e2, e3, beq_self_eq_true, ↓reduceIte, show ((0 : Nat) == 1) = false by decide, show ((1 : Nat) == 0) = false by decide, Bool.false_eq_true, Nat.zero_mul, Nat.one_mul, Nat.zero_add]
-    · rw [h00]
-    · rw [h00]
-    · rw [h00]
-    · rw [h00]
-    · exact congrArg (m + ·) (dih_h10 ha2 ha3)
-    · exact dih_h10 ha2 ha3
-    · exact dih_h11 ha2 ha3
-    · exact congrArg (m + ·) (dih_h11 ha2 ha3)
-  zero_add a := by
-    apply Fin.ext
-    have hb : a.val / m < 2 := Nat.div_lt_of_lt_mul (Nat.mul_comm 2 m ▸ a.isLt)
-    dsimp only; rw [Nat.zero_div m, Nat.zero_mod m]; simp only [beq_self_eq_true, ↓reduceIte, Nat.zero_add, Nat.mod_mod]
-    have hdm := Nat.div_add_mod a.val m
-    rcases nat_lt2_cases hb with e | e
-    · simp only [e, beq_self_eq_true, ↓reduceIte, Nat.zero_mul, Nat.zero_add]; rw [e, Nat.mul_zero, Nat.zero_add] at hdm; exact hdm
-    · simp only [e, show ((0 : Nat) == 1) = false by decide, Bool.false_eq_true, ↓reduceIte, Nat.one_mul]; rw [e, Nat.mul_one] at hdm; exact hdm
-  add_neg a := by
-    apply Fin.ext
-    have hb : a.val / m < 2 := Nat.div_lt_of_lt_mul (Nat.mul_comm 2 m ▸ a.isLt)
-    have ha : a.val % m < m := Nat.mod_lt _ hm; dsimp only
-    rcases nat_lt2_cases hb with e | e
-    · simp only [e, beq_self_eq_true, ↓reduceIte, Nat.zero_mul, Nat.zero_add]
-      rw [Nat.div_eq_of_lt (Nat.mod_lt _ hm), Nat.mod_mod]; simp only [beq_self_eq_true, ↓reduceIte, Nat.zero_mul, Nat.zero_add, Nat.add_mod_mod]
-      rw [Nat.add_sub_of_le (Nat.le_of_lt ha), Nat.mod_self]
-    · simp only [e, show ((1 : Nat) == 0) = false by decide, Bool.false_eq_true, ↓reduceIte, Nat.one_mul]
-      have h1div : (m + a.val % m) / m = 1 := by have := div_add_mod_eq hm ha (q := 1); simp only [Nat.one_mul] at this; exact this
-      have h1mod : (m + a.val % m) % m = a.val % m := by have := mod_add_mod_eq ha (q := 1); simp only [Nat.one_mul] at this; exact this
-      rw [h1div, h1mod]; simp only [beq_self_eq_true, ↓reduceIte, Nat.zero_mul, Nat.zero_add]; rw [Nat.add_sub_of_le (Nat.le_of_lt ha), Nat.mod_self]
-def S3Group : FinGroup 6 := DihedralG 3 lt_0_3
-def D4Group : FinGroup 8 := DihedralG 4 lt_0_4
-def D5Group : FinGroup 10 := DihedralG 5 lt_0_5
-def D6Group : FinGroup 12 := DihedralG 6 lt_0_6
+def dihAddVal (m x y : Nat) : Nat :=
+  (if x / m == y / m then 0 else 1) * m + (if x / m == 0 then (x % m + y % m) % m else (x % m + (m - y % m)) % m)
+def dihNegVal (m x : Nat) : Nat :=
+  (x / m) * m + (if x / m == 0 then (m - x % m) % m else x % m)
+def mkDih (m : Nat) (h0 : 0 < 2 * m)
+    (hadd : ∀ x y : Fin (2 * m), dihAddVal m x.val y.val < 2 * m)
+    (hneg : ∀ x : Fin (2 * m), dihNegVal m x.val < 2 * m)
+    (hass : ∀ x y z : Fin (2 * m), dihAddVal m (dihAddVal m x.val y.val) z.val = dihAddVal m x.val (dihAddVal m y.val z.val))
+    (hza : ∀ x : Fin (2 * m), dihAddVal m 0 x.val = x.val)
+    (han : ∀ x : Fin (2 * m), dihAddVal m x.val (dihNegVal m x.val) = 0) : FinGroup (2 * m) where
+  add x y := ⟨dihAddVal m x.val y.val, hadd x y⟩
+  neg x := ⟨dihNegVal m x.val, hneg x⟩
+  zero := ⟨0, h0⟩
+  add_assoc x y z := Fin.ext (hass x y z)
+  zero_add x := Fin.ext (hza x)
+  add_neg x := Fin.ext (han x)
+def S3Group : FinGroup 6 := mkDih 3 lt_0_6 (by decide) (by decide) (by decide) (by decide) (by decide)
+def D4Group : FinGroup 8 := mkDih 4 lt_0_8 (by decide) (by decide) (by decide) (by decide) (by decide)
+def D5Group : FinGroup 10 := mkDih 5 lt_0_10 (by decide) (by decide) (by decide) (by decide) (by decide)
+def D6Group : FinGroup 12 := mkDih 6 lt_0_12 (by decide) (by decide) (by decide) (by decide) (by decide)
 def thetaF9 (x : Fin 9) : Fin 9 := ⟨(23643760176 / (16 ^ x.val)) % 16 % 9, Nat.mod_lt _ lt_0_9⟩
 def etaF9 (x : Fin 9) : Fin 9 := ⟨(18580267296 / (16 ^ x.val)) % 16 % 9, Nat.mod_lt _ lt_0_9⟩
 def thetaZ11 (x : Fin 11) : Fin 11 := ⟨(5998251630880 / (16 ^ x.val)) % 16 % 11, Nat.mod_lt _ lt_0_11⟩
 def etaZ11 : Fin 11 → Fin 11 := fun x => ⟨(7 * x.val) % 11, Nat.mod_lt _ (by decide)⟩
 def IsTwoSidedGroup {n : Nat} (G : FinGroup n) : Prop :=
   (∀ a, G.add a G.zero = a) ∧ (∀ a, G.add (G.neg a) a = G.zero)
-def q8Row : Nat → Nat
-  | 0 => 16434824 | 1 => 14570689 | 2 => 9953370 | 3 => 11760147 | 4 => 6823404 | 5 => 5017509 | 6 => 342846 | 7 => 2206071 | _ => 0
-def q8Mul (x y : Fin 8) : Fin 8 := ⟨(q8Row x.val / (8 ^ y.val)) % 8, Nat.mod_lt _ lt_0_8⟩
+def q8Mul (x y : Fin 8) : Fin 8 :=
+  ⟨(#[16434824, 14570689, 9953370, 11760147, 6823404, 5017509, 342846, 2206071].getD x.val 0 / (8 ^ y.val)) % 8, Nat.mod_lt _ lt_0_8⟩
 def q8Inv (x : Fin 8) : Fin 8 := ⟨(14570696 / (8 ^ x.val)) % 8, Nat.mod_lt _ lt_0_8⟩
 def Q8Group : FinGroup 8 where
   add := q8Mul
   neg := q8Inv
-  zero := ⟨0, by decide⟩
+  zero := ⟨0, lt_0_8⟩
   add_assoc := by decide
   zero_add := by decide
   add_neg := by decide
-def v4Xor (x y : Nat) : Nat := (x ^^^ y) % 4
-def a4Rot (c v : Nat) : Nat := if v == 0 then 0 else ((v - 1 + c) % 3) + 1
-theorem a4_v_assoc : ∀ (c1 c2 : Fin 3) (v1 v2 v3 : Fin 4),
-    v4Xor (v4Xor v1.val (a4Rot c1.val v2.val)) (a4Rot ((c1.val + c2.val) % 3) v3.val) =
-    v4Xor v1.val (a4Rot c1.val (v4Xor v2.val (a4Rot c2.val v3.val))) := by decide
-theorem v4Xor_lt4 (a b : Nat) : v4Xor a b < 4 := Nat.mod_lt _ lt_0_4
+def a4AddVal (x y : Nat) : Nat :=
+  let c1 := x / 4; let v1 := x % 4; let c2 := y / 4; let v2 := y % 4
+  ((c1 + c2) % 3) * 4 + (v1 ^^^ (if v2 == 0 then 0 else ((v2 - 1 + c1) % 3) + 1)) % 4
 def A4Group : FinGroup 12 where
-  add x y :=
-    let c1 := x.val / 4; let v1 := x.val % 4; let c2 := y.val / 4; let v2 := y.val % 4
-    ⟨((c1 + c2) % 3) * 4 + v4Xor v1 (a4Rot c1 v2), mul_add_lt (Nat.mod_lt _ lt_0_3) (v4Xor_lt4 _ _)⟩
+  add x y := ⟨a4AddVal x.val y.val, (by decide : ∀ a b : Fin 12, a4AddVal a.val b.val < 12) x y⟩
   neg x :=
-    let c := x.val / 4; let v := x.val % 4; let ci := (3 - c) % 3
-    ⟨ci * 4 + a4Rot ci v % 4, mul_add_lt (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_4)⟩
+    let ci := (3 - x.val / 4) % 3; let v := x.val % 4
+    ⟨ci * 4 + (if v == 0 then 0 else ((v - 1 + ci) % 3) + 1) % 4, mul_add_lt (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_4)⟩
   zero := ⟨0, lt_0_12⟩
-  add_assoc a b c := by
-    apply Fin.ext
-    have hc1 : a.val / 4 < 3 := Nat.div_lt_of_lt_mul (Nat.mul_comm 3 4 ▸ a.isLt)
-    have hc2 : b.val / 4 < 3 := Nat.div_lt_of_lt_mul (Nat.mul_comm 3 4 ▸ b.isLt)
-    have hv1 : a.val % 4 < 4 := Nat.mod_lt _ lt_0_4; have hv2 : b.val % 4 < 4 := Nat.mod_lt _ lt_0_4; have hv3 : c.val % 4 < 4 := Nat.mod_lt _ lt_0_4
-    dsimp only; rw [div_add_mod_eq lt_0_4 (v4Xor_lt4 _ _), mod_add_mod_eq (v4Xor_lt4 _ _), div_add_mod_eq lt_0_4 (v4Xor_lt4 _ _), mod_add_mod_eq (v4Xor_lt4 _ _)]
-    have hC : ((a.val / 4 + b.val / 4) % 3 + c.val / 4) % 3 = (a.val / 4 + (b.val / 4 + c.val / 4) % 3) % 3 := by rw [Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
-    rw [hC, a4_v_assoc ⟨a.val / 4, hc1⟩ ⟨b.val / 4, hc2⟩ ⟨a.val % 4, hv1⟩ ⟨b.val % 4, hv2⟩ ⟨c.val % 4, hv3⟩]
+  add_assoc a b c := Fin.ext ((by decide : ∀ x y z : Fin 12, a4AddVal (a4AddVal x.val y.val) z.val = a4AddVal x.val (a4AddVal y.val z.val)) a b c)
   zero_add := by decide
   add_neg := by decide
 def dic3AddVal (x y : Nat) : Nat :=
   let k1 := x / 6; let i1 := x % 6; let k2 := y / 6; let i2 := y % 6
   if k1 == 0 then k2 * 6 + (i1 + i2) % 6 else (1 - k2) * 6 + (i1 + 6 - i2 + 3 * k2) % 6
-theorem dic3AddVal_lt12 : ∀ x y : Fin 12, dic3AddVal x.val y.val < 12 := by decide
-theorem dic3_assoc_val : ∀ x y z : Fin 12,
-    dic3AddVal (dic3AddVal x.val y.val) z.val = dic3AddVal x.val (dic3AddVal y.val z.val) := by decide
 def Dic3Group : FinGroup 12 where
-  add x y := ⟨dic3AddVal x.val y.val, dic3AddVal_lt12 x y⟩
+  add x y := ⟨dic3AddVal x.val y.val, (by decide : ∀ a b : Fin 12, dic3AddVal a.val b.val < 12) x y⟩
   neg x :=
     let k := x.val / 6; let i := x.val % 6
     if k == 0 then ⟨(6 - i) % 6, Nat.lt_of_lt_of_le (Nat.mod_lt _ lt_0_6) (Nat.le_add_right 6 6)⟩
     else ⟨6 + (i + 3) % 6, Nat.add_lt_add_left (Nat.mod_lt _ lt_0_6) 6⟩
   zero := ⟨0, lt_0_12⟩
-  add_assoc a b c := Fin.ext (dic3_assoc_val a b c)
+  add_assoc a b c := Fin.ext ((by decide : ∀ x y z : Fin 12, dic3AddVal (dic3AddVal x.val y.val) z.val = dic3AddVal x.val (dic3AddVal y.val z.val)) a b c)
   zero_add := by decide
   add_neg := by decide
 def f21Pow2 (c : Nat) : Nat := if c == 0 then 1 else if c == 1 then 2 else 4
-theorem f21_pow2_mul : ∀ c1 c2 : Fin 3, (f21Pow2 c1.val * f21Pow2 c2.val) % 7 = f21Pow2 ((c1.val + c2.val) % 3) := by decide
-theorem f21_a_assoc (c1 c2 : Fin 3) (a1 a2 a3 : Nat) :
-    ((a1 + f21Pow2 c1.val * a2) % 7 + f21Pow2 ((c1.val + c2.val) % 3) * a3) % 7 =
-    (a1 + f21Pow2 c1.val * ((a2 + f21Pow2 c2.val * a3) % 7)) % 7 := by
-  rw [Nat.mod_add_mod, Nat.add_assoc, Nat.add_mod a1, Nat.add_mod a1 (f21Pow2 c1.val * _), Nat.mul_mod (f21Pow2 c1.val), Nat.mod_mod, ← Nat.mul_mod, Nat.mul_add, ← Nat.mul_assoc]
-  have h1 : (f21Pow2 c1.val * a2 + f21Pow2 ((c1.val + c2.val) % 3) * a3) % 7 = (f21Pow2 c1.val * a2 + f21Pow2 c1.val * f21Pow2 c2.val * a3) % 7 := by
-    rw [Nat.add_mod, Nat.add_mod (f21Pow2 c1.val * a2), Nat.mul_mod (f21Pow2 c1.val * f21Pow2 c2.val), f21_pow2_mul c1 c2, Nat.mul_mod_mod]
-  rw [h1]
+theorem f21_a_assoc : ∀ (c1 c2 : Fin 3) (a2 a3 : Fin 7),
+    (f21Pow2 c1.val * a2.val + f21Pow2 ((c1.val + c2.val) % 3) * a3.val) % 7 =
+    (f21Pow2 c1.val * ((a2.val + f21Pow2 c2.val * a3.val) % 7)) % 7 := by decide
 def F21Group : FinGroup 21 where
   add x y :=
-    let c1 := x.val / 7; let a1 := x.val % 7; let c2 := y.val / 7; let a2 := y.val % 7
-    ⟨((c1 + c2) % 3) * 7 + (a1 + f21Pow2 c1 * a2) % 7, mul_add_lt (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_7)⟩
+    ⟨((x.val / 7 + y.val / 7) % 3) * 7 + (x.val % 7 + f21Pow2 (x.val / 7) * (y.val % 7)) % 7,
+      mul_add_lt (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_7)⟩
   neg x :=
-    let c := x.val / 7; let a := x.val % 7; let ci := (3 - c) % 3
-    ⟨ci * 7 + (28 - f21Pow2 ci * a) % 7, mul_add_lt (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_7)⟩
+    let ci := (3 - x.val / 7) % 3
+    ⟨ci * 7 + (28 - f21Pow2 ci * (x.val % 7)) % 7, mul_add_lt (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_7)⟩
   zero := ⟨0, lt_0_21⟩
   add_assoc a b c := by
-    apply Fin.ext
-    have hc1 : a.val / 7 < 3 := Nat.div_lt_of_lt_mul (Nat.mul_comm 3 7 ▸ a.isLt)
-    have hc2 : b.val / 7 < 3 := Nat.div_lt_of_lt_mul (Nat.mul_comm 3 7 ▸ b.isLt)
-    dsimp only; rw [div_add_mod_eq lt_0_7 (Nat.mod_lt _ lt_0_7), mod_add_mod_eq (Nat.mod_lt _ lt_0_7), div_add_mod_eq lt_0_7 (Nat.mod_lt _ lt_0_7), mod_add_mod_eq (Nat.mod_lt _ lt_0_7)]
-    have hC : ((a.val / 7 + b.val / 7) % 3 + c.val / 7) % 3 = (a.val / 7 + (b.val / 7 + c.val / 7) % 3) % 3 := by rw [Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
-    rw [hC, f21_a_assoc ⟨a.val / 7, hc1⟩ ⟨b.val / 7, hc2⟩ (a.val % 7) (b.val % 7) (c.val % 7)]
+    apply Fin.ext; have := a.isLt; have := b.isLt; have := c.isLt
+    have h := f21_a_assoc ⟨a.val / 7, by omega⟩ ⟨b.val / 7, by omega⟩ ⟨b.val % 7, by omega⟩ ⟨c.val % 7, by omega⟩
+    dsimp only at h ⊢
+    have h1 : (((a.val / 7 + b.val / 7) % 3) * 7 + (a.val % 7 + f21Pow2 (a.val / 7) * (b.val % 7)) % 7) / 7 = (a.val / 7 + b.val / 7) % 3 := by omega
+    have h2 : (((a.val / 7 + b.val / 7) % 3) * 7 + (a.val % 7 + f21Pow2 (a.val / 7) * (b.val % 7)) % 7) % 7 = (a.val % 7 + f21Pow2 (a.val / 7) * (b.val % 7)) % 7 := by omega
+    have h3 : (((b.val / 7 + c.val / 7) % 3) * 7 + (b.val % 7 + f21Pow2 (b.val / 7) * (c.val % 7)) % 7) / 7 = (b.val / 7 + c.val / 7) % 3 := by omega
+    have h4 : (((b.val / 7 + c.val / 7) % 3) * 7 + (b.val % 7 + f21Pow2 (b.val / 7) * (c.val % 7)) % 7) % 7 = (b.val % 7 + f21Pow2 (b.val / 7) * (c.val % 7)) % 7 := by omega
+    rw [h1, h2, h3, h4]; omega
   zero_add := by decide
   add_neg := by decide
 theorem heis3_z_mod : ∀ (x1 x2 y2 y3 : Fin 3),
     (x1.val * y2.val + (x1.val + x2.val) % 3 * y3.val) % 3 = (x2.val * y3.val + x1.val * ((y2.val + y3.val) % 3)) % 3 := by decide
-theorem heis3_pack_lt27 {x y z : Nat} (hx : x < 3) (hy : y < 3) (hz : z < 3) : 9 * x + 3 * y + z < 27 :=
-  Nat.add_assoc (9 * x) (3 * y) z ▸ mul_add_lt' hx (mul_add_lt' hy hz)
-theorem heis3_pack_div9 (x y z : Nat) (_hx : x < 3) (hy : y < 3) (hz : z < 3) : (9 * x + 3 * y + z) / 9 = x := by
-  rw [Nat.add_assoc, Nat.mul_add_div lt_0_9, Nat.div_eq_of_lt (mul_add_lt' hy hz), Nat.add_zero]
-theorem heis3_pack_div3 (x y z : Nat) (_hx : x < 3) (hy : y < 3) (hz : z < 3) : ((9 * x + 3 * y + z) / 3) % 3 = y := by
-  have h1 : 9 * x + 3 * y = 3 * (3 * x + y) := by rw [Nat.mul_add, ← Nat.mul_assoc]
-  rw [h1, Nat.mul_add_div lt_0_3, Nat.div_eq_of_lt hz, Nat.add_zero, Nat.mul_add_mod, Nat.mod_eq_of_lt hy]
-theorem heis3_pack_mod3 (x y z : Nat) (_hx : x < 3) (_hy : y < 3) (hz : z < 3) : (9 * x + 3 * y + z) % 3 = z := by
-  have h1 : 9 * x + 3 * y = 3 * (3 * x + y) := by rw [Nat.mul_add, ← Nat.mul_assoc]
-  rw [h1, Nat.mul_add_mod, Nat.mod_eq_of_lt hz]
-theorem heis3_mod3_drop_mid (a b c : Nat) : (a + b % 3 + c) % 3 = (a + b + c) % 3 := by
-  rw [← Nat.mod_add_mod (a + b % 3), Nat.add_mod_mod, Nat.mod_add_mod]
-theorem heis3_mod3_drop_two (a b c : Nat) : (a % 3 + b % 3 + c) % 3 = (a + b + c) % 3 := by
-  rw [← Nat.mod_add_mod (a % 3 + b % 3), Nat.mod_add_mod a, Nat.add_mod_mod a, Nat.mod_add_mod]
-theorem heis3_assoc_coords (x1 y1 z1 x2 y2 z2 x3 y3 z3 : Fin 3) :
-    let ab := 9 * ((x1.val + x2.val) % 3) + 3 * ((y1.val + y2.val) % 3) + (z1.val + z2.val + x1.val * y2.val) % 3
-    let bc := 9 * ((x2.val + x3.val) % 3) + 3 * ((y2.val + y3.val) % 3) + (z2.val + z3.val + x2.val * y3.val) % 3
-    9 * ((ab / 9 + x3.val) % 3) + 3 * (((ab / 3) % 3 + y3.val) % 3) + (ab % 3 + z3.val + ab / 9 * y3.val) % 3 =
-    9 * ((x1.val + bc / 9) % 3) + 3 * ((y1.val + (bc / 3) % 3) % 3) + (z1.val + bc % 3 + x1.val * ((bc / 3) % 3)) % 3 := by
-  dsimp only
-  have hlt1 := Nat.mod_lt (x1.val + x2.val) lt_0_3; have hlt2 := Nat.mod_lt (y1.val + y2.val) lt_0_3; have hlt3 := Nat.mod_lt (z1.val + z2.val + x1.val * y2.val) lt_0_3
-  have hlt4 := Nat.mod_lt (x2.val + x3.val) lt_0_3; have hlt5 := Nat.mod_lt (y2.val + y3.val) lt_0_3; have hlt6 := Nat.mod_lt (z2.val + z3.val + x2.val * y3.val) lt_0_3
-  rw [heis3_pack_div9 _ _ _ hlt1 hlt2 hlt3, heis3_pack_div3 _ _ _ hlt1 hlt2 hlt3, heis3_pack_mod3 _ _ _ hlt1 hlt2 hlt3, heis3_pack_div9 _ _ _ hlt4 hlt5 hlt6, heis3_pack_div3 _ _ _ hlt4 hlt5 hlt6, heis3_pack_mod3 _ _ _ hlt4 hlt5 hlt6]
-  have hX : ((x1.val + x2.val) % 3 + x3.val) % 3 = (x1.val + (x2.val + x3.val) % 3) % 3 := by rw [Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
-  have hY : ((y1.val + y2.val) % 3 + y3.val) % 3 = (y1.val + (y2.val + y3.val) % 3) % 3 := by rw [Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
-  have hZ : ((z1.val + z2.val + x1.val * y2.val) % 3 + z3.val + (x1.val + x2.val) % 3 * y3.val) % 3 = (z1.val + (z2.val + z3.val + x2.val * y3.val) % 3 + x1.val * ((y2.val + y3.val) % 3)) % 3 := by
-    have hreL : ∀ u v w p q : Nat, (u + v + p) + (w + q) = (u + v + w) + (p + q) := fun u v w p q => by
-      rw [Nat.add_assoc (u + v), Nat.add_comm p (w + q), Nat.add_assoc w q p, Nat.add_comm q p, ← Nat.add_assoc (u + v)]
-    have hreR : ∀ u v w p q : Nat, (u + (v + w + p)) + q = (u + v + w) + (p + q) := fun u v w p q => by
-      rw [← Nat.add_assoc u (v + w) p, ← Nat.add_assoc u v w, Nat.add_assoc]
-    rw [Nat.add_assoc ((z1.val + z2.val + x1.val * y2.val) % 3), Nat.mod_add_mod, hreL, heis3_mod3_drop_mid, hreR, Nat.add_mod, Nat.add_mod (z1.val + z2.val + z3.val), heis3_z_mod x1 x2 y2 y3]
-  rw [hX, hY, hZ]
+theorem heis3_pack_lt27 {x y z : Nat} (hx : x < 3) (hy : y < 3) (hz : z < 3) : 9 * x + 3 * y + z < 27 := by omega
 def Heis3Group : FinGroup 27 where
   add a b :=
     let x1 := a.val / 9; let y1 := (a.val / 3) % 3; let z1 := a.val % 3; let x2 := b.val / 9; let y2 := (b.val / 3) % 3; let z2 := b.val % 3
@@ -732,10 +536,14 @@ def Heis3Group : FinGroup 27 where
     ⟨9 * ((3 - x) % 3) + 3 * ((3 - y) % 3) + (6 - z + x * y) % 3, heis3_pack_lt27 (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3)⟩
   zero := ⟨0, lt_0_27⟩
   add_assoc a b c := by
-    apply Fin.ext; exact heis3_assoc_coords
-      ⟨a.val / 9, Nat.div_lt_of_lt_mul (Nat.mul_comm 3 9 ▸ a.isLt)⟩ ⟨(a.val / 3) % 3, Nat.mod_lt _ lt_0_3⟩ ⟨a.val % 3, Nat.mod_lt _ lt_0_3⟩
-      ⟨b.val / 9, Nat.div_lt_of_lt_mul (Nat.mul_comm 3 9 ▸ b.isLt)⟩ ⟨(b.val / 3) % 3, Nat.mod_lt _ lt_0_3⟩ ⟨b.val % 3, Nat.mod_lt _ lt_0_3⟩
-      ⟨c.val / 9, Nat.div_lt_of_lt_mul (Nat.mul_comm 3 9 ▸ c.isLt)⟩ ⟨(c.val / 3) % 3, Nat.mod_lt _ lt_0_3⟩ ⟨c.val % 3, Nat.mod_lt _ lt_0_3⟩
+    apply Fin.ext; have := a.isLt; have := b.isLt; have := c.isLt
+    have hz := heis3_z_mod ⟨a.val / 9, by omega⟩ ⟨b.val / 9, by omega⟩ ⟨(b.val / 3) % 3, by omega⟩ ⟨(c.val / 3) % 3, by omega⟩
+    have hp : ∀ u v w : Nat, u < 3 → v < 3 → w < 3 →
+        (9 * u + 3 * v + w) / 9 = u ∧ ((9 * u + 3 * v + w) / 3) % 3 = v ∧ (9 * u + 3 * v + w) % 3 = w := by omega
+    dsimp only at hz ⊢
+    obtain ⟨h1, h2, h3⟩ := hp _ _ _ (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3)
+    obtain ⟨h4, h5, h6⟩ := hp _ _ _ (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3) (Nat.mod_lt _ lt_0_3)
+    rw [h1, h2, h3, h4, h5, h6]; omega
   zero_add := by decide
   add_neg := by decide
 def etaHeis3 : Fin 27 → Fin 27 := fun a =>
@@ -762,19 +570,18 @@ def qls23 (s23 a : K) : Fin 23 → Fin 23 → Vec K 23 :=
 end B23Proof
 def isNQR7 (d : Nat) : Bool := !(d == 0 || d == 1 || d == 2 || d == 4)
 def b7Flag (i j : Fin 7) : Bool := isNQR7 ((j.val + 7 - i.val) % 7)
-def permB7 : Fin 7 → Fin 7
-  | ⟨4, _⟩ => ⟨5, by decide⟩ | ⟨5, _⟩ => ⟨6, by decide⟩ | ⟨6, _⟩ => ⟨4, by decide⟩ | x => x
+def permB7 (x : Fin 7) : Fin 7 :=
+  ⟨#[0, 1, 2, 3, 5, 6, 4].getD x.val 0 % 7, Nat.mod_lt _ lt_0_7⟩
 section B7Proof
 variable {K : Type} [StarField K]
 def matB7 (a : K) : Fin 7 → Fin 7 → K := fun i j => if b7Flag i j then a else 1
 def qls7Bjorck (s7 a : K) : Fin 7 → Fin 7 → Vec K 7 :=
   phiHadamard s7 (matB7 a) (fun r j => StarRing.star (matB7 a (permB7 r) j))
 end B7Proof
-def p7Row : Nat → Nat
-  | 1 => 375560 | 2 => 382560 | 3 => 836328 | 4 => 825688 | 5 => 1446616 | 6 => 1226312 | _ => 0
-def p7Exp (i j : Fin 7) : Nat := (p7Row i.val / (8 ^ j.val)) % 8
-def permP7 : Fin 7 → Fin 7
-  | ⟨4, _⟩ => ⟨5, by decide⟩ | ⟨5, _⟩ => ⟨4, by decide⟩ | x => x
+def p7Exp (i j : Fin 7) : Nat :=
+  (#[0, 375560, 382560, 836328, 825688, 1446616, 1226312].getD i.val 0 / (8 ^ j.val)) % 8
+def permP7 (x : Fin 7) : Fin 7 :=
+  ⟨#[0, 1, 2, 3, 5, 4, 6].getD x.val 0 % 7, Nat.mod_lt _ lt_0_7⟩
 section P7Proof
 variable {K : Type} [StarField K]
 def matP7 (w : K) : Fin 7 → Fin 7 → K := fun i j => npowK w (p7Exp i j)
