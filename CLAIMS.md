@@ -18,10 +18,10 @@ and 3 adversarial sharpness/mutation-kill theorems ([`lean/AdversarialTests.lean
 1. **Chain Link 1 — QLS Cardinality Spectrum (`arXiv:2607.19969v2`, Table 6):**
    - `theorem_qls23_card_528`: Exact `QLS(23)` of cardinality `528` via `Φ(B_23, (1 2) B_23)` (`ℚ(√(-23))` non-vacuity witness).
    - `theorem_qls7_card_41` & `theorem_qls7_card_45`: Exact `QLS(7)` of cardinalities `41` (`B_7`, `ℚ(√(-7))`) and `45` (`P_7(1)`, `ℚ(√(-3))`).
-   - `theorem_d5_card_11` & `theorem_d5_card_20`: Exact cyclotomic-5 punctured crystal `D_5(11)` and multiplicative-order Hankel-circulant crystal `D_5(20)`.
-   - `theorem_qls7_real_o4_and_comp34`: Real `O(4)` crystal (`c ∈ {38, 40, 42}`) and `ℤ_4`-covariant `comp(3,4)` cubic crystal (`c ∈ {37, 39}`).
-   - `theorem_bridge_isQLS` (+ `bridgeQLS_card_additive`): General `(k + 1, k)` QLS Bridge Theorem for all `k ≥ 1`.
-   - `theorem_spectrum_all_101`: Exact arithmetic closure of all `19 + 13 + 68 + 1 = 101` remaining Table 6 cases (`Spec(QLS(v)) = [v, v²] \ {v + 1}` for all `v ≥ 6`).
+   - `theorem_d5_card_11` & `theorem_d5_card_20`: Proves `IsPuncturedArray (d5_11 z a b) ∧ IsQLS (diagExt (d5_11 z a b))` and `IsPuncturedArray (cyclicSchurPunctured (d5_20_P z) (d5_20_V I h))` over any `StarField K` satisfying the stated algebraic hypotheses (`NonVacuity.nonvacuity_d5_card_11` inhabits `D_5(11)` in `Q5baI`; specific cardinalities `11` and `20` and complex inhabitation of `D_5(20)` are verified in the paper and Tier 3 80-digit `mpmath` oracle).
+   - `theorem_qls7_real_o4_and_comp34`: Proves `IsONB (realO4_V ...)` and `IsQLS (comp34QLS7 ...)` conditional on their algebraic/basis hypotheses (the concrete cardinalities `c ∈ {38, 40, 42}` and `c ∈ {37, 39}` are established in the paper and Tier 3 exact oracles).
+   - `theorem_bridge_isQLS`: General `(k + 1, k)` QLS Bridge theorem proving `IsQLS (bridgeQLS A B C D)` for all `k ≥ 1` (cardinality additivity `bridgeQLS_card_additive` is proved separately in `QLDF/QuantumLatin.lean`, outside the 17 compared targets).
+   - `theorem_spectrum_all_101`: Pure finite `Nat`/list arithmetic covering lemma showing `19 + 13 + 68 + 1 = 101` Table 6 target values are covered by the bridge intervals and direct constructions (full `Spec(QLS(v)) = [v, v²] \ {v + 1}` closure combines this with the Lean-proved crystals/bridge and cited literature base squares from `arXiv:2607.19969v2` & `arXiv:2608.12607v1`).
 2. **Chain Link 2 — Parity-Free `MCISQLS(n)` Crystals & Genus-0 Rational Curve (`arXiv:2609.24653v1`):**
    - `theorem_mcisqls_7_family`: Infinite 1-parameter real algebraic curve `3a² + b² + c² = 1, (a - b)c = a(a + b)` giving `MCISQLS(7)` (`card = 28`).
    - `theorem_mcisqls_7_ratK`: Zero-hypothesis concrete pure-rational `MCISQLS(7)` over `ℚ = RatK` at `(2/7, 1/7, 6/7)`.
@@ -31,8 +31,8 @@ and 3 adversarial sharpness/mutation-kill theorems ([`lean/AdversarialTests.lean
    - `theorem_mcisqls_11_flat`: First-ever primitive prime `MCISQLS(11)` (`n ≡ 3 (mod 4)`) with flat pure-rational `±1/3` entries over `ℚ = RatK` (`card = 66`, zero square roots, matrix-symmetric and `ℤ_11`-involution-symmetric).
    - `theorem_mcisqls_multiplicative_closure`: Universal parity-free closure `MCISQLS(n) × MCISQLS(m) × MCQLS(m) → MCISQLS(n · m)`.
 3. **Chain Link 3 — Exact Abelian & Non-Abelian `MCOQLS` Frontiers (`arXiv:2609.29070v1`):**
-   - `theorem_mcoqls_obstructions_and_witnesses`: Infinite obstruction on ALL even cyclic groups `ℤ_{2k}` (`k ≥ 1`), kernel-checked Construction 3.2 UNSAT on `ℤ_3, ℤ_2 × ℤ_2, ℤ_5`, and kernel-checked exact SAT witnesses on `𝔽_9 = ℤ_3 × ℤ_3` and `ℤ_11`.
-   - `theorem_mcoqls_nonabelian_frontier`: Universal two-sided FPF-automorphism theorem (`aut_isOrthomorphism_iff_fpf`), complete kernel-checked Construction 3.2 obstructions on ALL 7 non-abelian groups of order `≤ 12` (`S_3, D_4, Q_8, D_5, A_4, D_6, Dic_3`) plus the Frobenius group `F_21 = ℤ_7 ⋊ ℤ_3`, AND the first-ever non-abelian Construction 3.2 witness on the Heisenberg group `Heis(𝔽_3)` of order `27` with full-rank graph `|⟨Γ(θ)⟩| = 729 = 27²`.
+   - `theorem_mcoqls_obstructions_and_witnesses`: Infinite obstruction `¬ IsConstruction32Pair` on ALL even cyclic groups `ℤ_{2k}` (`k ≥ 1`), kernel-checked Construction 3.2 UNSAT on `ℤ_3, ℤ_2 × ℤ_2, ℤ_5`, and kernel-checked exact SAT witnesses on `𝔽_9 = ℤ_3 × ℤ_3` and `ℤ_11` (linking `IsConstruction32Pair` to `MCOQLS(n)` cites Construction 3.2 of `arXiv:2609.29070v1`).
+   - `theorem_mcoqls_nonabelian_frontier`: Universal two-sided FPF-automorphism theorem (`aut_isOrthomorphism_iff_fpf`), complete kernel-checked `¬ IsConstruction32Pair` obstructions on ALL 7 non-abelian groups of order `≤ 12` (`S_3, D_4, Q_8, D_5, A_4, D_6, Dic_3`) plus the Frobenius group `F_21 = ℤ_7 ⋊ ℤ_3`, AND the non-abelian Construction 3.2 witness on the Heisenberg group `Heis(𝔽_3)` of order `27` with full-rank graph (`IsConstruction32Pair Heis3Group ...`).
 
 ## Tier 2 — SAT/DRAT Machine-Checkable Certificates (CaDiCaL 1.9.5 + Independent Safe Rust Verifier)
 

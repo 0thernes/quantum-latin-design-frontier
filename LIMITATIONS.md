@@ -14,14 +14,8 @@ every scope boundary, limitation, and remaining open question of this work:
    remains open (`theorem_d5_card_20` is 6-kernel verified over ANY `StarField K` containing the
    stated unimodular roots, and concrete `ℂ` inhabitation is verified to 80-digit `mpmath` precision
    with residual `< 10⁻⁵⁰`).
-3. **Bridge Spectrum Assembly (`theorem_spectrum_all_101`):**
-   The Lean proof suite verifies: (i) the general `(k+1, k)` bridge `theorem_bridge_isQLS`
-   and cardinality additivity `bridgeQLS_card_additive`, (ii) every new primitive crystal
-   (`B_23`, `B_7`, `P_7(1)`, `D_5(11)`, `D_5(20)`, `Real O(4)`, `comp(3,4)`, `QLS(4)`), and
-   (iii) the exact arithmetic closure of all 101 Table 6 cases. Linking every previously published
-   literature base cardinality (e.g., `Spec(QLS(5))` and `D_6` from `arXiv:2607.19969v2` and
-   `QLS(6)` `c = 29` from `arXiv:2608.12607v1`) as an explicit constructive `Vec K v` inside Lean is outside v1.0 scope
-   and explicitly cited from those upstream preprints.
+3. **Bridge Spectrum Assembly & Cardinality Boundaries (`theorem_spectrum_all_101`, `theorem_d5_*`, `theorem_qls7_real_o4_and_comp34`):**
+   Among the 17 compared Palomar targets: (i) `theorem_bridge_isQLS` verifies `IsQLS (bridgeQLS A B C D)` (cardinality additivity `bridgeQLS_card_additive` is proved separately in `QLDF/QuantumLatin.lean`); (ii) `theorem_qls23_card_528`, `theorem_qls7_card_41`, and `theorem_qls7_card_45` prove both `IsQLS` and exact `HasCardinality` over abstract `StarField K`, whereas `theorem_d5_card_11`, `theorem_d5_card_20`, and `theorem_qls7_real_o4_and_comp34` verify `IsPuncturedArray`/`IsONB`/`IsQLS` without asserting `HasCardinality` inside those compared Lean statements (their specific cardinalities `11`, `20`, `{37,38,39,40,42}` are verified in the paper and exact/mpmath oracles); and (iii) `theorem_spectrum_all_101` is a pure finite `Nat`/list arithmetic covering lemma over cited literature base cardinalities (`Spec(QLS(5))`, `D_6` from `arXiv:2607.19969v2`; `QLS(6)` `c = 29` from `arXiv:2608.12607v1`), which are cited rather than re-constructed inside Lean. Similarly, connecting `IsConstruction32Pair` to `MCOQLS(n)` cites Construction 3.2 of `arXiv:2609.29070v1`.
 4. **DRAT vs. Lean Kernel Boundary for `MCOQLS` Orders 7 and 8:**
    Obstructions for `ℤ_{2k}`, `ℤ_3`, `ℤ_2 × ℤ_2`, `ℤ_5` and witnesses for `𝔽_9`, `ℤ_11` are
    proved inside all 6 Lean kernels. Obstructions for `ℤ_7`, `ℤ_2 × ℤ_4`, and `ℤ_2³` are

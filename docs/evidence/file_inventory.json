@@ -1,7 +1,7 @@
 {
-  "file_count": 142,
-  "total_bytes": 3243106,
-  "total_lines": 69641,
+  "file_count": 150,
+  "total_bytes": 3344094,
+  "total_lines": 71008,
   "files": [
     {
       "path": ".editorconfig",
@@ -29,7 +29,7 @@
     },
     {
       "path": ".zenodo.json",
-      "bytes": 4276,
+      "bytes": 4559,
       "lines": 36,
       "binary": false
     },
@@ -53,7 +53,7 @@
     },
     {
       "path": "CLAIMS.md",
-      "bytes": 6873,
+      "bytes": 7786,
       "lines": 65,
       "binary": false
     },
@@ -101,14 +101,14 @@
     },
     {
       "path": "LIMITATIONS.md",
-      "bytes": 3592,
-      "lines": 45,
+      "bytes": 4103,
+      "lines": 39,
       "binary": false
     },
     {
       "path": "README.md",
-      "bytes": 13716,
-      "lines": 166,
+      "bytes": 15055,
+      "lines": 168,
       "binary": false
     },
     {
@@ -161,8 +161,8 @@
     },
     {
       "path": "formalization.yaml",
-      "bytes": 1911,
-      "lines": 44,
+      "bytes": 10605,
+      "lines": 200,
       "binary": false
     },
     {
@@ -173,8 +173,8 @@
     },
     {
       "path": "llms-full.txt",
-      "bytes": 33902,
-      "lines": 419,
+      "bytes": 35630,
+      "lines": 413,
       "binary": false
     },
     {
@@ -229,6 +229,12 @@
       "path": ".github/workflows/ci.yml",
       "bytes": 8140,
       "lines": 191,
+      "binary": false
+    },
+    {
+      "path": ".github/workflows/palomar-preflight.yml",
+      "bytes": 2033,
+      "lines": 53,
       "binary": false
     },
     {
@@ -371,13 +377,13 @@
     },
     {
       "path": "dist/Donahue_2026_quantum_latin_design_frontier.pdf",
-      "bytes": 347757,
+      "bytes": 348128,
       "lines": 0,
       "binary": true
     },
     {
       "path": "dist/arxiv_submission.tar.gz",
-      "bytes": 187618,
+      "bytes": 189229,
       "lines": 0,
       "binary": true
     },
@@ -401,7 +407,7 @@
     },
     {
       "path": "docs/STATEMENT_FIDELITY.md",
-      "bytes": 6552,
+      "bytes": 6856,
       "lines": 55,
       "binary": false
     },
@@ -461,7 +467,7 @@
     },
     {
       "path": "docs/evidence/citation_audit.json",
-      "bytes": 4741,
+      "bytes": 4780,
       "lines": 185,
       "binary": false
     },
@@ -485,7 +491,7 @@
     },
     {
       "path": "docs/evidence/timestamps/MANIFEST.sha256.alice.ots",
-      "bytes": 307,
+      "bytes": 272,
       "lines": 0,
       "binary": true
     },
@@ -545,7 +551,7 @@
     },
     {
       "path": "lean/Challenge.lean",
-      "bytes": 10859,
+      "bytes": 10742,
       "lines": 209,
       "binary": false
     },
@@ -557,8 +563,8 @@
     },
     {
       "path": "lean/PalomarChallenge.lean",
-      "bytes": 1801,
-      "lines": 42,
+      "bytes": 61418,
+      "lines": 923,
       "binary": false
     },
     {
@@ -593,8 +599,8 @@
     },
     {
       "path": "lean/formalization.yaml",
-      "bytes": 1911,
-      "lines": 44,
+      "bytes": 10605,
+      "lines": 200,
       "binary": false
     },
     {
@@ -617,38 +623,38 @@
     },
     {
       "path": "lean/QLDF/Algebra.lean",
-      "bytes": 19506,
-      "lines": 547,
+      "bytes": 23929,
+      "lines": 604,
       "binary": false
     },
     {
       "path": "lean/QLDF/MCISQLSCrystals.lean",
-      "bytes": 94204,
-      "lines": 1816,
+      "bytes": 88411,
+      "lines": 1780,
       "binary": false
     },
     {
       "path": "lean/QLDF/MCOQLS.lean",
-      "bytes": 92719,
-      "lines": 1664,
+      "bytes": 88334,
+      "lines": 1608,
       "binary": false
     },
     {
       "path": "lean/QLDF/QuantumLatin.lean",
-      "bytes": 55335,
-      "lines": 1088,
+      "bytes": 56394,
+      "lines": 1096,
       "binary": false
     },
     {
       "path": "lean/QLDF/SpectrumClosures.lean",
-      "bytes": 99189,
+      "bytes": 99098,
       "lines": 1603,
       "binary": false
     },
     {
       "path": "lean/QLDF/SpectrumHadamard.lean",
-      "bytes": 81896,
-      "lines": 1406,
+      "bytes": 80940,
+      "lines": 1401,
       "binary": false
     },
     {
@@ -731,8 +737,8 @@
     },
     {
       "path": "paper/main.tex",
-      "bytes": 40767,
-      "lines": 657,
+      "bytes": 41155,
+      "lines": 658,
       "binary": false
     },
     {
@@ -764,6 +770,48 @@
       "bytes": 31037,
       "lines": 0,
       "binary": true
+    },
+    {
+      "path": "provenance/history/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/MANIFEST.sha256",
+      "bytes": 12483,
+      "lines": 138,
+      "binary": false
+    },
+    {
+      "path": "provenance/history/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/README.md",
+      "bytes": 736,
+      "lines": 5,
+      "binary": false
+    },
+    {
+      "path": "provenance/history/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/docs/evidence/timestamps/MANIFEST.sha256.alice.ots",
+      "bytes": 272,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "provenance/history/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/docs/evidence/timestamps/MANIFEST.sha256.bob.ots",
+      "bytes": 305,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "provenance/history/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/docs/evidence/timestamps/MANIFEST.sha256.tsq",
+      "bytes": 59,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "provenance/history/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/docs/evidence/timestamps/MANIFEST.sha256.tsr",
+      "bytes": 5996,
+      "lines": 0,
+      "binary": true
+    },
+    {
+      "path": "provenance/history/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/docs/evidence/timestamps/MANIFEST.sha256.tsr.txt",
+      "bytes": 507,
+      "lines": 19,
+      "binary": false
     },
     {
       "path": "python/qldf/__init__.py",

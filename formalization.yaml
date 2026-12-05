@@ -9,25 +9,34 @@ project:
     Zero-Mathlib Lean 4.35.0 formalization (17 Palomar Comparator headline theorems,
     8 constructive algebraic-field NonVacuity witnesses including the 4-step quadratic
     StarField tower Q5baI for D_5(11) and RatK = Q, and 3 AdversarialTests refutations
-    = 28 audited declarations strictly within [propext, Classical.choice, Quot.sound],
-    verified across 6 independent proof kernels) addressing three linked 2026 open
-    frontiers in Quantum Combinatorial Design Theory: (1) QLS cardinality spectrum
-    bridge and arithmetic assembly for all 101 remaining open Table 6 values across
-    v in {7, 9, 11, 23} (arXiv:2607.19969v2; building on arXiv:2608.12607v1), proving
-    Bjorck B_23 (c=528) and B_7 (c=41), Petrescu P_7(1) (c=45), punctured arrays
-    D_5(11) and D_5(20), real O(4) and Z_4-covariant comp(3,4) crystals, the general
-    (k+1, k) QLS Bridge theorem, and arithmetic spectrum closure; (2) breaking the
-    n == 2 (mod 4) parity barrier for MCISQLS(n) (arXiv:2609.24653v1) across every
-    congruence class mod 4 with exact crystals at n=7 (infinite 1-parameter genus-0
-    rational curve and concrete Q = RatK witness), n=8 ((1/6)Z[i,sqrt(5),sqrt(6)]),
-    n=9 ((1/6)Z[sqrt(5)] on Z_3 x Z_3), flat pure-rational +-1/3 n=11 over Q, and
-    universal parity-free multiplicative closure MCISQLS(n) x MCISQLS(m) x MCQLS(m) ->
-    MCISQLS(n*m); and (3) exact abelian and non-abelian obstruction horizons and
-    threshold witnesses for MCOQLS Construction 3.2 (arXiv:2609.29070v1): universal
-    even-cyclic Z_{2k} UNSAT, Lean-checked UNSAT on Z_3, Z_2 x Z_2, Z_5, all 7
-    non-abelian groups of order <= 12 (S_3, D_4, Q_8, D_5, A_4, D_6, Dic_3) plus
-    F_21, universal two-sided FPF-automorphism equivalence, and exact SAT witnesses
-    on F_9 = Z_3 x Z_3, Z_11, and non-abelian Heis(F_3) of order 27.
+    = 28 audited declarations strictly within [propext, Classical.choice, Quot.sound])
+    supporting three linked 2026 frontiers in Quantum Combinatorial Design Theory:
+    (1) QLS cardinality constructions and arithmetic assembly addressing the 101 open
+    Table 6 values across v in {7, 9, 11, 23} (arXiv:2607.19969v2; building on
+    arXiv:2608.12607v1), proving IsQLS and HasCardinality for Bjorck B_23 (c=528),
+    Bjorck B_7 (c=41), and Petrescu P_7(1) (c=45) over any StarField satisfying the
+    stated root equations, IsPuncturedArray + IsQLS(diagExt) for D_5(11) and
+    IsPuncturedArray for D_5(20) (their specific cardinalities 11 and 20 and D_5(20)
+    complex inhabitation are established outside the compared Lean declarations in the
+    paper and 80-digit mpmath oracle), IsONB / IsQLS for the real O(4) and Z_4-covariant
+    comp(3,4) constructions (cardinalities {37,38,39,40,42} remain paper/oracle results),
+    the general (k+1, k) QLS Bridge IsQLS theorem (cardinality additivity is proved
+    separately in QLDF/QuantumLatin.lean), and the finite Nat arithmetic covering lemma
+    theorem_spectrum_all_101 over cited literature base squares;
+    (2) parity-free MCISQLS(n) constructions across all congruence classes mod 4
+    (arXiv:2609.24653v1), proving IsMCISQLS at n=7 (1-parameter algebraic curve,
+    genus-0 rational parameterization, and concrete RatK = Q witness), n=8
+    ((1/6)Z[i,sqrt(5),sqrt(6)]), n=9 ((1/6)Z[sqrt(5)] on Z_3 x Z_3), flat pure-rational
+    +-1/3 n=11 over RatK = Q, and universal multiplicative closure
+    MCISQLS(n) x MCISQLS(m) x MCQLS(m) -> MCISQLS(n*m); and
+    (3) exact abelian and non-abelian obstructions and witnesses for IsConstruction32Pair
+    (arXiv:2609.29070v1 Construction 3.2): universal even-cyclic Z_{2k} nonexistence,
+    Lean-checked nonexistence on Z_3, Z_2 x Z_2, Z_5, all 7 non-abelian groups of
+    order <= 12 (S_3, D_4, Q_8, D_5, A_4, D_6, Dic_3) plus F_21, universal two-sided
+    FPF-automorphism equivalence, and exact Construction 3.2 witnesses on F_9 = Z_3 x Z_3,
+    Z_11, and non-abelian Heis(F_3) of order 27 (linking IsConstruction32Pair to MCOQLS(n)
+    cites arXiv:2609.29070v1; Z_7, Z_2 x Z_4, and Z_2^3 obstructions are certified by
+    CaDiCaL DRAT proofs checked in Safe Rust outside Lean).
   authors:
     - name: "Alexander Stephen Donahue"
       github: "0thernes"
@@ -52,11 +61,49 @@ classification:
 sources:
   - title: "Closing the Quantum Latin Square Cardinality Spectrum and Breaking Parity Obstructions for MCISQLS and MCOQLS"
     authors:
-      - "Alexander Stephen Donahue"
+      - name: "Alexander Stephen Donahue"
+        github: "0thernes"
+        orcid: "0009-0006-8168-9648"
     id: "https://github.com/0thernes/quantum-latin-design-frontier"
-    type: "original-proof"
+    type: "preprint"
     relationship: "other"
-    note: "Original independent research preprint (v1.1.0; Independent Researcher, Spokane, WA, USA) presenting and formalizing the QLS bridge/crystals, parity-free MCISQLS crystals and genus-0 curve, and abelian/non-abelian MCOQLS Construction 3.2 frontiers."
+    author_endorsement: "participated"
+    note: >-
+      Author's independent research preprint (v1.1.0, paper/main.tex) accompanying this
+      formalization. Original results formalized here are the QLS bridge/crystal theorems
+      (building on classical Hadamard matrices B_7, B_23, P_7(1)), parity-free MCISQLS
+      crystals and genus-0 rational curve (n=7, 8, 9, 11 and multiplicative closure), and
+      the abelian/non-abelian MCOQLS Construction 3.2 obstructions and witnesses.
+  - title: "Quantum Latin squares and unitary error bases"
+    authors:
+      - "Benjamin Musto"
+      - "Jamie Vicary"
+    id: "https://doi.org/10.26421/QIC16.15-16-4"
+    type: "paper"
+    relationship: "adapts"
+    note: "Foundational definition of Quantum Latin Squares (IsQLS) adapted here over abstract StarField K."
+  - title: "Functions of Modulus 1 on Z_n Whose Fourier Transforms Have Constant Modulus, and 'Cyclic n-Roots'"
+    authors:
+      - "Göran Björck"
+    id: "https://doi.org/10.1007/978-94-009-0665-5_10"
+    type: "paper"
+    relationship: "adapts"
+    note: "Circulant complex Hadamard matrices B_7 and B_23 adapted in theorem_qls7_card_41 and theorem_qls23_card_528."
+  - title: "Existence of continuous families of complex Hadamard matrices of certain prime dimensions and related results"
+    authors:
+      - "Mihai Petrescu"
+    id: "https://openalex.org/W2409041780"
+    type: "thesis"
+    relationship: "adapts"
+    note: "Complex Hadamard matrix P_7(1) adapted in theorem_qls7_card_45."
+  - title: "A Concise Guide to Complex Hadamard Matrices"
+    authors:
+      - "Wojciech Tadej"
+      - "Karol Życzkowski"
+    id: "https://doi.org/10.1007/s11080-006-8220-2"
+    type: "paper"
+    relationship: "background"
+    note: "Standard catalogue and conventions for complex Hadamard matrices B_7, P_7(1), and B_23."
   - title: "On the possible cardinalities of quantum Latin squares"
     authors:
       - "Yuyuan Zhang"
@@ -64,8 +111,8 @@ sources:
       - "Haitao Cao"
     id: "https://arxiv.org/abs/2607.19969v2"
     type: "paper"
-    relationship: "other"
-    note: "Poses the 101 remaining open QLS cardinality values (v = 7, 9, 11, 23; Table 6) addressed via Lean-proved primitive crystals, general (k+1, k) QLS bridge, and arithmetic assembly over cited base squares."
+    relationship: "background"
+    note: "Poses the 101 open Table 6 QLS cardinality values (v = 7, 9, 11, 23) and provides cited literature base squares used alongside Lean-proved crystals and the (k+1, k) bridge."
   - title: "A Quantum Latin Square of Order Six with Cardinality 29"
     authors:
       - "Aishwarya P. Das"
@@ -80,8 +127,8 @@ sources:
       - "Haitao Cao"
     id: "https://arxiv.org/abs/2609.24653v1"
     type: "paper"
-    relationship: "other"
-    note: "Poses open MCISQLS(n) problems outside n == 2 (mod 4), resolved across all mod-4 classes via n = 7, 8, 9, flat rational +-1/3 n = 11, and universal multiplicative closure."
+    relationship: "background"
+    note: "Defines MCISQLS(n) and poses open orders outside n == 2 (mod 4), addressed via n = 7, 8, 9, flat rational +-1/3 n = 11, and universal multiplicative closure."
   - title: "Orthogonal Quantum Latin Squares with Maximal Cardinality from Full-Rank Factorizations"
     authors:
       - "Mingzhen Lv"
@@ -89,25 +136,35 @@ sources:
       - "Haitao Cao"
     id: "https://arxiv.org/abs/2609.29070v1"
     type: "paper"
-    relationship: "other"
-    note: "Poses Construction 3.2 for MCOQLS; resolved via exact obstructions (Z_{2k}, small abelian groups, all 7 non-abelian groups of order <= 12 + F_21) and threshold witnesses (F_9, Z_11, non-abelian Heis(F_3))."
+    relationship: "background"
+    note: "Defines Construction 3.2 (IsConstruction32Pair) for MCOQLS; addressed via exact obstructions (Z_{2k}, small abelian groups, all 7 non-abelian groups of order <= 12 + F_21) and threshold witnesses (F_9, Z_11, non-abelian Heis(F_3))."
 
 status:
   scope: >-
-    Zero-Mathlib Lean 4.35.0 proofs of all 17 Palomar Comparator headline theorems
-    (28 audited declarations) checked across 6 independent proof kernels (lean,
-    leanchecker-paranoid, lean4lean, nanoda_bin, con-leche, con-ron). Explicit
-    verification boundaries and open items preserved from LIMITATIONS.md: (1) for
-    the 101 Table 6 cardinality values, Lean verifies the general (k+1, k) bridge,
-    new primitive crystals, and exact arithmetic assembly, while previously published
-    literature base squares (Spec(QLS(5)), D_6 from arXiv:2607.19969v2; QLS(6) c=29
-    from arXiv:2608.12607v1) are cited rather than re-constructed inside Lean;
-    (2) D_5(11) has a constructive Lean StarField tower witness Q5baI in NonVacuity.lean,
-    while concrete Lean StarField inhabitation of D_5(20) remains open (verified to
-    80-digit precision in mpmath, residual < 1e-50); (3) MCOQLS Construction 3.2
-    obstructions for Z_7, Z_2 x Z_4, and Z_2^3 are certified by CaDiCaL 1.9.5 DRAT
-    proofs checked in Safe Rust rather than replayed in Lean; (4) primitive prime
-    MCISQLS(p) for p >= 13 and non-abelian MCOQLS groups of order 14..26 remain open.
+    Zero-Mathlib Lean 4.35.0 proofs of all 17 Palomar Comparator headline theorems plus
+    8 NonVacuity witnesses and 3 AdversarialTests refutations (28 audited declarations
+    strictly within [propext, Classical.choice, Quot.sound]). Explicit formalization
+    boundaries preserved from LIMITATIONS.md and docs/STATEMENT_FIDELITY.md: (1)
+    theorem_spectrum_all_101 is a pure finite Nat/list arithmetic covering lemma, while
+    theorem_bridge_isQLS proves IsQLS (bridgeQLS A B C D) (cardinality additivity
+    bridgeQLS_card_additive is proved separately in QLDF/QuantumLatin.lean) and
+    previously published literature base squares (Spec(QLS(5)), D_6 from
+    arXiv:2607.19969v2; QLS(6) c=29 from arXiv:2608.12607v1) are cited rather than
+    re-constructed inside Lean; (2) theorem_d5_card_11 proves IsPuncturedArray and
+    IsQLS(diagExt) (with constructive StarField witness Q5baI in NonVacuity.lean) and
+    theorem_d5_card_20 proves IsPuncturedArray conditional on the stated StarField
+    hypotheses, while their specific cardinalities 11 and 20 and complex inhabitation
+    of D_5(20) are verified outside the compared Lean declarations in the paper and
+    80-digit mpmath oracle; (3) theorem_qls7_real_o4_and_comp34 proves IsONB and IsQLS
+    conditional on its hypotheses without proving HasCardinality for {37,38,39,40,42}
+    in the compared statement; (4) parametric StarField theorems (qls23, qls7, mcisqls7
+    family/curve, mcisqls8, mcisqls9) are proved over abstract StarField K with
+    algebraic witnesses in NonVacuity.lean (only mcisqls_7_ratK and mcisqls_11_flat
+    are concrete zero-hypothesis RatK proofs inside the 17 compared targets); (5)
+    linking IsConstruction32Pair to MCOQLS(n) cites arXiv:2609.29070v1, and obstructions
+    for Z_7, Z_2 x Z_4, and Z_2^3 are certified by CaDiCaL 1.9.5 DRAT proofs checked in
+    Safe Rust rather than replayed in Lean; (6) primitive prime MCISQLS(p) for p >= 13
+    and non-abelian MCOQLS groups of order 14..26 remain open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -127,15 +184,17 @@ automation:
         - "Gemini (Antigravity)"
       framework: "Antigravity"
       notes: >-
-        Assisted with zero-Mathlib Lean 4.35.0 proof engineering, polyglot exact
-        verifiers (NASM, C11/CBMC, C++20, Zig, Safe Rust DRAT checker, Python),
-        and AMS-LaTeX manuscript drafting under human direction.
+        Assisted with zero-Mathlib Lean 4.35.0 proof engineering, polyglot exact and
+        numerical cross-checks (NASM, C11/CBMC, C++20, Zig, Safe Rust DRAT checker,
+        Python), and AMS-LaTeX manuscript drafting under human direction.
 
 review:
   status: "self-assessed"
   notes: >-
-    Independent preprint (v1.1.0); not externally peer-reviewed. All 17 Palomar
-    Comparator targets and 28 audited declarations pass all 6 independent Lean 4.35.0
-    kernels plus a live negative tamper test, 9/9 Safe Rust DRAT checks (22,903
-    RUP/RAT steps), CBMC bounded model checking, ASan/UBSan, and multi-language
-    differential oracles.
+    Independent preprint (v1.1.0); not externally peer-reviewed. All 28 audited
+    declarations in VerifyAxioms.lean depend strictly on [propext, Classical.choice,
+    Quot.sound]. Repository CI (.github/workflows/ci.yml) runs lake build --wfail,
+    leanchecker --fresh, lake comparator --config comparator.json --paranoid, a live
+    negative tamper test, 9/9 Safe Rust DRAT checks (22,903 RUP/RAT steps), CBMC,
+    ASan/UBSan, and multi-language differential checks; those repository CI checks are
+    separate from any official Palomar Registry verification record.

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Repository Hardening Index & Table of Contents (`docs/HARDENING_INDEX.md`)
 
-Complete audited inventory of all **142 tracked repository artifacts** (**69,641 source lines**, **3,243,106 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
+Complete audited inventory of all **150 tracked repository artifacts** (**71,008 source lines**, **3,344,094 bytes** excluding git-ignored build caches `.venv/`, `lean/.lake/`, `native/bin/`, `native/rust/target/`, `native/zig/.zig-cache/`, `paper/build/`) examined across all three hardening cycles (see [`docs/HARDENING_LOG.md`](HARDENING_LOG.md)).
 
 ## Table of Contents by Verification Surface
 
@@ -22,11 +22,11 @@ Complete audited inventory of all **142 tracked repository artifacts** (**69,641
 | `.env.example` | text | 12 | 466 |
 | `.gitattributes` | text | 10 | 178 |
 | `.gitignore` | text | 47 | 657 |
-| `.zenodo.json` | text | 36 | 4276 |
+| `.zenodo.json` | text | 36 | 4559 |
 | `AGENTS.md` | text | 39 | 3857 |
 | `CHANGELOG.md` | text | 27 | 4443 |
 | `CITATION.cff` | text | 26 | 1089 |
-| `CLAIMS.md` | text | 65 | 6873 |
+| `CLAIMS.md` | text | 65 | 7786 |
 | `CLAUDE.md` | text | 1 | 11 |
 | `CODE_OF_CONDUCT.md` | text | 21 | 987 |
 | `CONTRIBUTING.md` | text | 26 | 1371 |
@@ -34,8 +34,8 @@ Complete audited inventory of all **142 tracked repository artifacts** (**69,641
 | `GEMINI.md` | text | 1 | 13 |
 | `LICENSE` | text | 201 | 11350 |
 | `LICENSE-PAPER` | text | 22 | 1102 |
-| `LIMITATIONS.md` | text | 45 | 3592 |
-| `README.md` | text | 166 | 13716 |
+| `LIMITATIONS.md` | text | 39 | 4103 |
+| `README.md` | text | 168 | 15055 |
 | `REPLICATION.md` | text | 89 | 4016 |
 | `ROADMAP.md` | text | 23 | 3189 |
 | `SECURITY.md` | text | 26 | 1328 |
@@ -44,9 +44,9 @@ Complete audited inventory of all **142 tracked repository artifacts** (**69,641
 | `UPGRADING.md` | text | 22 | 1996 |
 | `VERSION` | text | 1 | 6 |
 | `a.out.exe.tmp.o` | binary | — | 557488 |
-| `formalization.yaml` | text | 44 | 1911 |
+| `formalization.yaml` | text | 200 | 10605 |
 | `justfile` | text | 55 | 2503 |
-| `llms-full.txt` | text | 419 | 33902 |
+| `llms-full.txt` | text | 413 | 35630 |
 | `llms.txt` | text | 17 | 1075 |
 | `pyproject.toml` | text | 44 | 961 |
 | `repo-standard.schema.json` | text | 245 | 5417 |
@@ -56,6 +56,7 @@ Complete audited inventory of all **142 tracked repository artifacts** (**69,641
 | `.github/ISSUE_TEMPLATE/bug_report.md` | text | 19 | 335 |
 | `.github/ISSUE_TEMPLATE/math_finding.md` | text | 23 | 606 |
 | `.github/workflows/ci.yml` | text | 191 | 8140 |
+| `.github/workflows/palomar-preflight.yml` | text | 53 | 2033 |
 | `.github/workflows/release.yml` | text | 52 | 1751 |
 | `blueprint/index.html` | text | 308 | 17128 |
 | `certificates/mcoqls_c32_z2x2x2.cnf` | text | 6274 | 89506 |
@@ -79,12 +80,12 @@ Complete audited inventory of all **142 tracked repository artifacts** (**69,641
 | `certificates/summary.json` | text | 92 | 1782 |
 | `data/MANIFEST.sha256` | text | 20 | 1953 |
 | `data/witnesses.json` | text | 212 | 3289 |
-| `dist/Donahue_2026_quantum_latin_design_frontier.pdf` | binary | — | 347757 |
-| `dist/arxiv_submission.tar.gz` | binary | — | 187618 |
+| `dist/Donahue_2026_quantum_latin_design_frontier.pdf` | binary | — | 348128 |
+| `dist/arxiv_submission.tar.gz` | binary | — | 189229 |
 | `docs/AI.md` | text | 42 | 3515 |
 | `docs/HARDENING_LOG.md` | text | 183 | 21770 |
 | `docs/MEGA_ATLAS_CROSSWALK.md` | text | 24 | 2250 |
-| `docs/STATEMENT_FIDELITY.md` | text | 55 | 6552 |
+| `docs/STATEMENT_FIDELITY.md` | text | 55 | 6856 |
 | `docs/architecture.md` | text | 62 | 4800 |
 | `docs/configuration.md` | text | 33 | 2538 |
 | `docs/faq.md` | text | 34 | 2736 |
@@ -94,11 +95,11 @@ Complete audited inventory of all **142 tracked repository artifacts** (**69,641
 | `docs/threat-model.md` | text | 25 | 3050 |
 | `docs/adr/0001-zero-mathlib-starfield.md` | text | 37 | 2069 |
 | `docs/adr/0002-genus0-rational-manifold.md` | text | 31 | 1608 |
-| `docs/evidence/citation_audit.json` | text | 185 | 4741 |
+| `docs/evidence/citation_audit.json` | text | 185 | 4780 |
 | `docs/evidence/comparator_6kernel.txt` | text | 49 | 4446 |
 | `docs/evidence/rust_drat_verification.txt` | text | 16 | 1021 |
 | `docs/evidence/verify_axioms.txt` | text | 28 | 2683 |
-| `docs/evidence/timestamps/MANIFEST.sha256.alice.ots` | binary | — | 307 |
+| `docs/evidence/timestamps/MANIFEST.sha256.alice.ots` | binary | — | 272 |
 | `docs/evidence/timestamps/MANIFEST.sha256.bob.ots` | binary | — | 340 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsq` | binary | — | 59 |
 | `docs/evidence/timestamps/MANIFEST.sha256.tsr` | binary | — | 5995 |
@@ -108,24 +109,24 @@ Complete audited inventory of all **142 tracked repository artifacts** (**69,641
 | `eshkol/mcisqls7_manifold.esk` | text | 95 | 3140 |
 | `examples/quick_verify_mcisqls7.py` | text | 40 | 1517 |
 | `lean/AdversarialTests.lean` | text | 221 | 12376 |
-| `lean/Challenge.lean` | text | 209 | 10859 |
+| `lean/Challenge.lean` | text | 209 | 10742 |
 | `lean/NonVacuity.lean` | text | 1396 | 79008 |
-| `lean/PalomarChallenge.lean` | text | 42 | 1801 |
+| `lean/PalomarChallenge.lean` | text | 923 | 61418 |
 | `lean/PalomarSolution.lean` | text | 40 | 2057 |
 | `lean/QLDF.lean` | text | 10 | 287 |
 | `lean/Solution.lean` | text | 89 | 3446 |
 | `lean/VerifyAxioms.lean` | text | 46 | 1966 |
 | `lean/comparator.json` | text | 29 | 927 |
-| `lean/formalization.yaml` | text | 44 | 1911 |
+| `lean/formalization.yaml` | text | 200 | 10605 |
 | `lean/lake-manifest.json` | text | 6 | 136 |
 | `lean/lakefile.toml` | text | 31 | 539 |
 | `lean/lean-toolchain` | text | 1 | 25 |
-| `lean/QLDF/Algebra.lean` | text | 547 | 19506 |
-| `lean/QLDF/MCISQLSCrystals.lean` | text | 1816 | 94204 |
-| `lean/QLDF/MCOQLS.lean` | text | 1664 | 92719 |
-| `lean/QLDF/QuantumLatin.lean` | text | 1088 | 55335 |
-| `lean/QLDF/SpectrumClosures.lean` | text | 1603 | 99189 |
-| `lean/QLDF/SpectrumHadamard.lean` | text | 1406 | 81896 |
+| `lean/QLDF/Algebra.lean` | text | 604 | 23929 |
+| `lean/QLDF/MCISQLSCrystals.lean` | text | 1780 | 88411 |
+| `lean/QLDF/MCOQLS.lean` | text | 1608 | 88334 |
+| `lean/QLDF/QuantumLatin.lean` | text | 1096 | 56394 |
+| `lean/QLDF/SpectrumClosures.lean` | text | 1603 | 99098 |
+| `lean/QLDF/SpectrumHadamard.lean` | text | 1401 | 80940 |
 | `native/asm/qldf_dot.asm` | text | 133 | 3937 |
 | `native/c/cbmc_harness.c` | text | 101 | 4162 |
 | `native/c/fuzz_qldf_dot.c` | text | 79 | 2719 |
@@ -139,12 +140,19 @@ Complete audited inventory of all **142 tracked repository artifacts** (**69,641
 | `native/rust/src/main.rs` | text | 539 | 18828 |
 | `native/zig/build.zig` | text | 27 | 936 |
 | `native/zig/src/main.zig` | text | 307 | 10060 |
-| `paper/main.tex` | text | 657 | 40767 |
+| `paper/main.tex` | text | 658 | 41155 |
 | `paper/references.bib` | text | 182 | 6079 |
 | `paper/figures/fig1_spectrum_roadmap.pdf` | binary | — | 45828 |
 | `paper/figures/fig2_mcisqls7_manifold_qgtl.pdf` | binary | — | 73713 |
 | `paper/figures/fig3_crystal_atlas.pdf` | binary | — | 36307 |
 | `paper/figures/fig4_mcoqls_obstructions.pdf` | binary | — | 31037 |
+| `provenance/history/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/MANIFEST.sha256` | text | 138 | 12483 |
+| `provenance/history/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/README.md` | text | 5 | 736 |
+| `provenance/history/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/docs/evidence/timestamps/MANIFEST.sha256.alice.ots` | binary | — | 272 |
+| `provenance/history/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/docs/evidence/timestamps/MANIFEST.sha256.bob.ots` | binary | — | 305 |
+| `provenance/history/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/docs/evidence/timestamps/MANIFEST.sha256.tsq` | binary | — | 59 |
+| `provenance/history/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/docs/evidence/timestamps/MANIFEST.sha256.tsr` | binary | — | 5996 |
+| `provenance/history/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/docs/evidence/timestamps/MANIFEST.sha256.tsr.txt` | text | 19 | 507 |
 | `python/qldf/__init__.py` | text | 5 | 185 |
 | `python/qldf/oracle.py` | text | 606 | 26026 |
 | `scripts/audit_repo_consistency.py` | text | 205 | 7137 |

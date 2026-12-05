@@ -775,15 +775,9 @@ theorem c32_unsat_z5 :
 
 /-! ### Kernel-Checked Exact SAT Witnesses (`𝔽_9 = ℤ_3 × ℤ_3` and `ℤ_11`) -/
 
-def thetaF9 : Fin 9 → Fin 9
-  | ⟨0, _⟩ => ⟨0, lt_0_9⟩ | ⟨1, _⟩ => ⟨3, by decide⟩ | ⟨2, _⟩ => ⟨6, by decide⟩
-  | ⟨3, _⟩ => ⟨2, by decide⟩ | ⟨4, _⟩ => ⟨7, by decide⟩ | ⟨5, _⟩ => ⟨4, by decide⟩
-  | ⟨6, _⟩ => ⟨1, by decide⟩ | ⟨7, _⟩ => ⟨8, by decide⟩ | ⟨8, _⟩ => ⟨5, by decide⟩
+def thetaF9 (x : Fin 9) : Fin 9 := ⟨(23643760176 / (16 ^ x.val)) % 16 % 9, Nat.mod_lt _ lt_0_9⟩
 
-def etaF9 : Fin 9 → Fin 9
-  | ⟨0, _⟩ => ⟨0, lt_0_9⟩ | ⟨1, _⟩ => ⟨2, by decide⟩ | ⟨2, _⟩ => ⟨1, by decide⟩
-  | ⟨3, _⟩ => ⟨6, by decide⟩ | ⟨4, _⟩ => ⟨8, by decide⟩ | ⟨5, _⟩ => ⟨7, by decide⟩
-  | ⟨6, _⟩ => ⟨3, by decide⟩ | ⟨7, _⟩ => ⟨5, by decide⟩ | ⟨8, _⟩ => ⟨4, by decide⟩
+def etaF9 (x : Fin 9) : Fin 9 := ⟨(18580267296 / (16 ^ x.val)) % 16 % 9, Nat.mod_lt _ lt_0_9⟩
 
 def repeatAdd {n : Nat} (G : FinGroup n) (g : Fin n) : Nat → Fin n
   | 0 => G.zero
@@ -850,11 +844,7 @@ theorem c32_sat_z3xz3 : IsConstruction32Pair Z3xZ3 (by decide) thetaF9 etaF9 := 
     exact hHadd _ _ (hHadd _ _ (hmul _ he1 _) (hmul _ he2 _)) (hHadd _ _ (hmul _ he3 _) (hmul _ he4 _))
   rw [htrue] at hp_out; exact absurd hp_out (by decide)
 
-def thetaZ11 : Fin 11 → Fin 11
-  | ⟨0, _⟩ => ⟨0, by decide⟩  | ⟨1, _⟩ => ⟨2, by decide⟩  | ⟨2, _⟩ => ⟨1, by decide⟩
-  | ⟨3, _⟩ => ⟨6, by decide⟩  | ⟨4, _⟩ => ⟨8, by decide⟩  | ⟨5, _⟩ => ⟨10, by decide⟩
-  | ⟨6, _⟩ => ⟨3, by decide⟩  | ⟨7, _⟩ => ⟨9, by decide⟩  | ⟨8, _⟩ => ⟨4, by decide⟩
-  | ⟨9, _⟩ => ⟨7, by decide⟩  | ⟨10, _⟩ => ⟨5, by decide⟩
+def thetaZ11 (x : Fin 11) : Fin 11 := ⟨(5998251630880 / (16 ^ x.val)) % 16 % 11, Nat.mod_lt _ lt_0_11⟩
 
 def etaZ11 : Fin 11 → Fin 11 := fun x => ⟨(7 * x.val) % 11, Nat.mod_lt _ (by decide)⟩
 
@@ -1052,26 +1042,11 @@ theorem two_gen_no_c32 {n : Nat} (G : FinGroup n) (hn : 0 < n) (h2 : IsTwoSidedG
 
 /-- The remaining non-abelian groups of order `≤ 12` (`Q_8, A_4, Dic_3`) plus `F_21`. -/
 
-def q8Mul : Fin 8 → Fin 8 → Fin 8
-  | ⟨0, _⟩, y => y
-  | ⟨1, _⟩, ⟨0, _⟩ => ⟨1, by decide⟩ | ⟨1, _⟩, ⟨1, _⟩ => ⟨0, by decide⟩ | ⟨1, _⟩, ⟨2, _⟩ => ⟨3, by decide⟩ | ⟨1, _⟩, ⟨3, _⟩ => ⟨2, by decide⟩
-  | ⟨1, _⟩, ⟨4, _⟩ => ⟨5, by decide⟩ | ⟨1, _⟩, ⟨5, _⟩ => ⟨4, by decide⟩ | ⟨1, _⟩, ⟨6, _⟩ => ⟨7, by decide⟩ | ⟨1, _⟩, ⟨7, _⟩ => ⟨6, by decide⟩
-  | ⟨2, _⟩, ⟨0, _⟩ => ⟨2, by decide⟩ | ⟨2, _⟩, ⟨1, _⟩ => ⟨3, by decide⟩ | ⟨2, _⟩, ⟨2, _⟩ => ⟨1, by decide⟩ | ⟨2, _⟩, ⟨3, _⟩ => ⟨0, by decide⟩
-  | ⟨2, _⟩, ⟨4, _⟩ => ⟨6, by decide⟩ | ⟨2, _⟩, ⟨5, _⟩ => ⟨7, by decide⟩ | ⟨2, _⟩, ⟨6, _⟩ => ⟨5, by decide⟩ | ⟨2, _⟩, ⟨7, _⟩ => ⟨4, by decide⟩
-  | ⟨3, _⟩, ⟨0, _⟩ => ⟨3, by decide⟩ | ⟨3, _⟩, ⟨1, _⟩ => ⟨2, by decide⟩ | ⟨3, _⟩, ⟨2, _⟩ => ⟨0, by decide⟩ | ⟨3, _⟩, ⟨3, _⟩ => ⟨1, by decide⟩
-  | ⟨3, _⟩, ⟨4, _⟩ => ⟨7, by decide⟩ | ⟨3, _⟩, ⟨5, _⟩ => ⟨6, by decide⟩ | ⟨3, _⟩, ⟨6, _⟩ => ⟨4, by decide⟩ | ⟨3, _⟩, ⟨7, _⟩ => ⟨5, by decide⟩
-  | ⟨4, _⟩, ⟨0, _⟩ => ⟨4, by decide⟩ | ⟨4, _⟩, ⟨1, _⟩ => ⟨5, by decide⟩ | ⟨4, _⟩, ⟨2, _⟩ => ⟨7, by decide⟩ | ⟨4, _⟩, ⟨3, _⟩ => ⟨6, by decide⟩
-  | ⟨4, _⟩, ⟨4, _⟩ => ⟨1, by decide⟩ | ⟨4, _⟩, ⟨5, _⟩ => ⟨0, by decide⟩ | ⟨4, _⟩, ⟨6, _⟩ => ⟨2, by decide⟩ | ⟨4, _⟩, ⟨7, _⟩ => ⟨3, by decide⟩
-  | ⟨5, _⟩, ⟨0, _⟩ => ⟨5, by decide⟩ | ⟨5, _⟩, ⟨1, _⟩ => ⟨4, by decide⟩ | ⟨5, _⟩, ⟨2, _⟩ => ⟨6, by decide⟩ | ⟨5, _⟩, ⟨3, _⟩ => ⟨7, by decide⟩
-  | ⟨5, _⟩, ⟨4, _⟩ => ⟨0, by decide⟩ | ⟨5, _⟩, ⟨5, _⟩ => ⟨1, by decide⟩ | ⟨5, _⟩, ⟨6, _⟩ => ⟨3, by decide⟩ | ⟨5, _⟩, ⟨7, _⟩ => ⟨2, by decide⟩
-  | ⟨6, _⟩, ⟨0, _⟩ => ⟨6, by decide⟩ | ⟨6, _⟩, ⟨1, _⟩ => ⟨7, by decide⟩ | ⟨6, _⟩, ⟨2, _⟩ => ⟨4, by decide⟩ | ⟨6, _⟩, ⟨3, _⟩ => ⟨5, by decide⟩
-  | ⟨6, _⟩, ⟨4, _⟩ => ⟨3, by decide⟩ | ⟨6, _⟩, ⟨5, _⟩ => ⟨2, by decide⟩ | ⟨6, _⟩, ⟨6, _⟩ => ⟨1, by decide⟩ | ⟨6, _⟩, ⟨7, _⟩ => ⟨0, by decide⟩
-  | ⟨7, _⟩, ⟨0, _⟩ => ⟨7, by decide⟩ | ⟨7, _⟩, ⟨1, _⟩ => ⟨6, by decide⟩ | ⟨7, _⟩, ⟨2, _⟩ => ⟨5, by decide⟩ | ⟨7, _⟩, ⟨3, _⟩ => ⟨4, by decide⟩
-  | ⟨7, _⟩, ⟨4, _⟩ => ⟨2, by decide⟩ | ⟨7, _⟩, ⟨5, _⟩ => ⟨3, by decide⟩ | ⟨7, _⟩, ⟨6, _⟩ => ⟨0, by decide⟩ | ⟨7, _⟩, ⟨7, _⟩ => ⟨1, by decide⟩
+def q8Row : Nat → Nat
+  | 0 => 16434824 | 1 => 14570689 | 2 => 9953370 | 3 => 11760147 | 4 => 6823404 | 5 => 5017509 | 6 => 342846 | 7 => 2206071 | _ => 0
+def q8Mul (x y : Fin 8) : Fin 8 := ⟨(q8Row x.val / (8 ^ y.val)) % 8, Nat.mod_lt _ lt_0_8⟩
 
-def q8Inv : Fin 8 → Fin 8
-  | ⟨0, _⟩ => ⟨0, by decide⟩ | ⟨1, _⟩ => ⟨1, by decide⟩ | ⟨2, _⟩ => ⟨3, by decide⟩ | ⟨3, _⟩ => ⟨2, by decide⟩
-  | ⟨4, _⟩ => ⟨5, by decide⟩ | ⟨5, _⟩ => ⟨4, by decide⟩ | ⟨6, _⟩ => ⟨7, by decide⟩ | ⟨7, _⟩ => ⟨6, by decide⟩
+def q8Inv (x : Fin 8) : Fin 8 := ⟨(14570696 / (8 ^ x.val)) % 8, Nat.mod_lt _ lt_0_8⟩
 
 def Q8Group : FinGroup 8 where
   add := q8Mul
@@ -1371,18 +1346,7 @@ def etaHeis3 : Fin 27 → Fin 27 := fun a =>
     heis3_pack_lt27 (Nat.mod_lt _ lt_0_3) (Nat.div_lt_of_lt_mul (Nat.mul_comm 3 9 ▸ a.isLt)) (Nat.mod_lt _ lt_0_3)⟩
 
 /-- Exact orthogonal orthomorphism partner `θ` of `etaHeis3` on `Heis(𝔽_3)` with full-rank graph `|⟨Γ(θ)⟩| = 729`. -/
-def thetaHeis3 (x : Fin 27) : Fin 27 :=
-  match x.val with
-  | 0  => ⟨0, by decide⟩  | 1  => ⟨3, by decide⟩  | 2  => ⟨6, by decide⟩
-  | 3  => ⟨2, by decide⟩  | 4  => ⟨5, by decide⟩  | 5  => ⟨8, by decide⟩
-  | 6  => ⟨1, by decide⟩  | 7  => ⟨18, by decide⟩ | 8  => ⟨15, by decide⟩
-  | 9  => ⟨19, by decide⟩ | 10 => ⟨25, by decide⟩ | 11 => ⟨22, by decide⟩
-  | 12 => ⟨7, by decide⟩  | 13 => ⟨26, by decide⟩ | 14 => ⟨20, by decide⟩
-  | 15 => ⟨21, by decide⟩ | 16 => ⟨24, by decide⟩ | 17 => ⟨14, by decide⟩
-  | 18 => ⟨4, by decide⟩  | 19 => ⟨10, by decide⟩ | 20 => ⟨17, by decide⟩
-  | 21 => ⟨23, by decide⟩ | 22 => ⟨13, by decide⟩ | 23 => ⟨11, by decide⟩
-  | 24 => ⟨12, by decide⟩ | 25 => ⟨16, by decide⟩ | 26 => ⟨9, by decide⟩
-  | _  => ⟨0, by decide⟩
+def thetaHeis3 (x : Fin 27) : Fin 27 := ⟨(12947155430975987880613768961437310457952 / (32 ^ x.val)) % 32 % 27, Nat.mod_lt _ lt_0_27⟩
 
 def dpHeis3 : FinGroup (27 * 27) := DirectProd Heis3Group (by decide)
 

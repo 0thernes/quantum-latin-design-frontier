@@ -24,11 +24,11 @@ design literature (`arXiv:2607.19969v2`, `arXiv:2608.12607v1`, `arXiv:2609.24653
 | 1 | `theorem_qls23_card_528` | Universal over `StarField K` with `s23, a` (`6a²+11a+6=0`) | `NonVacuity.nonvacuity_qls23_card_528` over `ℚ(√(-23))` |
 | 2 | `theorem_qls7_card_41` | Universal over `StarField K` with `s7, a` (`2a²+3a+2=0`) | `NonVacuity.nonvacuity_qls7_card_41` over `ℚ(√(-7))` |
 | 3 | `theorem_qls7_card_45` | Universal over `StarField K` with `s7, w` (`w²-w+1=0`) | `NonVacuity.nonvacuity_qls7_card_45` over `ℚ(√(-3))` |
-| 4 | `theorem_d5_card_11` | Universal over `StarField K` with `ζ_5, a, b` (`2a²+b²=1`, `a²=b²(ζ_5+ζ_5^4)`) | `NonVacuity.nonvacuity_d5_card_11` over `Q5baI = ℚ(√5, b, a, i)` + SymPy/80-digit mpmath |
-| 5 | `theorem_d5_card_20` | Universal over `StarField K` with `I, ζ_5`, unimodular `h, hd` | `ℂ` specialization + 80-digit mpmath (`err < 10⁻⁵⁰`) |
-| 6 | `theorem_qls7_real_o4_and_comp34` | Universal over `StarField K` (`Real O(4)` & `ℤ_4 comp(3,4)`) | `ℝ ⊂ ℂ` & `ℚ(i) ⊂ ℂ` |
-| 7 | `theorem_bridge_isQLS` | Universal `(k+1, k)` QLS Bridge for ALL `k ≥ 1` | Instantiated via `QLS(4), QLS(3), D_4` (`nonvacuity_qls4_c16`) |
-| 8 | `theorem_spectrum_all_101` | Exact arithmetic closure of all 101 Table 6 open cases (`19+13+68+1=101`) | Pure `Nat` arithmetic (zero hypotheses) |
+| 4 | `theorem_d5_card_11` | `IsPuncturedArray (d5_11 z a b) ∧ IsQLS (diagExt ...)` over `StarField K` (cardinality `11` verified in paper/oracles) | `NonVacuity.nonvacuity_d5_card_11` over `Q5baI = ℚ(√5, b, a, i)` + SymPy/80-digit mpmath |
+| 5 | `theorem_d5_card_20` | `IsPuncturedArray (cyclicSchurPunctured ...)` over `StarField K` with `I, ζ_5, h, hd` (cardinality `20` & `ℂ` inhabitation in paper/mpmath) | `ℂ` specialization + 80-digit mpmath (`err < 10⁻⁵⁰`) |
+| 6 | `theorem_qls7_real_o4_and_comp34` | `IsONB (realO4_V ...)` and `IsQLS (comp34QLS7 ...)` over `StarField K` (specific cardinalities `{37,38,39,40,42}` in paper/oracles) | `ℝ ⊂ ℂ` & `ℚ(i) ⊂ ℂ` |
+| 7 | `theorem_bridge_isQLS` | `IsQLS (bridgeQLS A B C D)` for ALL `k ≥ 1` (`bridgeQLS_card_additive` proved separately in `QLDF/QuantumLatin.lean`) | Instantiated via `QLS(4), QLS(3), D_4` (`nonvacuity_qls4_c16`) |
+| 8 | `theorem_spectrum_all_101` | Pure finite `Nat`/list arithmetic covering lemma (`19+13+68+1=101`; base squares cited from `2607.19969v2` & `2608.12607v1`) | Pure `Nat` arithmetic (zero hypotheses) |
 | 9 | `theorem_mcisqls_7_family` | Infinite real curve `3a²+b²+c²=1, (a-b)c=a(a+b)` | `nonvacuity_mcisqls_7_ratK` over `ℚ = RatK` |
 | 10 | `theorem_mcisqls_7_ratK` | Concrete zero-hypothesis `MCISQLS(7)` over `ℚ = RatK` | Zero hypotheses (self-inhabiting!) |
 | 11 | `theorem_mcisqls_7_genus0_curve` | Exact genus-0 rational curve `(t(t-1), t-1, t(t+1))/(2t²-t+1)` over ANY `StarField K` | Instantiated at every `t ∈ ℚ \ {0, ±1}` (tested across 120 Hypothesis cases + `t = 2..23`) |

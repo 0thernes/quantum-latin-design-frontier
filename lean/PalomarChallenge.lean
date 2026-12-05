@@ -337,9 +337,11 @@ variable {K : Type} [StarField K]
 inductive M7Sym where
   | z | pa | na | pb | nb | pc | nc
 deriving DecidableEq
-def m7Code : Fin 7 → Fin 7 → M7Sym
-  | ⟨1, _⟩, ⟨2, _⟩ => .pa | ⟨1, _⟩, ⟨3, _⟩ => .nb | ⟨1, _⟩, ⟨4, _⟩ => .na | ⟨1, _⟩, ⟨5, _⟩ => .pc | ⟨1, _⟩, ⟨6, _⟩ => .pa | ⟨2, _⟩, ⟨1, _⟩ => .pa | ⟨2, _⟩, ⟨3, _⟩ => .nc | ⟨2, _⟩, ⟨4, _⟩ => .na | ⟨2, _⟩, ⟨5, _⟩ => .na | ⟨2, _⟩, ⟨6, _⟩ => .pb | ⟨3, _⟩, ⟨1, _⟩ => .nb | ⟨3, _⟩, ⟨2, _⟩ => .pc | ⟨3, _⟩, ⟨4, _⟩ => .pa | ⟨3, _⟩, ⟨5, _⟩ => .na | ⟨3, _⟩, ⟨6, _⟩ => .pa
-  | ⟨4, _⟩, ⟨1, _⟩ => .pa | ⟨4, _⟩, ⟨2, _⟩ => .na | ⟨4, _⟩, ⟨3, _⟩ => .pa | ⟨4, _⟩, ⟨5, _⟩ => .nb | ⟨4, _⟩, ⟨6, _⟩ => .pc | ⟨5, _⟩, ⟨1, _⟩ => .nc | ⟨5, _⟩, ⟨2, _⟩ => .na | ⟨5, _⟩, ⟨3, _⟩ => .na | ⟨5, _⟩, ⟨4, _⟩ => .pb | ⟨5, _⟩, ⟨6, _⟩ => .pa | ⟨6, _⟩, ⟨1, _⟩ => .pa | ⟨6, _⟩, ⟨2, _⟩ => .nb | ⟨6, _⟩, ⟨3, _⟩ => .na | ⟨6, _⟩, ⟨4, _⟩ => .pc | ⟨6, _⟩, ⟨5, _⟩ => .pa | _, _ => .z
+def m7Row : Nat → Nat
+  | 1 => 436288 | 2 => 863240 | 3 => 332128 | 4 => 1442440 | 5 => 275632 | 6 => 54536 | _ => 0
+def m7Decode : Nat → M7Sym
+  | 1 => .pa | 2 => .na | 3 => .pb | 4 => .nb | 5 => .pc | 6 => .nc | _ => .z
+def m7Code (i j : Fin 7) : M7Sym := m7Decode ((m7Row i.val / (8 ^ j.val)) % 8)
 def evalM7Code (a b c : K) : M7Sym → K
   | .z  => 0 | .pa => a | .na => -a | .pb => b | .nb => -b | .pc => c | .nc => -c
 def matM7 (a b c : K) : Fin 7 → Fin 7 → K :=
@@ -366,10 +368,12 @@ def r8P5mI : Ring8 := ⟨0, -1, 1, 0, 0, 0, 0, 0⟩
 def r8S6 : Ring8 := ⟨0, 0, 0, 0, 1, 0, 0, 0⟩
 def r8NegS6 : Ring8 := ⟨0, 0, 0, 0, -1, 0, 0, 0⟩
 def r8NegIS6 : Ring8 := ⟨0, 0, 0, 0, 0, -1, 0, 0⟩
-def m8Table : Fin 8 → Fin 8 → Ring8
-  | ⟨1, _⟩, ⟨2, _⟩ => r8NegI   | ⟨1, _⟩, ⟨3, _⟩ => r8M1pI5 | ⟨1, _⟩, ⟨4, _⟩ => r8M5pI | ⟨1, _⟩, ⟨5, _⟩ => r8P1pI5  | ⟨1, _⟩, ⟨6, _⟩ => r8NegI  | ⟨1, _⟩, ⟨7, _⟩ => r8Const 4 | ⟨2, _⟩, ⟨1, _⟩ => r8Const 1| ⟨2, _⟩, ⟨3, _⟩ => r8Const 4| ⟨2, _⟩, ⟨4, _⟩ => r8M5pI | ⟨2, _⟩, ⟨5, _⟩ => r8Const 1| ⟨2, _⟩, ⟨6, _⟩ => r8P5mI  | ⟨2, _⟩, ⟨7, _⟩ => r8M1pI5 | ⟨3, _⟩, ⟨1, _⟩ => r8M1pI5  | ⟨3, _⟩, ⟨2, _⟩ => r8I     | ⟨3, _⟩, ⟨4, _⟩ => r8P5mI
-  | ⟨3, _⟩, ⟨5, _⟩ => r8Const 4| ⟨3, _⟩, ⟨6, _⟩ => r8I     | ⟨3, _⟩, ⟨7, _⟩ => r8P1pI5 | ⟨4, _⟩, ⟨1, _⟩ => r8S6     | ⟨4, _⟩, ⟨2, _⟩ => r8NegIS6| ⟨4, _⟩, ⟨3, _⟩ => r8NegS6 | ⟨4, _⟩, ⟨5, _⟩ => r8S6     | ⟨4, _⟩, ⟨6, _⟩ => r8NegIS6| ⟨4, _⟩, ⟨7, _⟩ => r8NegS6 | ⟨5, _⟩, ⟨1, _⟩ => r8P5mI   | ⟨5, _⟩, ⟨2, _⟩ => r8Const 4| ⟨5, _⟩, ⟨3, _⟩ => r8I | ⟨5, _⟩, ⟨4, _⟩ => r8P1pI5  | ⟨5, _⟩, ⟨6, _⟩ => r8M1pI5 | ⟨5, _⟩, ⟨7, _⟩ => r8I
-  | ⟨6, _⟩, ⟨1, _⟩ => r8Const 4| ⟨6, _⟩, ⟨2, _⟩ => r8M5pI  | ⟨6, _⟩, ⟨3, _⟩ => r8Const 1 | ⟨6, _⟩, ⟨4, _⟩ => r8P5mI   | ⟨6, _⟩, ⟨5, _⟩ => r8M1pI5 | ⟨6, _⟩, ⟨7, _⟩ => r8Const 1 | ⟨7, _⟩, ⟨1, _⟩ => r8NegI   | ⟨7, _⟩, ⟨2, _⟩ => r8M1pI5 | ⟨7, _⟩, ⟨3, _⟩ => r8M5pI | ⟨7, _⟩, ⟨4, _⟩ => r8P1pI5  | ⟨7, _⟩, ⟨5, _⟩ => r8NegI  | ⟨7, _⟩, ⟨6, _⟩ => r8Const 4 | _, _ => r8Zero
+def m8Row : Nat → Nat
+  | 1 => 610751488 | 2 => 1477910544 | 3 => 1663566672 | 4 => 2878385040 | 5 => 889598592 | 6 => 274208544 | 7 => 38171968 | _ => 0
+def m8Decode : Nat → Ring8
+  | 1 => r8Const 1 | 2 => r8Const 4 | 3 => r8I | 4 => r8NegI | 5 => r8M1pI5 | 6 => r8P1pI5
+  | 7 => r8M5pI | 8 => r8P5mI | 9 => r8S6 | 10 => r8NegS6 | 11 => r8NegIS6 | _ => r8Zero
+def m8Table (a b : Fin 8) : Ring8 := m8Decode ((m8Row a.val / (16 ^ b.val)) % 16)
 def evalR8 {K : Type} [StarRing K] (I s5 s6 : K) (x : Ring8) : K :=
   (ofIntK x.c1 + ofIntK x.ci * I) +
   (ofIntK x.c5 + ofIntK x.ci5 * I) * s5 +
@@ -387,11 +391,11 @@ def r5B  : Ring5 := ⟨1, 1⟩
 def r5nB : Ring5 := ⟨-1, -1⟩
 def r5C  : Ring5 := ⟨-1, 1⟩
 def r5nC : Ring5 := ⟨1, -1⟩
-def m9Table : Fin 9 → Fin 9 → Ring5
-  | ⟨1, _⟩, ⟨2, _⟩ => r5A  | ⟨1, _⟩, ⟨3, _⟩ => r5nB | ⟨1, _⟩, ⟨4, _⟩ => r5nA | ⟨1, _⟩, ⟨5, _⟩ => r5C  | ⟨1, _⟩, ⟨6, _⟩ => r5nA | ⟨1, _⟩, ⟨7, _⟩ => r5nB | ⟨1, _⟩, ⟨8, _⟩ => r5C | ⟨2, _⟩, ⟨1, _⟩ => r5A  | ⟨2, _⟩, ⟨3, _⟩ => r5nA | ⟨2, _⟩, ⟨4, _⟩ => r5C  | ⟨2, _⟩, ⟨5, _⟩ => r5nB | ⟨2, _⟩, ⟨6, _⟩ => r5nB | ⟨2, _⟩, ⟨7, _⟩ => r5C  | ⟨2, _⟩, ⟨8, _⟩ => r5nA
-  | ⟨3, _⟩, ⟨1, _⟩ => r5A  | ⟨3, _⟩, ⟨2, _⟩ => r5nC | ⟨3, _⟩, ⟨4, _⟩ => r5nC | ⟨3, _⟩, ⟨5, _⟩ => r5A  | ⟨3, _⟩, ⟨6, _⟩ => r5nA | ⟨3, _⟩, ⟨7, _⟩ => r5B  | ⟨3, _⟩, ⟨8, _⟩ => r5B | ⟨4, _⟩, ⟨1, _⟩ => r5B  | ⟨4, _⟩, ⟨2, _⟩ => r5A  | ⟨4, _⟩, ⟨3, _⟩ => r5B  | ⟨4, _⟩, ⟨5, _⟩ => r5A  | ⟨4, _⟩, ⟨6, _⟩ => r5nC | ⟨4, _⟩, ⟨7, _⟩ => r5nC | ⟨4, _⟩, ⟨8, _⟩ => r5nA
-  | ⟨5, _⟩, ⟨1, _⟩ => r5B  | ⟨5, _⟩, ⟨2, _⟩ => r5nC | ⟨5, _⟩, ⟨3, _⟩ => r5nC | ⟨5, _⟩, ⟨4, _⟩ => r5B  | ⟨5, _⟩, ⟨6, _⟩ => r5A  | ⟨5, _⟩, ⟨7, _⟩ => r5nA | ⟨5, _⟩, ⟨8, _⟩ => r5A | ⟨6, _⟩, ⟨1, _⟩ => r5nC | ⟨6, _⟩, ⟨2, _⟩ => r5A  | ⟨6, _⟩, ⟨3, _⟩ => r5nA | ⟨6, _⟩, ⟨4, _⟩ => r5B  | ⟨6, _⟩, ⟨5, _⟩ => r5B  | ⟨6, _⟩, ⟨7, _⟩ => r5A  | ⟨6, _⟩, ⟨8, _⟩ => r5nC
-  | ⟨7, _⟩, ⟨1, _⟩ => r5nC | ⟨7, _⟩, ⟨2, _⟩ => r5B  | ⟨7, _⟩, ⟨3, _⟩ => r5A  | ⟨7, _⟩, ⟨4, _⟩ => r5A  | ⟨7, _⟩, ⟨5, _⟩ => r5nA | ⟨7, _⟩, ⟨6, _⟩ => r5nC | ⟨7, _⟩, ⟨8, _⟩ => r5B | ⟨8, _⟩, ⟨1, _⟩ => r5A  | ⟨8, _⟩, ⟨2, _⟩ => r5B  | ⟨8, _⟩, ⟨3, _⟩ => r5nC | ⟨8, _⟩, ⟨4, _⟩ => r5nA | ⟨8, _⟩, ⟨5, _⟩ => r5nC | ⟨8, _⟩, ⟨6, _⟩ => r5B  | ⟨8, _⟩, ⟨7, _⟩ => r5A | _, _ => r5Zero
+def m9Row : Nat → Nat
+  | 1 => 92973120 | 2 => 45241352 | 3 => 57205128 | 4 => 47744600 | 5 => 21249432 | 6 => 102872176 | 7 => 51974896 | 8 => 3091656 | _ => 0
+def m9Decode : Nat → Ring5
+  | 1 => r5A | 2 => r5nA | 3 => r5B | 4 => r5nB | 5 => r5C | 6 => r5nC | _ => r5Zero
+def m9Table (a b : Fin 9) : Ring5 := m9Decode ((m9Row a.val / (8 ^ b.val)) % 8)
 def evalR5 {K : Type} [StarRing K] (s5 : K) (x : Ring5) : K :=
   ofIntK x.c1 + ofIntK x.c5 * s5
 def matM9 {K : Type} [StarField K] (s5 : K) : Fin 9 → Fin 9 → K :=
@@ -399,12 +403,10 @@ def matM9 {K : Type} [StarField K] (s5 : K) : Fin 9 → Fin 9 → K :=
 inductive M11Sym where
   | z | p | n
 deriving DecidableEq
-def m11Code : Fin 11 → Fin 11 → M11Sym
-  | ⟨1, _⟩, ⟨2, _⟩ => .p | ⟨1, _⟩, ⟨3, _⟩ => .p | ⟨1, _⟩, ⟨4, _⟩ => .p | ⟨1, _⟩, ⟨5, _⟩ => .n | ⟨1, _⟩, ⟨6, _⟩ => .p | ⟨1, _⟩, ⟨7, _⟩ => .p | ⟨1, _⟩, ⟨8, _⟩ => .n | ⟨1, _⟩, ⟨9, _⟩ => .n | ⟨1, _⟩, ⟨10, _⟩ => .p | ⟨2, _⟩, ⟨1, _⟩ => .p | ⟨2, _⟩, ⟨3, _⟩ => .n | ⟨2, _⟩, ⟨4, _⟩ => .p | ⟨2, _⟩, ⟨5, _⟩ => .p | ⟨2, _⟩, ⟨6, _⟩ => .n | ⟨2, _⟩, ⟨7, _⟩ => .p | ⟨2, _⟩, ⟨8, _⟩ => .n | ⟨2, _⟩, ⟨9, _⟩ => .p | ⟨2, _⟩, ⟨10, _⟩ => .p
-  | ⟨3, _⟩, ⟨1, _⟩ => .p | ⟨3, _⟩, ⟨2, _⟩ => .n | ⟨3, _⟩, ⟨4, _⟩ => .n | ⟨3, _⟩, ⟨5, _⟩ => .n | ⟨3, _⟩, ⟨6, _⟩ => .p | ⟨3, _⟩, ⟨7, _⟩ => .p | ⟨3, _⟩, ⟨8, _⟩ => .p | ⟨3, _⟩, ⟨9, _⟩ => .p | ⟨3, _⟩, ⟨10, _⟩ => .p | ⟨4, _⟩, ⟨1, _⟩ => .p | ⟨4, _⟩, ⟨2, _⟩ => .p | ⟨4, _⟩, ⟨3, _⟩ => .n | ⟨4, _⟩, ⟨5, _⟩ => .p | ⟨4, _⟩, ⟨6, _⟩ => .p | ⟨4, _⟩, ⟨7, _⟩ => .p | ⟨4, _⟩, ⟨8, _⟩ => .p | ⟨4, _⟩, ⟨9, _⟩ => .n | ⟨4, _⟩, ⟨10, _⟩ => .n
-  | ⟨5, _⟩, ⟨1, _⟩ => .n | ⟨5, _⟩, ⟨2, _⟩ => .p | ⟨5, _⟩, ⟨3, _⟩ => .n | ⟨5, _⟩, ⟨4, _⟩ => .p | ⟨5, _⟩, ⟨6, _⟩ => .p | ⟨5, _⟩, ⟨7, _⟩ => .n | ⟨5, _⟩, ⟨8, _⟩ => .p | ⟨5, _⟩, ⟨9, _⟩ => .p | ⟨5, _⟩, ⟨10, _⟩ => .p | ⟨6, _⟩, ⟨1, _⟩ => .p | ⟨6, _⟩, ⟨2, _⟩ => .n | ⟨6, _⟩, ⟨3, _⟩ => .p | ⟨6, _⟩, ⟨4, _⟩ => .p | ⟨6, _⟩, ⟨5, _⟩ => .p | ⟨6, _⟩, ⟨7, _⟩ => .n | ⟨6, _⟩, ⟨8, _⟩ => .p | ⟨6, _⟩, ⟨9, _⟩ => .n | ⟨6, _⟩, ⟨10, _⟩ => .p
-  | ⟨7, _⟩, ⟨1, _⟩ => .p | ⟨7, _⟩, ⟨2, _⟩ => .p | ⟨7, _⟩, ⟨3, _⟩ => .p | ⟨7, _⟩, ⟨4, _⟩ => .p | ⟨7, _⟩, ⟨5, _⟩ => .n | ⟨7, _⟩, ⟨6, _⟩ => .n | ⟨7, _⟩, ⟨8, _⟩ => .p | ⟨7, _⟩, ⟨9, _⟩ => .p | ⟨7, _⟩, ⟨10, _⟩ => .n | ⟨8, _⟩, ⟨1, _⟩ => .n | ⟨8, _⟩, ⟨2, _⟩ => .n | ⟨8, _⟩, ⟨3, _⟩ => .p | ⟨8, _⟩, ⟨4, _⟩ => .p | ⟨8, _⟩, ⟨5, _⟩ => .p | ⟨8, _⟩, ⟨6, _⟩ => .p | ⟨8, _⟩, ⟨7, _⟩ => .p | ⟨8, _⟩, ⟨9, _⟩ => .p | ⟨8, _⟩, ⟨10, _⟩ => .n
-  | ⟨9, _⟩, ⟨1, _⟩ => .n | ⟨9, _⟩, ⟨2, _⟩ => .p | ⟨9, _⟩, ⟨3, _⟩ => .p | ⟨9, _⟩, ⟨4, _⟩ => .n | ⟨9, _⟩, ⟨5, _⟩ => .p | ⟨9, _⟩, ⟨6, _⟩ => .n | ⟨9, _⟩, ⟨7, _⟩ => .p | ⟨9, _⟩, ⟨8, _⟩ => .p | ⟨9, _⟩, ⟨10, _⟩ => .p | ⟨10, _⟩, ⟨1, _⟩ => .p | ⟨10, _⟩, ⟨2, _⟩ => .p | ⟨10, _⟩, ⟨3, _⟩ => .p | ⟨10, _⟩, ⟨4, _⟩ => .n | ⟨10, _⟩, ⟨5, _⟩ => .p | ⟨10, _⟩, ⟨6, _⟩ => .p | ⟨10, _⟩, ⟨7, _⟩ => .n | ⟨10, _⟩, ⟨8, _⟩ => .n | ⟨10, _⟩, ⟨9, _⟩ => .p | _, _ => .z
+def m11Row : Nat → Nat
+  | 1 => 1726800 | 2 => 1467780 | 3 => 1399332 | 4 => 2708628 | 5 => 1413528 | 6 => 1672548 | 7 => 2435412 | 8 => 2381160 | 9 => 1140312 | 10 => 431700 | _ => 0
+def m11Decode : Nat → M11Sym | 1 => .p | 2 => .n | _ => .z
+def m11Code (a b : Fin 11) : M11Sym := m11Decode ((m11Row a.val / (4 ^ b.val)) % 4)
 def m11ToInt : M11Sym → Int
   | .z => 0 | .p => 1 | .n => -1
 def matM11 {K : Type} [StarField K] : Fin 11 → Fin 11 → K :=
@@ -604,23 +606,16 @@ def S3Group : FinGroup 6 := DihedralG 3 lt_0_3
 def D4Group : FinGroup 8 := DihedralG 4 lt_0_4
 def D5Group : FinGroup 10 := DihedralG 5 lt_0_5
 def D6Group : FinGroup 12 := DihedralG 6 lt_0_6
-def thetaF9 : Fin 9 → Fin 9
-  | ⟨0, _⟩ => ⟨0, lt_0_9⟩ | ⟨1, _⟩ => ⟨3, by decide⟩ | ⟨2, _⟩ => ⟨6, by decide⟩ | ⟨3, _⟩ => ⟨2, by decide⟩ | ⟨4, _⟩ => ⟨7, by decide⟩ | ⟨5, _⟩ => ⟨4, by decide⟩ | ⟨6, _⟩ => ⟨1, by decide⟩ | ⟨7, _⟩ => ⟨8, by decide⟩ | ⟨8, _⟩ => ⟨5, by decide⟩
-def etaF9 : Fin 9 → Fin 9
-  | ⟨0, _⟩ => ⟨0, lt_0_9⟩ | ⟨1, _⟩ => ⟨2, by decide⟩ | ⟨2, _⟩ => ⟨1, by decide⟩ | ⟨3, _⟩ => ⟨6, by decide⟩ | ⟨4, _⟩ => ⟨8, by decide⟩ | ⟨5, _⟩ => ⟨7, by decide⟩ | ⟨6, _⟩ => ⟨3, by decide⟩ | ⟨7, _⟩ => ⟨5, by decide⟩ | ⟨8, _⟩ => ⟨4, by decide⟩
-def thetaZ11 : Fin 11 → Fin 11
-  | ⟨0, _⟩ => ⟨0, by decide⟩  | ⟨1, _⟩ => ⟨2, by decide⟩  | ⟨2, _⟩ => ⟨1, by decide⟩ | ⟨3, _⟩ => ⟨6, by decide⟩  | ⟨4, _⟩ => ⟨8, by decide⟩  | ⟨5, _⟩ => ⟨10, by decide⟩ | ⟨6, _⟩ => ⟨3, by decide⟩  | ⟨7, _⟩ => ⟨9, by decide⟩  | ⟨8, _⟩ => ⟨4, by decide⟩ | ⟨9, _⟩ => ⟨7, by decide⟩  | ⟨10, _⟩ => ⟨5, by decide⟩
+def thetaF9 (x : Fin 9) : Fin 9 := ⟨(23643760176 / (16 ^ x.val)) % 16 % 9, Nat.mod_lt _ lt_0_9⟩
+def etaF9 (x : Fin 9) : Fin 9 := ⟨(18580267296 / (16 ^ x.val)) % 16 % 9, Nat.mod_lt _ lt_0_9⟩
+def thetaZ11 (x : Fin 11) : Fin 11 := ⟨(5998251630880 / (16 ^ x.val)) % 16 % 11, Nat.mod_lt _ lt_0_11⟩
 def etaZ11 : Fin 11 → Fin 11 := fun x => ⟨(7 * x.val) % 11, Nat.mod_lt _ (by decide)⟩
 def IsTwoSidedGroup {n : Nat} (G : FinGroup n) : Prop :=
   (∀ a, G.add a G.zero = a) ∧ (∀ a, G.add (G.neg a) a = G.zero)
-def q8Mul : Fin 8 → Fin 8 → Fin 8
-  | ⟨0, _⟩, y => y | ⟨1, _⟩, ⟨0, _⟩ => ⟨1, by decide⟩ | ⟨1, _⟩, ⟨1, _⟩ => ⟨0, by decide⟩ | ⟨1, _⟩, ⟨2, _⟩ => ⟨3, by decide⟩ | ⟨1, _⟩, ⟨3, _⟩ => ⟨2, by decide⟩ | ⟨1, _⟩, ⟨4, _⟩ => ⟨5, by decide⟩ | ⟨1, _⟩, ⟨5, _⟩ => ⟨4, by decide⟩ | ⟨1, _⟩, ⟨6, _⟩ => ⟨7, by decide⟩ | ⟨1, _⟩, ⟨7, _⟩ => ⟨6, by decide⟩ | ⟨2, _⟩, ⟨0, _⟩ => ⟨2, by decide⟩ | ⟨2, _⟩, ⟨1, _⟩ => ⟨3, by decide⟩ | ⟨2, _⟩, ⟨2, _⟩ => ⟨1, by decide⟩ | ⟨2, _⟩, ⟨3, _⟩ => ⟨0, by decide⟩
-  | ⟨2, _⟩, ⟨4, _⟩ => ⟨6, by decide⟩ | ⟨2, _⟩, ⟨5, _⟩ => ⟨7, by decide⟩ | ⟨2, _⟩, ⟨6, _⟩ => ⟨5, by decide⟩ | ⟨2, _⟩, ⟨7, _⟩ => ⟨4, by decide⟩ | ⟨3, _⟩, ⟨0, _⟩ => ⟨3, by decide⟩ | ⟨3, _⟩, ⟨1, _⟩ => ⟨2, by decide⟩ | ⟨3, _⟩, ⟨2, _⟩ => ⟨0, by decide⟩ | ⟨3, _⟩, ⟨3, _⟩ => ⟨1, by decide⟩ | ⟨3, _⟩, ⟨4, _⟩ => ⟨7, by decide⟩ | ⟨3, _⟩, ⟨5, _⟩ => ⟨6, by decide⟩ | ⟨3, _⟩, ⟨6, _⟩ => ⟨4, by decide⟩ | ⟨3, _⟩, ⟨7, _⟩ => ⟨5, by decide⟩
-  | ⟨4, _⟩, ⟨0, _⟩ => ⟨4, by decide⟩ | ⟨4, _⟩, ⟨1, _⟩ => ⟨5, by decide⟩ | ⟨4, _⟩, ⟨2, _⟩ => ⟨7, by decide⟩ | ⟨4, _⟩, ⟨3, _⟩ => ⟨6, by decide⟩ | ⟨4, _⟩, ⟨4, _⟩ => ⟨1, by decide⟩ | ⟨4, _⟩, ⟨5, _⟩ => ⟨0, by decide⟩ | ⟨4, _⟩, ⟨6, _⟩ => ⟨2, by decide⟩ | ⟨4, _⟩, ⟨7, _⟩ => ⟨3, by decide⟩ | ⟨5, _⟩, ⟨0, _⟩ => ⟨5, by decide⟩ | ⟨5, _⟩, ⟨1, _⟩ => ⟨4, by decide⟩ | ⟨5, _⟩, ⟨2, _⟩ => ⟨6, by decide⟩ | ⟨5, _⟩, ⟨3, _⟩ => ⟨7, by decide⟩
-  | ⟨5, _⟩, ⟨4, _⟩ => ⟨0, by decide⟩ | ⟨5, _⟩, ⟨5, _⟩ => ⟨1, by decide⟩ | ⟨5, _⟩, ⟨6, _⟩ => ⟨3, by decide⟩ | ⟨5, _⟩, ⟨7, _⟩ => ⟨2, by decide⟩ | ⟨6, _⟩, ⟨0, _⟩ => ⟨6, by decide⟩ | ⟨6, _⟩, ⟨1, _⟩ => ⟨7, by decide⟩ | ⟨6, _⟩, ⟨2, _⟩ => ⟨4, by decide⟩ | ⟨6, _⟩, ⟨3, _⟩ => ⟨5, by decide⟩ | ⟨6, _⟩, ⟨4, _⟩ => ⟨3, by decide⟩ | ⟨6, _⟩, ⟨5, _⟩ => ⟨2, by decide⟩ | ⟨6, _⟩, ⟨6, _⟩ => ⟨1, by decide⟩ | ⟨6, _⟩, ⟨7, _⟩ => ⟨0, by decide⟩
-  | ⟨7, _⟩, ⟨0, _⟩ => ⟨7, by decide⟩ | ⟨7, _⟩, ⟨1, _⟩ => ⟨6, by decide⟩ | ⟨7, _⟩, ⟨2, _⟩ => ⟨5, by decide⟩ | ⟨7, _⟩, ⟨3, _⟩ => ⟨4, by decide⟩ | ⟨7, _⟩, ⟨4, _⟩ => ⟨2, by decide⟩ | ⟨7, _⟩, ⟨5, _⟩ => ⟨3, by decide⟩ | ⟨7, _⟩, ⟨6, _⟩ => ⟨0, by decide⟩ | ⟨7, _⟩, ⟨7, _⟩ => ⟨1, by decide⟩
-def q8Inv : Fin 8 → Fin 8
-  | ⟨0, _⟩ => ⟨0, by decide⟩ | ⟨1, _⟩ => ⟨1, by decide⟩ | ⟨2, _⟩ => ⟨3, by decide⟩ | ⟨3, _⟩ => ⟨2, by decide⟩ | ⟨4, _⟩ => ⟨5, by decide⟩ | ⟨5, _⟩ => ⟨4, by decide⟩ | ⟨6, _⟩ => ⟨7, by decide⟩ | ⟨7, _⟩ => ⟨6, by decide⟩
+def q8Row : Nat → Nat
+  | 0 => 16434824 | 1 => 14570689 | 2 => 9953370 | 3 => 11760147 | 4 => 6823404 | 5 => 5017509 | 6 => 342846 | 7 => 2206071 | _ => 0
+def q8Mul (x y : Fin 8) : Fin 8 := ⟨(q8Row x.val / (8 ^ y.val)) % 8, Nat.mod_lt _ lt_0_8⟩
+def q8Inv (x : Fin 8) : Fin 8 := ⟨(14570696 / (8 ^ x.val)) % 8, Nat.mod_lt _ lt_0_8⟩
 def Q8Group : FinGroup 8 where
   add := q8Mul
   neg := q8Inv
@@ -746,10 +741,7 @@ def Heis3Group : FinGroup 27 where
 def etaHeis3 : Fin 27 → Fin 27 := fun a =>
   let x := a.val / 9; let y := (a.val / 3) % 3; let z := a.val % 3
   ⟨9 * ((x + y) % 3) + 3 * x + (2 * z + 2 * x * x + x * y) % 3, heis3_pack_lt27 (Nat.mod_lt _ lt_0_3) (Nat.div_lt_of_lt_mul (Nat.mul_comm 3 9 ▸ a.isLt)) (Nat.mod_lt _ lt_0_3)⟩
-def thetaHeis3 (x : Fin 27) : Fin 27 :=
-  match x.val with
-  | 0  => ⟨0, by decide⟩  | 1  => ⟨3, by decide⟩  | 2  => ⟨6, by decide⟩ | 3  => ⟨2, by decide⟩  | 4  => ⟨5, by decide⟩  | 5  => ⟨8, by decide⟩ | 6  => ⟨1, by decide⟩  | 7  => ⟨18, by decide⟩ | 8  => ⟨15, by decide⟩ | 9  => ⟨19, by decide⟩ | 10 => ⟨25, by decide⟩ | 11 => ⟨22, by decide⟩ | 12 => ⟨7, by decide⟩  | 13 => ⟨26, by decide⟩ | 14 => ⟨20, by decide⟩ | 15 => ⟨21, by decide⟩ | 16 => ⟨24, by decide⟩ | 17 => ⟨14, by decide⟩
-  | 18 => ⟨4, by decide⟩  | 19 => ⟨10, by decide⟩ | 20 => ⟨17, by decide⟩ | 21 => ⟨23, by decide⟩ | 22 => ⟨13, by decide⟩ | 23 => ⟨11, by decide⟩ | 24 => ⟨12, by decide⟩ | 25 => ⟨16, by decide⟩ | 26 => ⟨9, by decide⟩ | _  => ⟨0, by decide⟩
+def thetaHeis3 (x : Fin 27) : Fin 27 := ⟨(12947155430975987880613768961437310457952 / (32 ^ x.val)) % 32 % 27, Nat.mod_lt _ lt_0_27⟩
 end
 end QLDF.MCOQLS
 namespace QLDF.SpectrumHadamard
@@ -778,9 +770,9 @@ def matB7 (a : K) : Fin 7 → Fin 7 → K := fun i j => if b7Flag i j then a els
 def qls7Bjorck (s7 a : K) : Fin 7 → Fin 7 → Vec K 7 :=
   phiHadamard s7 (matB7 a) (fun r j => StarRing.star (matB7 a (permB7 r) j))
 end B7Proof
-def p7Exp : Fin 7 → Fin 7 → Nat
-  | ⟨1, _⟩, ⟨1, _⟩ => 1 | ⟨1, _⟩, ⟨2, _⟩ => 4 | ⟨1, _⟩, ⟨3, _⟩ => 5 | ⟨1, _⟩, ⟨4, _⟩ => 3 | ⟨1, _⟩, ⟨5, _⟩ => 3 | ⟨1, _⟩, ⟨6, _⟩ => 1 | ⟨2, _⟩, ⟨1, _⟩ => 4 | ⟨2, _⟩, ⟨2, _⟩ => 1 | ⟨2, _⟩, ⟨3, _⟩ => 3 | ⟨2, _⟩, ⟨4, _⟩ => 5 | ⟨2, _⟩, ⟨5, _⟩ => 3 | ⟨2, _⟩, ⟨6, _⟩ => 1 | ⟨3, _⟩, ⟨1, _⟩ => 5 | ⟨3, _⟩, ⟨2, _⟩ => 3 | ⟨3, _⟩, ⟨3, _⟩ => 1 | ⟨3, _⟩, ⟨4, _⟩ => 4 | ⟨3, _⟩, ⟨5, _⟩ => 1 | ⟨3, _⟩, ⟨6, _⟩ => 3
-  | ⟨4, _⟩, ⟨1, _⟩ => 3 | ⟨4, _⟩, ⟨2, _⟩ => 5 | ⟨4, _⟩, ⟨3, _⟩ => 4 | ⟨4, _⟩, ⟨4, _⟩ => 1 | ⟨4, _⟩, ⟨5, _⟩ => 1 | ⟨4, _⟩, ⟨6, _⟩ => 3 | ⟨5, _⟩, ⟨1, _⟩ => 3 | ⟨5, _⟩, ⟨2, _⟩ => 3 | ⟨5, _⟩, ⟨3, _⟩ => 1 | ⟨5, _⟩, ⟨4, _⟩ => 1 | ⟨5, _⟩, ⟨5, _⟩ => 4 | ⟨5, _⟩, ⟨6, _⟩ => 5 | ⟨6, _⟩, ⟨1, _⟩ => 1 | ⟨6, _⟩, ⟨2, _⟩ => 1 | ⟨6, _⟩, ⟨3, _⟩ => 3 | ⟨6, _⟩, ⟨4, _⟩ => 3 | ⟨6, _⟩, ⟨5, _⟩ => 5 | ⟨6, _⟩, ⟨6, _⟩ => 4 | _, _ => 0
+def p7Row : Nat → Nat
+  | 1 => 375560 | 2 => 382560 | 3 => 836328 | 4 => 825688 | 5 => 1446616 | 6 => 1226312 | _ => 0
+def p7Exp (i j : Fin 7) : Nat := (p7Row i.val / (8 ^ j.val)) % 8
 def permP7 : Fin 7 → Fin 7
   | ⟨4, _⟩ => ⟨5, by decide⟩ | ⟨5, _⟩ => ⟨4, by decide⟩ | x => x
 section P7Proof
