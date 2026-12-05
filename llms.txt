@@ -1,5 +1,5 @@
 # Quantum Latin Design Frontier
-> Machine-verified closure of 101 QLS cardinality cases + constructive D_5(11) tower (arXiv:2607.19969v2), parity-free MCISQLS crystals (n=7,8,9,11) & genus-0 rational Fubini-Study manifold (arXiv:2609.24653v1), and abelian + non-abelian MCOQLS frontiers incl. Heis(F_3) (arXiv:2609.29070v1).
+> Machine-verified closure of 101 QLS cardinality cases + constructive D_5(11) Q5baI tower & exact radical D_5(20) witness (arXiv:2607.19969v2), parity-free MCISQLS crystals (n=7,8,9,11) & rational 1-parameter Z_7-cyclic MCISQLS(7) family (arXiv:2609.24653v1), and abelian + non-abelian MCOQLS obstructions & explicit witnesses incl. Heis(F_3) (priority unknown; arXiv:2609.29070v1).
 
 - [Canonical Agent Instructions](AGENTS.md)
 - [Claims and Epistemic Boundaries](CLAIMS.md)

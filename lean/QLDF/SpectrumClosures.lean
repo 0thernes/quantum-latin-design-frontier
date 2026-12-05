@@ -15,11 +15,15 @@ additive bridge cardinality theorem, constructive phase-alignment theorem, and t
 resolution of ALL 101 remaining open cases of `arXiv:2607.19969v2` Table 6 (`v = 7, 9, 11, 23`):
 
 1. **Exact Punctured Crystal `D_5(11)` (`d5_c11_isPunctured` & `qls5_c12_isQLS`):**
-   Pure cyclotomic-5 proof via `cyclicSchurPunctured_isPunctured` (`P = [1, z, 1, z³]`,
-   `a² = b²(z + z⁴)`, `2a² + b² = 1`, `c = a(z + z⁴)` — ZERO extraneous square roots!).
-2. **General 4×4 Hankel-Circulant Unitarity Theorem (`hankel4_unitary_of_dft`) & `D_5(20)`
+   Proof via `cyclicSchurPunctured_isPunctured` (`P = [1, z, 1, z³]`, `a² = b²(z + z⁴)`,
+   `2a² + b² = 1`, `c = a(z + z⁴)`); over `ℂ`, `z = ζ_5 = e^{2πi/5}` supplies the cyclotomic
+   phase while real amplitudes `b = 5^{-1/4}, a = √((5-√5)/10)` generate the degree-16 field
+   `Q5baI = ℚ(√5, b, a, i) = ℚ(ζ_5, 5^{-1/4}, i)` in `NonVacuity.lean` (`b ∉ ℚ(ζ_5)`).
+2. **General 4×4 Hankel-Circulant Unitarity Theorem (`hankel4_rows_orthonormal`) & `D_5(20)`
    (`d5_c20_hankel_isPunctured` & `qls5_c21_isQLS`):**
-   Proves our exact multiplicative-order Hankel-circulant punctured array `D_5(20)`!
+   Proves `IsPuncturedArray` conditional on two unit-modulus 4-tuples `h, hd` satisfying
+   `z^(5 - mult5 k) * dft4Inv I h k = dft4Inv I hd k` (20 pairwise distinct off-diagonal rays
+   are verified outside Lean via an explicit closed-form complex radical witness in `oracle.py`).
 3. **Exact Real `O(4)` Crystal `Cont {3,4,5,6}` (`28` rays) ⊕ `ℝ³` Staircases (`qls7_real_o4_staircase_isQLS`):**
    Literal `IsQLS` for `v = 7`, covering `c = 38, 40, 42`!
 4. **Exact `ℤ_4`-Covariant `comp(3, 4)` Cubic Crystal (`qls7_cubic_comp34_isQLS`):**
@@ -617,10 +621,11 @@ theorem hankel4_rows_orthonormal (I : K) (h4 : ofNatK (K := K) 4 ≠ 0)
             simp only [hp, hmne, ↓reduceIte, mul_zero_k]
 
 /-- **EXACT CRYSTAL `D_5(20)` (MULTIPLICATIVE HANKEL-CIRCULANT PUNCTURED ARRAY):**
-    For ANY `StarField K` with 4th root `I`, 5th root `z`, and unit-modulus DFTs `h, hd`
-    related by multiplicative-order modulation `z^(mult5 k) * c_k = d_k` (witnessed in closed form
-    by our exact algebraic `h_0, h_1, h_2, h_3`), `d5_20` is literally an `IsPuncturedArray` of order 5
-    in `K^4` (yielding `QLS(5)` of cardinality `21` via `diagExt`)! -/
+    For ANY `StarField K` with `4 ≠ 0`, 4th root `I`, 5th root `z`, and unit-modulus 4-tuples
+    `h, hd` satisfying `z^(5 - mult5 k) * dft4Inv I h k = dft4Inv I hd k`,
+    `cyclicSchurPunctured (d5_20_P z) (d5_20_V I h)` is literally an `IsPuncturedArray` of order 5
+    in `K^4` (20 pairwise distinct off-diagonal rays for the `v = 9` spectrum application are
+    verified outside Lean via our closed-form complex radical witness in `python/qldf/oracle.py`). -/
 def d5_20_P (z : K) : Fin 4 → K := fun r => npowK z (mult5 r)
 
 def d5_20_V (I : K) (h : Fin 4 → K) : Fin 4 → Fin 4 → K :=

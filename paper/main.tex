@@ -73,9 +73,13 @@ crystals at $n = 7, 8, 9$, an exact flat pure-rational $\pm 1/3$ crystal over $\
 primitive prime $n = 11 \equiv 3 \pmod 4$ (cardinality~$66$, zero irrational entries), and
 a parity-free multiplicative closure theorem
 $\MCISQLS(n) \times \MCISQLS(m) \times \MCQLS(m) \to \MCISQLS(nm)$.
-Using forward-mode automatic differentiation in Eshkol, we further discover that our
-continuous real $\MCISQLS(7)$ curve is a genus-$0$ rational curve
-$(a, b, c) = (t(t-1),\, t-1,\, t(t+1))/(2t^2 - t + 1)$ over $\Q$, possessing an exact
+Using forward-mode automatic differentiation in Eshkol, we further obtain an exact
+rational $1$-parameter family of order-$7$ $\MCISQLS$ squares inside the $\Z_7$-cyclic
+\texttt{groupTensor} ansatz $M_7(a, b, c)$, parameterized by
+$(a, b, c) = (t(t-1),\, t-1,\, t(t+1))/(2t^2 - t + 1)$ over any $*$-field $K$ (for
+self-conjugate $t \in K$ with $t, t-1, t+1, 2t^2 - t + 1 \neq 0$, in particular every
+$t \in \Q \setminus \{0, 1, -1\}$) along the genus-$0$ algebraic curve
+$3a^2 + b^2 + c^2 = 1,\; (a - b)c = a(a + b)$, possessing an exact
 Fubini--Study quantum geometric tensor $g_{tt}(t) = 4/(2t^2 - t + 1)^2$, vanishing Berry
 connection $A_t \equiv 0$, and closed-form projective geodesic arc length
 $L = 4\pi/\sqrt{7}$; meanwhile, our complex $\MCISQLS(8)$ crystal in
@@ -88,10 +92,19 @@ a universal fixed-point-free (FPF) automorphism characterization valid for arbit
 non-abelian finite groups, kernel-checked and DRAT-verified unsatisfiability across all
 abelian groups of order at most~$8$ as well as all seven non-abelian groups of order at
 most~$12$ ($S_3, D_4, Q_8, D_5, A_4, D_6, \operatorname{Dic}_3$) and the Frobenius group
-$F_{21}$, optimal abelian witnesses on $\F_9 = \Z_3 \times \Z_3$ and $\Z_{11}$, and the
-first-ever non-abelian Construction~3.2 witness on the Heisenberg group
-$\operatorname{Heis}(\F_3)$ of order~$27$.
-The Lean assembly for all 101 Table~6 values uses base squares from the cited literature. We instantiate $D_5(11)$ in an explicit field. The Lean result for $D_5(20)$ assumes the requisite roots, with numerical verification of the complex instance. The group obstructions for $\mathbb{Z}_7$, $\mathbb{Z}_2\times\mathbb{Z}_4$ and $\mathbb{Z}_2^3$ use separately checked DRAT certificates.
+$F_{21}$, optimal abelian witnesses on $\F_9 = \Z_3 \times \Z_3$ and $\Z_{11}$, and an
+explicit machine-checked non-abelian Construction~3.2 witness on the Heisenberg group
+$\operatorname{Heis}(\F_3)$ of order~$27$ (priority relative to prior literature on
+non-abelian orthomorphisms or equivalent formulations is unknown; no exhaustive literature
+search was performed).
+The Lean assembly for all 101 Table~6 values uses base squares from the cited literature.
+We instantiate $D_5(11)$ in the explicit degree-$16$ Lean \texttt{StarField} tower
+$\Q(\sqrt{5}, b, a, i) = \Q(\zeta_5, 5^{-1/4}, i)$. The Lean theorem for $D_5(20)$ proves
+\texttt{IsPuncturedArray} conditionally on two unit-modulus $4$-tuples whose inverse DFTs
+satisfy the prescribed phase shift; its $20$ pairwise distinct off-diagonal rays are
+verified outside Lean via an explicit closed-form complex radical witness (exact squared
+overlaps in $\{0, 1/3\}$) and $100$-digit \texttt{mpmath}. The group obstructions for
+$\Z_7$, $\Z_2\times\Z_4$, and $\Z_2^3$ use separately checked DRAT certificates.
 \end{abstract}
 
 \maketitle
@@ -142,30 +155,37 @@ computational verification stack that requires zero external trust in unrefereed
 
 \begin{theorem}[Complete QLS Cardinality Spectrum for $v \ge 6$]\label{thm:main-spectrum}
 All $101$ remaining open cases in Table~6 of~\cite{ZhangLvCao2026QLS} are realizable over $\C$
-(and explicitly over concrete quadratic/cyclotomic subfields). Consequently,
+(and explicitly over concrete algebraic subfields). Consequently,
 \[
   \Spec(\QLS(v)) = [v, v^2] \setminus \{v + 1\}
   \qquad \text{for every integer } v \ge 6.
 \]
-Specifically: $v = 23$ ($c = 528$, $1/1$ open) is closed by $\Phi(B_{23}, (1\,2)B_{23}^*)$;
-$v = 7$ ($19/19$ open) is closed by the $(4,3)$ bridge, a $\Z_4$-covariant
-$\operatorname{comp}(3,4)$ crystal ($c \in \{37, 39\}$), a real $O(4)$ crystal
-($c \in \{38, 40, 42\}$), Bj\"{o}rck $B_7$ ($c = 41$), and Petrescu $P_7(1)$ ($c = 45$);
-$v = 9$ ($13/13$ open) is closed by the $(5,4)$ bridge fed by punctured crystals
-$D_5(11)$ and $D_5(20)$; and $v = 11$ ($68/68$ open) is closed by a three-band $(6,5)$ bridge.
+Specifically: $v = 23$ ($c = 528$, $1/1$ open) is closed by the unstarred array
+$\Phi(B_{23}, P_\sigma B_{23})$ ($\sigma = (1\,2)$, entrywise second factor
+$B_{23}(\sigma(r), j)$); $v = 7$ ($19/19$ open) is closed by the $(4,3)$ bridge, a
+$\Z_4$-covariant $\operatorname{comp}(3,4)$ crystal ($c \in \{37, 39\}$), a real $O(4)$
+crystal ($c \in \{38, 40, 42\}$), Bj\"{o}rck $B_7$ ($c = 41$), and Petrescu $P_7(1)$
+($c = 45$); $v = 9$ ($13/13$ open) is closed by the $(5,4)$ bridge fed by punctured arrays
+$D_5(11)$ (over $\Q(\zeta_5, 5^{-1/4}, i)$) and $D_5(20)$ (whose $20$ distinct
+off-diagonal rays are established over $\C$ via a closed-form radical witness outside
+Lean); and $v = 11$ ($68/68$ open) is closed by a three-band $(6,5)$ bridge.
 \end{theorem}
 
-\begin{theorem}[Breaking the $n \equiv 2 \pmod 4$ Barrier \& Genus-$0$ Quantum Geometry]\label{thm:main-mcisqls}
+\begin{theorem}[Breaking the $n \equiv 2 \pmod 4$ Barrier \& Rational $\Z_7$-Cyclic Geometry]\label{thm:main-mcisqls}
 Maximal-cardinality idempotent symmetric quantum Latin squares exist in every residue class
 modulo~$4$:
 \begin{enumerate}[leftmargin=2em]
-  \item \emph{Genus-$0$ rational curve at $n = 7 \equiv 3 \pmod 4$:} For every commutative
-  $*$-field $K$ and every self-adjoint $t \in K$ with $t, t - 1, t + 1, 2t^2 - t + 1 \neq 0$,
+  \item \emph{Rational $1$-parameter family inside the $\Z_7$-cyclic ansatz ($n = 7 \equiv 3 \pmod 4$):}
+  Inside the specified $\Z_7$-cyclic \texttt{groupTensor} construction $M_7(a,b,c)$ governed
+  by the algebraic curve $3a^2 + b^2 + c^2 = 1,\; (a - b)c = a(a + b)$ ($abc \neq 0$), for
+  every commutative $*$-field $K$ and every self-conjugate $t \in K$ ($t^* = t$) satisfying
+  $t \neq 0$, $t - 1 \neq 0$, $t + 1 \neq 0$, and $2t^2 - t + 1 \neq 0$,
   \[
     (a(t),\, b(t),\, c(t)) = \frac{\bigl(t(t-1),\, t-1,\, t(t+1)\bigr)}{2t^2 - t + 1}
   \]
-  generates an exact $\MCISQLS(7)$ of cardinality $28$ on $\Z_7$ (in particular, over $\Q$ at
-  every $t \in \Q \setminus \{0, \pm 1\}$, with $t = 2$ giving $(2/7, 1/7, 6/7)$).
+  generates an exact $\MCISQLS(7)$ of cardinality $28$ on $\Z_7$ (in particular, over $\Q$
+  at every rational or integer parameter $t \in \Q \setminus \{0, 1, -1\}$, excluding $0, 1, -1$,
+  with $t = 2$ giving $(2/7, 1/7, 6/7)$).
   Moreover, every nontrivial basis ray $\ket{\psi_a(t)}$ ($a = 1,\dots,6$) of the generator
   $M_7(t)$ carries the identical Fubini--Study quantum geometric tensor
   \[
@@ -173,7 +193,7 @@ modulo~$4$:
   \]
   with exact total projective geodesic arc length
   $L = \int_{-\infty}^{+\infty}\!\sqrt{g_{tt}(t)}\,dt = 4\pi/\sqrt{7}$.
-  \item \emph{First-ever $n \equiv 0 \pmod 4$ crystal ($n = 8$):} An exact complex crystal
+  \item \emph{Explicit $n \equiv 0 \pmod 4$ crystal ($n = 8$):} An exact complex crystal
   on $\Z_8$ with entries in $\frac{1}{6}\Z[i, \sqrt{5}, \sqrt{6}]$ yields an $\MCISQLS(8)$ of
   cardinality $36$ whose $9$-qubit tripartite state is $1$-uniform with
   $S(A) = S(B) = S(C) = 3$ bits.
@@ -207,12 +227,14 @@ Let $G$ be a finite group.
   ($S_3, D_4, Q_8, D_5, A_4, D_6, \operatorname{Dic}_3$) nor the Frobenius group
   $F_{21} = \Z_7 \rtimes \Z_3$ admits a fixed-point-free automorphism, ruling out
   Construction~3.2 on all eight groups (Lean 6-kernel checked).
-  \item \emph{Optimal abelian and first non-abelian witnesses:} Exact Construction~3.2 pairs
+  \item \emph{Optimal abelian and explicit non-abelian witnesses:} Exact Construction~3.2 pairs
   exist on $\F_9 = \Z_3 \times \Z_3$ and $\Z_{11}$, establishing $|G| = 9$ as the exact
-  minimal abelian order, and on the non-abelian Heisenberg group $\operatorname{Heis}(\F_3)$
-  of order~$27$ with $|\langle\Gamma(\theta)\rangle| = 729$
+  minimal abelian order, and an explicit machine-checked non-abelian witness exists on the
+  Heisenberg group $\operatorname{Heis}(\F_3)$ of order~$27$ with
+  $|\langle\Gamma(\theta)\rangle| = 729$
   (\texttt{theorem\_\allowbreak mcoqls\_\allowbreak nonabelian\_\allowbreak frontier},
-  Lean 6-kernel checked).
+  Lean 6-kernel checked; priority relative to prior literature on non-abelian
+  orthomorphisms or equivalent formulations is unknown).
 \end{enumerate}
 \end{theorem}
 
@@ -227,7 +249,7 @@ Let $G$ be a finite group.
 \midrule
 Tier 1 (Formal) & 17 headline theorems + 8 concrete field witnesses (incl.\ $D_5(11)$ tower) + 3 adversarial tests & Lean~4.35.0, zero Mathlib, zero \texttt{sorry}, 6 kernels (\texttt{lake comparator --paranoid}), axioms $\subseteq \{\text{propext}, \text{choice}, \text{Quot.sound}\}$ \\
 Tier 2 (DRAT) & $\MCOQLS$ C3.2 UNSAT on all abelian groups of order $3\dots 8$ ($\Z_7, \Z_2\times\Z_4, \Z_2^3$ included) & Exact DIMACS CNF + CaDiCaL~1.9.5 DRAT refutations checked by independent \texttt{\#![forbid(unsafe\_\allowbreak code)]} Rust RUP/RAT verifier \\
-Tier 3 (Oracle) & Genus-$0$ QGTL metric $g_{tt}$, $L=4\pi/\sqrt{7}$, $9$-qubit $S=3$ bits, $D_5(11)/D_5(20)$ over $\C$, $\MCISQLS(11)$, $\operatorname{Heis}(\F_3)$, polyglot cross-checks & Eshkol v1.3.6 AD, Moonlab (\texttt{libquantumsim}), QGTL, QRNG CHSH + 10k mutants, NASM ASM + C11, C++20, Zig 128-bit, SymPy/100-digit \texttt{mpmath} \\
+Tier 3 (Oracle) & QGTL metric $g_{tt}$, $L=4\pi/\sqrt{7}$, $9$-qubit $S=3$ bits, exact radical $D_5(20)$ ($20$ rays, $|\langle u|v\rangle|^2 \in \{0,1/3\}$) \& $D_5(11)$ ray counts, $\MCISQLS(11)$, $\operatorname{Heis}(\F_3)$, polyglot cross-checks & Eshkol v1.3.6 AD, Moonlab (\texttt{libquantumsim}), QGTL, QRNG CHSH + 10k mutants, NASM ASM + C11, C++20, Zig 128-bit, exact \texttt{Fraction} algebra \& SymPy/100-digit \texttt{mpmath} \\
 Tier 4 (Open) & Primitive prime $\MCISQLS(p)$ ($p \ge 13$), Lean \texttt{NonVacuity} for $D_5(20)$, non-abelian $\MCOQLS$ at orders $14\dots 26$, Mega-Atlas ($0/1{,}900$ retired) & Explicitly unclaimed; documented in \texttt{LIMITATIONS.md} and \texttt{docs/\allowbreak MEGA\_\allowbreak ATLAS\_\allowbreak CROSSWALK.md} \\
 \bottomrule
 \end{tabular}
@@ -271,30 +293,49 @@ share a ray, collapsing every $\QLS(2)$ to cardinality~$2$.
 
 \subsection{General $(k+1, k)$ QLS Bridge Theorem}
 
-Let $A, B$ be $\QLS(k+1)$, $C$ a $\QLS(k)$, and $D$ a punctured orthonormal array of order
-$k+1$ in $K^k$. Suppose row $k$ of $A$ and column $k$ of $B$ align up to unit phases:
-$B(i, k) = \phi_i A(k, i)$ with $\phi_i^* \phi_i = 1$. Define the $(2k+1) \times (2k+1)$
-array $\operatorname{Bridge}(A, B, C, D)$ in $K^{2k+1} \cong K^{k+1} \oplus K^k$ by
-\[
-  \operatorname{Bridge}(i,j) =
+Let $A, B$ be $\QLS(k+1)$ over $K$ (indexed $0, \dots, k$), $C$ a $\QLS(k)$ (indexed $0, \dots, k-1$),
+and $D$ a punctured orthonormal array of order $k+1$ in $K^k$ (indexed $0, \dots, k$, punctured
+on the diagonal $i = j$). Let $\iota_1 : K^{k+1} \hookrightarrow K^{2k+1}$ embed into the first
+$k+1$ coordinates ($V_1$, \texttt{embedV1}) and $\iota_2 : K^k \hookrightarrow K^{2k+1}$ embed into
+the last $k$ coordinates ($V_2$, \texttt{embedV2}). The bridge requires the \emph{entrywise
+phase-matching compatibility condition}: there exists a unit-modulus phase vector
+$\phi : \{0, \dots, k\} \to K$ ($\phi_i^* \phi_i = 1$ for all $0 \le i \le k$) such that every
+entry in the last column of $B$ equals $\phi_i$ times the corresponding entry in the last row
+of $A$,
+\begin{equation}\label{eq:bridge-compat}
+  B(i, k) = \phi_i\, A(k, i) \qquad \forall i \in \{0, \dots, k\}.
+\end{equation}
+Define the $(2k+1) \times (2k+1)$ array $\operatorname{Bridge}(A, B, C, D)$ in
+$K^{2k+1} = V_1 \oplus V_2$ (indexed $r, c \in \{0, \dots, 2k\}$, matching
+\texttt{QLDF.QuantumLatin.bridgeQLS} verbatim) by
+\begin{equation}\label{eq:bridge-def}
+  \operatorname{Bridge}(A, B, C, D)(r, c) =
   \begin{cases}
-    \iota_1(A(i,j)) & \text{if } i \le k,\, j \le k,\ (i,j) \neq (k,k),\\
-    \iota_2(D(i, j-k)) & \text{if } i \le k,\, j > k,\\
-    \iota_2(D(i-k, j)) & \text{if } i > k,\, j \le k,\\
-    \iota_1(B(i-k, j-k)) & \text{if } i > k,\, j > k,\\
-    \iota_1(A(k,k)) & \text{if } i = j = k,
+    \iota_2\bigl(C(r, c)\bigr) & \text{if } r < k,\; c < k,\\[2pt]
+    \iota_1\bigl(A(r, c - k)\bigr) & \text{if } r < k,\; c \ge k,\\[2pt]
+    \iota_1\bigl(B(r - k, c)\bigr) & \text{if } r \ge k,\; c < k,\\[2pt]
+    \iota_1\bigl(A(k, c - k)\bigr) & \text{if } r \ge k,\; c \ge k,\; r = c,\\[2pt]
+    \iota_2\bigl(D(r - k, c - k)\bigr) & \text{if } r \ge k,\; c \ge k,\; r \neq c.
   \end{cases}
-\]
-with the upper-left/lower-right boundary glued via $C$ on the complementary $K^k$ block
-as formalized verbatim in \texttt{QLDF.QuantumLatin.bridgeQLS}.
+\end{equation}
+In block form, $C$ fills the upper-left $k \times k$ block in $V_2$; truncated $A$ (first $k$
+rows) and truncated $B$ (first $k$ columns) fill the upper-right $k \times (k+1)$ and lower-left
+$(k+1) \times k$ blocks in $V_1$; the matched last row $A(k, c-k)$ fills the lower-right
+diagonal $r = c \ge k$ in $V_1$ (completing both column $c-k$ of $A$ and, via~\eqref{eq:bridge-compat},
+row $r-k$ of $B$); and punctured $D$ fills strictly the off-diagonal cells ($r \neq c$) of the
+lower-right $(k+1) \times (k+1)$ block in $V_2$, so a punctured diagonal cell of $D$ is never read.
 
 \begin{theorem}[General $(k+1, k)$ Bridge \& Additive Cardinality]\label{thm:bridge}
-For every $k \ge 1$ and every $*$-field $K$, $\operatorname{Bridge}(A, B, C, D)$ is a
-$\QLS(2k+1)$ (\texttt{Solution.theorem\_bridge\_isQLS}). Moreover, because $\iota_1(K^{k+1})$
-and $\iota_2(K^k)$ are orthogonal subspaces of $K^{2k+1}$, no ray in the $K^{k+1}$ block
-can collide with any ray in the $K^k$ block, yielding exact additivity
-$\card(\operatorname{Bridge}) = V_1 + V_2$ (\texttt{bridgeQLS\_\allowbreak card\_\allowbreak additive}), where
-$V_1$ counts distinct rays from $A \cup B$ and $V_2$ counts distinct rays from $C \cup D$.
+For every $k \ge 1$, every $*$-field $K$, and any inputs $(A, B, C, D)$ satisfying
+$\QLS(k+1)$, $\QLS(k+1)$, $\QLS(k)$, $D_{k+1}$, and the phase-matching
+condition~\eqref{eq:bridge-compat} with unit-modulus phases $\phi_i^* \phi_i = 1$,
+$\operatorname{Bridge}(A, B, C, D)$ defined in~\eqref{eq:bridge-def} is a $\QLS(2k+1)$
+(\texttt{Solution.theorem\_bridge\_isQLS}). Moreover, because $V_1 = \iota_1(K^{k+1})$
+and $V_2 = \iota_2(K^k)$ are orthogonal subspaces of $K^{2k+1}$, no ray in the $V_1$ blocks
+can collide with any ray in the $V_2$ blocks, yielding exact additivity
+$\card(\operatorname{Bridge}) = V_1 + V_2$ (\texttt{bridgeQLS\_\allowbreak card\_\allowbreak additive},
+proved separately in \texttt{QLDF/QuantumLatin.lean}), where $V_1$ counts distinct rays from
+$A \cup B$ and $V_2$ counts distinct rays from $C \cup D$.
 \end{theorem}
 
 \subsection{Exact Hadamard, Punctured, Real $O(4)$, and $\Z_4$-Covariant Crystals}
@@ -309,36 +350,117 @@ resolves the hardest prime-order gaps directly:
   Bj\"{o}rck matrix~\cite{Bjorck1990} with entry $a$ at quadratic non-residues mod~$23$ and
   $1$ elsewhere, where $6a^2 + 11a + 6 = 0$ and $a^* a = 1$ (realized constructively in
   $\Q(\sqrt{-23})$ via $a = (-11 + \sqrt{-23})/12$). Applying the single transposition
-  $\pi = (1\,2)$ to the second factor gives $\Phi(B_{23}, \pi B_{23}^*)$, which is a
-  $\QLS(23)$ with exactly $528$ distinct rays (\texttt{theorem\_qls23\_card\_528}),
-  leaving only one ray collision out of $529$ cells.
+  $\sigma = (1\,2)$ to the \emph{unstarred} second factor gives
+  \[
+    \Phi(B_{23}, P_\sigma B_{23})(i, j)_r = s_{23}^{-1}\, B_{23}(a)_{i, r}\, B_{23}(a)_{\sigma(r), j},
+  \]
+  which matches \texttt{QLDF.SpectrumHadamard.qls23} verbatim and is a $\QLS(23)$ with
+  exactly $528$ distinct rays (\texttt{theorem\_qls23\_card\_528}), leaving only one ray
+  collision out of $529$ cells (note that unlike $B_7$ and $P_7(1)$ below, the compared
+  Lean definition for $B_{23}$ uses the unstarred entry $B_{23}(\sigma(r), j)$).
   \item \textbf{Order $v = 7$, $c = 41$ and $c = 45$:} Using Bj\"{o}rck $B_7(a)$
   ($2a^2 + 3a + 2 = 0$, constructively in $\Q(\sqrt{-7})$ via $a = (-3 + \sqrt{-7})/4$)
-  with permutation $[0,1,2,3,5,6,4]$ gives $\card = 41$ (\texttt{theorem\_qls7\_card\_41}).
+  with starred permuted second factor $\Phi(B_7, P_{\pi_7} B_7^*)$ for
+  $\pi_7 = [0,1,2,3,5,6,4]$ gives $\card = 41$ (\texttt{theorem\_qls7\_card\_41}).
   Using Petrescu's $7 \times 7$ Hadamard matrix $P_7(1)$~\cite{Petrescu1997,TadejZyczkowski2006}
-  over $\Q(\sqrt{-3})$ ($w = (1 + \sqrt{-3})/2$, $s_7 = 2 + \sqrt{-3}$) with permutation
-  $[0,1,2,3,5,4,6]$ gives $\card = 45$ (\texttt{theorem\_qls7\_card\_45}).
+  over $\Q(\sqrt{-3})$ ($w = (1 + \sqrt{-3})/2$, $s_7 = 2 + \sqrt{-3}$) with starred
+  permuted second factor $\Phi(P_7(1), P_{\pi_P} P_7(1)^*)$ for
+  $\pi_P = [0,1,2,3,5,4,6]$ gives $\card = 45$ (\texttt{theorem\_qls7\_card\_45}).
   \item \textbf{Order $v = 7$, remaining $17/19$ cases:} Twelve values
   $\{24,\dots,27\} \cup \{29,\dots,36\}$ follow from the $(4,3)$ bridge over $\Q(i)$
   (using Pythagorean unit phases $t_1 = (3+4i)/5$, $t_2 = (5+12i)/13$ for $\MCQLS(4)$).
-  Values $c \in \{37, 39\}$ follow from a $\Z_4$-covariant $\operatorname{comp}(3,4)$ cubic
-  crystal acting via $P_4 = \operatorname{diag}(1, 1, i, -1, -i)$ on $K^5 \oplus K^2$, and
-  values $c \in \{38, 40, 42\}$ follow from an exact Real $O(4)$ crystal coupled with
-  $\R^3$ staircases (\texttt{theorem\_qls7\_real\_o4\_and\_comp34}).
+  For the remaining five values, \texttt{theorem\_\allowbreak qls7\_\allowbreak real\_\allowbreak o4\_\allowbreak and\_\allowbreak comp34}
+  proves two structural components conditional on their explicit input hypotheses:
+  (i)~for any self-conjugate scalars $c_1, s_1, c_3, s_3, r_0, r_1 \in K$ satisfying the
+  three unit-circle equations $c_1^2 + s_1^2 = 1$, $c_3^2 + s_3^2 = 1$, $r_0^2 + r_1^2 = 1$
+  \emph{and the balance equation}
+  \[
+    r_0^2 c_3^2 + r_1^2 c_1^2 = r_0^2 s_3^2 + r_1^2 s_1^2,
+  \]
+  the four vectors \texttt{realO4\_V} form an orthonormal basis of $K^4$ (\texttt{IsONB}),
+  which coupled with $\R^3$ staircases yields $c \in \{38, 40, 42\}$ in the paper; and
+  (ii)~over any $*$-field $K$ with $I^2 = -1, I^* = -I$ and
+  $P_4 = \operatorname{diag}(1, I, -1, -I, 1)$ acting on $K^5$ (\texttt{p4Apply}), given input
+  vectors $(v, u, a : \operatorname{Fin} 3 \to K^5;\; w_2, w_3 \in K^5;\; e, f : \operatorname{Fin} 2 \to K^2)$
+  already satisfying the prescribed orthonormal-basis conditions---\texttt{IsONB}~$e$,
+  \texttt{IsONB}~$f$, $\{a_k, P_4^j v_k\}_{j=0}^3$ and $\{a_k, P_4^j u_k\}_{j=0}^3$ orthonormal
+  in $K^5$ for each $k \in \{0,1,2\}$, plus $\{u_0, u_1, u_2, P_4^2 w_2, P_4 w_3\}$ and
+  $\{v_0, v_1, v_2, w_2, w_3\}$ orthonormal in $K^5$---the $\Z_4$-covariant array
+  \texttt{comp34QLS7} is a $\QLS(7)$ (\texttt{IsQLS}), yielding $c \in \{37, 39\}$ in the
+  paper (cardinalities $\{37, 38, 39, 40, 42\}$ are outside the compared Lean target).
   \item \textbf{Order $v = 9$ ($13/13$ open) and $v = 11$ ($68/68$ open):} To feed the
-  $(5,4)$ bridge for $v = 9$, we construct two exact order-$5$ punctured arrays in $K^4$:
-  $D_5(11)$ over the cyclotomic field $\Q(\zeta_5)$ satisfying $2a^2 + b^2 = 1$ and
-  $a^2 = b^2(\zeta_5 + \zeta_5^4)$ (\texttt{theorem\_d5\_card\_11}, constructively inhabited
-  in Lean via the $4$-step quadratic tower $\Q(\sqrt{5}, b, a, i)$ in
-  \texttt{NonVacuity.nonvacuity\_d5\_card\_11}), and $D_5(20)$ via a
-  cyclic Schur-unitary Hankel-circulant construction driven by the multiplicative group
-  $\Z_5^\times = \langle 2 \rangle$ (\texttt{theorem\_d5\_card\_20}; confirmed over $\C$ to
-  $80$-digit precision with residual $< 10^{-50}$). Together with known base blocks, the
-  $(5,4)$ bridge covers all $13$ open values $\{34, 60..62, 65..71, 73, 74\}$ at $v = 9$,
-  while the $(6,5)$ bridge with $V_1 \in [6, 66] \setminus \{7\}$ and $V_2 \in \{5, 30, 53\}$
-  covers all $68$ open values at $v = 11$ (\texttt{theorem\_spectrum\_all\_101},
-  Figure~\ref{fig:spectrum}).
+  $(5,4)$ bridge for $v = 9$, we construct two order-$5$ punctured arrays in $K^4$:
+  \begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+    \item \emph{Punctured array $D_5(11)$:} Over any $*$-field $K$ with primitive $5$th
+    root $z$ ($z^5 = 1$, $z^* = z^4$, $1 + z + z^2 + z^3 + z^4 = 0$) and self-conjugate
+    amplitudes $a, b$ satisfying $a^2 = b^2(z + z^4)$ and $2a^2 + b^2 = 1$,
+    \texttt{theorem\_d5\_card\_11} proves \texttt{IsPuncturedArray (d5\_11 z a b)} and
+    \texttt{IsQLS (diagExt (d5\_11 z a b))}. Over $\C$, taking $z = \zeta_5 = e^{2\pi i/5}$
+    as the cyclotomic phase yields $z + z^4 = 2\cos(2\pi/5) = (\sqrt{5}-1)/2 > 0$, real
+    amplitudes $b = 5^{-1/4}$ and $a = \sqrt{(5-\sqrt{5})/10} = 1/(2\sin(2\pi/5))$ in the
+    real degree-$8$ subfield $\Q(\sqrt{5}, 5^{-1/4}, a) \subset \R$, and the degree-$16$
+    composite coefficient field
+    \[
+      K_{11} = \Q(\zeta_5, a, b) = \Q(\zeta_5, 5^{-1/4}, i) = \Q(\sqrt{5}, b, a, i) \subset \C
+    \]
+    (noting $a(\zeta_5 - \zeta_5^4) = i$), constructively inhabited in Lean via the $4$-step
+    quadratic \texttt{StarField} tower \texttt{Q5baI} in
+    \texttt{NonVacuity.nonvacuity\_d5\_card\_11}. Its $11$ distinct off-diagonal rays are
+    checked separately in \texttt{python/qldf/oracle.py}.
+    \item \emph{Punctured array $D_5(20)$:} Over any $*$-field $K$ with $4 \neq 0$,
+    $I^2 = -1$, $I^* = -I$, $z^5 = 1$, $z^* = z^4$, and \emph{two unit-modulus $4$-tuples}
+    $h, \widehat{h} : \operatorname{Fin} 4 \to K$ ($h_k^* h_k = 1$,
+    $\widehat{h}_k^* \widehat{h}_k = 1$) whose $4$-point inverse DFTs
+    $\operatorname{dft4Inv}(I, h)_k = \frac{1}{4}\sum_{j=0}^{3} I^{kj} h_j$ satisfy the
+    coordinatewise phase shift
+    \begin{equation}\label{eq:d5-20-mod}
+      z^{5 - \mathrm{mult}_5(k)}\, \operatorname{dft4Inv}(I, h)_k
+      = \operatorname{dft4Inv}(I, \widehat{h})_k \qquad \forall k \in \{0, 1, 2, 3\}
+    \end{equation}
+    (with $\mathrm{mult}_5 = (1, 2, 4, 3)$), \texttt{theorem\_d5\_card\_20} proves
+    \texttt{IsPuncturedArray} for the Hankel-circulant array
+    \texttt{cyclicSchurPunctured (d5\_20\_P z) (d5\_20\_V I h)}. Crucially, the Lean theorem
+    does \emph{not} prove $20$ distinct rays: equation~\eqref{eq:d5-20-mod} alone admits
+    degenerate solutions over $\C$ such as $h \equiv 1$, $\widehat{h} \equiv z^4$, whose
+    inverse DFT is supported solely at coordinate~$0$ and yields only $4$ coordinate rays.
+    To support the $v = 9$ spectrum application outside Lean, we exhibit an \emph{exact
+    closed-form algebraic complex witness} in
+    $L_{20} = \Q(\sqrt{2}, \sqrt{3}, \sqrt{5}, \sqrt{2\sqrt{5}}, \sqrt{\sqrt{5}+2}, i) \subset \C$:
+    with $z = \zeta_5 = e^{2\pi i/5}$, set
+    \[
+      q_g = \frac{\sqrt{\sqrt{5}+2} - i\sqrt{\sqrt{5}-2}}{\sqrt{2\sqrt{5}}},\quad
+      q_a = \frac{(\sqrt{2}-1) + i(\sqrt{2}+1)}{\sqrt{6}},\quad
+      q_b = \frac{(\sqrt{3}-\sqrt{2}) - i(\sqrt{3}+\sqrt{2})}{\sqrt{10}},
+    \]
+    and $h = (1,\; q_g q_a,\; i q_a q_b,\; q_g q_b)$ (with $\widehat{h}$ given by the forward
+    DFT of~\eqref{eq:d5-20-mod}). Exact rational quotient-algebra arithmetic over $\Q$
+    (confirmed independently at $100$-digit \texttt{mpmath} precision in
+    \texttt{python/qldf/oracle.py}) proves identically that $|h_k|^2 = |\widehat{h}_k|^2 = 1$,
+    \eqref{eq:d5-20-mod} and \texttt{IsPuncturedArray} hold with zero error, and across all
+    $\binom{20}{2} = 190$ pairs of off-diagonal vectors the squared overlap
+    $|\langle u | v \rangle|^2$ takes strictly the two exact values $0$ ($70$ pairs) and
+    $1/3 < 1$ ($120$ pairs; minimum projective separation $1 - 1/\sqrt{3} \approx 0.42265$),
+    establishing all $20$ off-diagonal rays as pairwise distinct over $\C$.
+  \end{enumerate}
+  Together with cited base blocks~\cite{ZhangLvCao2026QLS,DasKumar2026} and the above
+  external exact witness for the $20$ distinct rays of $D_5(20)$, the $(5,4)$ bridge covers
+  all $13$ open values $\{34, 60..62, 65..71, 73, 74\}$ at $v = 9$, while the $(6,5)$ bridge
+  with $V_1 \in [6, 66] \setminus \{7\}$ and $V_2 \in \{5, 30, 53\}$ covers all $68$ open
+  values at $v = 11$ (\texttt{theorem\_spectrum\_all\_101}, Figure~\ref{fig:spectrum}).
 \end{itemize}
+
+\begin{remark}[Erratum / Coefficient-Field Correction for $D_5(11)$]\label{rem:d511-erratum}
+An earlier draft of this preprint loosely placed the displayed $D_5(11)$ construction inside
+$\Q(\zeta_5)$. Under ordinary complex conjugation, any self-conjugate $b \in \Q(\zeta_5)$
+must lie in the maximal real subfield $\Q(\zeta_5)^+ = \Q(\sqrt{5})$, where every square has
+nonnegative field norm $N_{\Q(\sqrt{5})/\Q}(b^2) \ge 0$. However, combining $2a^2 + b^2 = 1$
+with $a^2 = b^2(z + z^4)$ and $z + z^4 = (-1 \pm \sqrt{5})/2$ forces
+$b^2 = \pm 1/\sqrt{5}$, whose norm from $\Q(\sqrt{5})$ to $\Q$ is $-1/5 < 0$. Hence
+$b \notin \Q(\zeta_5)$: $\zeta_5 = e^{2\pi i/5}$ supplies the cyclotomic phase, while the
+real amplitudes $(a, b) = (\sqrt{(5-\sqrt{5})/10},\, 5^{-1/4})$ generate the larger degree-$16$
+coefficient field $\Q(\zeta_5, a, b) = \Q(\zeta_5, 5^{-1/4}, i) = \Q(\sqrt{5}, b, a, i)$
+matching \texttt{NonVacuity.Q5baI}.
+\end{remark}
 
 \begin{figure}[t]
 \centering
@@ -375,39 +497,51 @@ unordered pair $\{i, j\}$ and proving pairwise ray distinctness of all $n(n+1)/2
 entries.
 \end{proof}
 
-\subsection{Crystal 1 ($n = 7$): Genus-$0$ Rational Curve and Exact Fubini--Study Geometry}
+\subsection{Crystal 1 ($n = 7$): Rational $1$-Parameter $\Z_7$-Cyclic Family and Exact Fubini--Study Geometry}
 
 On $G = \Z_7$, choosing the signed $3$-amplitude pattern $M_7(a, b, c)$ with off-diagonal
 rows $1\dots 6$ containing amplitudes $\{0, \pm a, \pm b, \pm c\}$ (Figure~\ref{fig:crystals}(a))
-reduces Proposition~\ref{prop:group-tensor} to the algebraic curve
+reduces Proposition~\ref{prop:group-tensor} inside this specific $\Z_7$-cyclic
+\texttt{groupTensor} ansatz (a proper subfamily of order-$7$ $\MCISQLS$, not the entire
+class) to the affine algebraic curve $C_7 \subset \mathbb{A}^3$:
 \begin{equation}\label{eq:m7-curve}
   3a^2 + b^2 + c^2 = 1, \qquad (a - b)c = a(a + b), \qquad abc \neq 0.
 \end{equation}
-Any self-adjoint solution $(a,b,c) \in K^3$ of~\eqref{eq:m7-curve} generates an $\MCISQLS(7)$
+Any self-conjugate solution $(a,b,c) \in K^3$ ($a^* = a, b^* = b, c^* = c$, $abc \neq 0$)
+of~\eqref{eq:m7-curve} generates an $\MCISQLS(7)$ in this cyclic family
 (\texttt{theorem\_\allowbreak mcisqls\_\allowbreak 7\_\allowbreak family}). Probing the tangent
 bundle of~\eqref{eq:m7-curve} via exact forward-mode dual-number automatic differentiation
-in Eshkol~v1.3.6-evolve revealed a remarkable algebraic factorization: setting $a = t b$
-yields $c = t(t+1)b/(t-1)$, and the unnormalized squared norm becomes an exact polynomial
-square,
+in Eshkol~v1.3.6-evolve revealed an exact polynomial-square factorization: setting $a = t b$
+gives $c = t(t+1)b/(t-1)$, and
 \[
   3t^2 + 1 + \left(\frac{t(t+1)}{t - 1}\right)^{\!2}
   = \frac{4t^4 - 4t^3 + 5t^2 - 2t + 1}{(t - 1)^2}
-  = \left(\frac{2t^2 - t + 1}{t - 1}\right)^{\!2}.
+  = \left(\frac{2t^2 - t + 1}{t - 1}\right)^{\!2},
 \]
-Because the discriminant of $D(t) = 2t^2 - t + 1$ is $-7 < 0$, $D(t) > 0$ for all $t \in \R$.
-This immediately proves that~\eqref{eq:m7-curve} is a \emph{genus-$0$ rational curve}
-admitting the global rational parameterization
+factoring~\eqref{eq:m7-curve} into two antipodal irreducible branches
+$2a^2 - ab + b^2 = \pm(a - b)$ related by overall sign $(a,b,c) \mapsto (-a,-b,-c)$ (hence
+defining the same projective rays in $M_7$). Because the discriminant of $D(t) = 2t^2 - t + 1$
+is $-7 < 0$, $D(t) > 0$ for all $t \in \R$. Over any $*$-field $K$ and any self-conjugate
+$t \in K$ ($t^* = t$) satisfying $t \neq 0$, $t - 1 \neq 0$, $t + 1 \neq 0$, and
+$2t^2 - t + 1 \neq 0$, the rational parameterization
 \begin{equation}\label{eq:genus0}
   a(t) = \frac{t(t-1)}{2t^2 - t + 1}, \qquad
   b(t) = \frac{t - 1}{2t^2 - t + 1}, \qquad
-  c(t) = \frac{t(t+1)}{2t^2 - t + 1},
+  c(t) = \frac{t(t+1)}{2t^2 - t + 1}
 \end{equation}
-yielding an exact rational $\MCISQLS(7)$ over $\Q$ for \emph{every}
-$t \in \Q \setminus \{0, \pm 1\}$ (\texttt{theorem\_\allowbreak mcisqls\_\allowbreak 7\_\allowbreak genus0\_\allowbreak curve};
-for example, $t = 2 \mapsto (2/7, 1/7, 6/7)$, $t = 3 \mapsto (3/8, 1/8, 3/4)$,
+yields an exact $\MCISQLS(7)$ in the $\Z_7$-cyclic family
+(\texttt{theorem\_\allowbreak mcisqls\_\allowbreak 7\_\allowbreak genus0\_\allowbreak curve});
+in particular, over $\Q$ it holds for every rational or integer parameter
+$t \in \Q \setminus \{0, 1, -1\}$ (with $t \in \{0, 1, -1\}$ explicitly excluded, and e.g.\
+$t = 2 \mapsto (2/7, 1/7, 6/7)$, $t = 3 \mapsto (3/8, 1/8, 3/4)$,
 $t = 4 \mapsto (12/29, 3/29, 20/29)$).
+As a separate algebraic-geometry observation outside Lean, the rational map~\eqref{eq:genus0}
+and its inverse $t = a/b$ establish a birational equivalence between the projective closure
+of each component $2a^2 - ab + b^2 = \pm(a - b)$ of~\eqref{eq:m7-curve} and $\mathbb{P}^1$,
+showing that its smooth projective model has genus~$0$ (Lean formalizes the rational
+parameterization directly rather than algebraic-curve genus).
 
-\begin{theorem}[Exact Quantum Geometric Tensor of the $\MCISQLS(7)$ Manifold]\label{thm:qgtl}
+\begin{theorem}[Exact Quantum Geometric Tensor of the Rational $\Z_7$-Cyclic $\MCISQLS(7)$ Curve]\label{thm:qgtl}
 For every row $r \in \{1, \dots, 6\}$ of the generator $M_7(t)$ along~\eqref{eq:genus0},
 the state $\ket{\psi_r(t)} \in \R^7$ satisfies:
 \begin{enumerate}[leftmargin=2em]
@@ -441,8 +575,9 @@ $< 10^{-90}$.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_mcisqls7_manifold_qgtl.pdf}
-\caption{(a)~Genus-$0$ rational parameterization~\eqref{eq:genus0} of the $\MCISQLS(7)$
-manifold with exact rational lattice points highlighted. (b)~Exact Fubini--Study metric
+\caption{(a)~Rational parameterization~\eqref{eq:genus0} of the $\Z_7$-cyclic $\MCISQLS(7)$
+curve~\eqref{eq:m7-curve} ($t \in \Q \setminus \{0, 1, -1\}$) with sample rational lattice
+points highlighted. (b)~Exact Fubini--Study metric
 $g_{tt}(t) = 4/(2t^2 - t + 1)^2$ peaking at $t = 1/4$ ($g_{tt} = 256/49$) and projective
 geodesic arc length $L = 4\pi/\sqrt{7}$.}
 \label{fig:manifold}
@@ -539,7 +674,7 @@ two-generator order/conjugation analysis likewise eliminates $S_3, D_5, A_4$, an
 $F_{21} = \Z_7 \rtimes \Z_3$. Thus none of the seven non-abelian groups of order $\le 12$
 nor $F_{21}$ admits a Construction~3.2 pair.
 
-\textbf{(4)~Optimal abelian witnesses ($|G| = 9, 11$) and first non-abelian witness ($\operatorname{Heis}(\F_3)$, $|G| = 27$):}
+\textbf{(4)~Optimal abelian witnesses ($|G| = 9, 11$) and explicit non-abelian witness ($\operatorname{Heis}(\F_3)$, $|G| = 27$):}
 On $\F_9 = \Z_3 \times \Z_3$ (indexed $3a + b \in \{0,\dots,8\}$),
 \[
   \theta_{\F_9} = [0, 3, 6, 2, 7, 4, 1, 8, 5], \qquad
@@ -562,6 +697,9 @@ polynomial FPF automorphism $\eta(x,y,z) = (x+y,\, x,\, 2z + 2x^2 + xy) \bmod 3$
 \]
 satisfies all Construction~3.2 axioms with full-rank graph
 $|\langle \Gamma(\theta_{\operatorname{Heis}}) \rangle| = 729 = 27^2$.
+We record this as an explicit machine-checked non-abelian Construction~3.2 witness; its
+priority relative to prior literature on non-abelian orthomorphisms, complete mappings, or
+equivalent formulations is unknown, as we did not conduct an exhaustive literature search.
 All abelian and non-abelian claims are kernel-checked in \texttt{Solution} via
 \texttt{theorem\_\allowbreak mcoqls\_\allowbreak obstructions\_\allowbreak and\_\allowbreak witnesses}
 and
@@ -623,17 +761,34 @@ is cross-verified across five independent layers:
 
 \subsection{Limitations and Open Questions}
 \begin{enumerate}[leftmargin=2em]
-  \item While \texttt{NonVacuity.nonvacuity\_d5\_card\_11} now provides an explicit
-  constructive $4$-step Lean \texttt{StarField} tower for $D_5(11)$, constructing a
-  concrete algebraic \texttt{StarField} tower for $D_5(20)$ remains open inside
-  \texttt{NonVacuity.lean} ($D_5(20)$ is 6-kernel checked over arbitrary $*$-fields and
-  verified over $\C$ to $80$-digit \texttt{mpmath} precision with residual $< 10^{-50}$).
+  \item While \texttt{NonVacuity.\allowbreak nonvacuity\_\allowbreak d5\_\allowbreak card\_\allowbreak 11}
+  constructs an explicit $4$-step Lean \texttt{StarField} tower
+  (\texttt{Q5baI} $= \Q(\sqrt{5}, b, a, i) = \Q(\zeta_5, 5^{-1/4}, i)$) for $D_5(11)$
+  (see Remark~\ref{rem:d511-erratum} for the coefficient-field correction), constructing a
+  concrete algebraic \texttt{StarField} tower and formal Lean cardinality proof
+  (\texttt{Has\allowbreak Cardinality}) for $D_5(20)$ remains open inside
+  \texttt{NonVacuity.lean} (Lean's
+  \texttt{theorem\_\allowbreak d5\_\allowbreak card\_\allowbreak 20} proves
+  \texttt{Is\allowbreak Punctured\allowbreak Array} conditionally on $(h, \widehat{h})$
+  satisfying~\eqref{eq:d5-20-mod}; the $20$ pairwise distinct off-diagonal rays for the
+  $v = 9$ spectrum application are established outside Lean via the closed-form complex
+  radical witness $h = (1, q_g q_a, i q_a q_b, q_g q_b)$ with
+  $|\langle u|v\rangle|^2 \in \{0, 1/3\}$ and $100$-digit \texttt{mpmath} checks).
+  \item Similarly, \texttt{theorem\_\allowbreak d5\_\allowbreak card\_\allowbreak 11} and
+  \texttt{theorem\_\allowbreak qls7\_\allowbreak real\_\allowbreak o4\_\allowbreak and\_\allowbreak comp34}
+  verify the structural predicates (\texttt{Is\allowbreak Punctured\allowbreak Array},
+  \texttt{IsONB}, and \texttt{IsQLS}) conditional on their stated hypotheses without
+  formalizing \texttt{Has\allowbreak Cardinality} inside those compared Lean targets, and
+  \texttt{theorem\_\allowbreak spectrum\_\allowbreak all\_\allowbreak 101} is a finite
+  arithmetic covering lemma over cited literature base
+  squares~\cite{ZhangLvCao2026QLS,DasKumar2026}.
   \item $\MCOQLS$ obstructions for $\Z_7$, $\Z_2 \times \Z_4$, and $\Z_2^3$ are DRAT-certified
   in Safe Rust rather than replayed inside the Lean kernel via LRAT.
   \item Existence of primitive prime $\MCISQLS(p)$ for $p \ge 13$ (outside the multiplicative
   closure semigroup generated by $\{7, 8, 9, 11, 4k+2\}$) and non-abelian $\MCOQLS$
-  classification for intermediate orders $14 \le |G| \le 26$ (where $|G| = 27$ is now closed
-  by $\operatorname{Heis}(\F_3)$) remain open.
+  classification for intermediate orders $14 \le |G| \le 26$ (where $|G| = 27$ has an
+  explicit witness on $\operatorname{Heis}(\F_3)$ whose priority relative to prior
+  literature on non-abelian orthomorphisms is unknown) remain open.
   \item Zero ($0/1{,}900$) grand open problems in the Open Problems Mega-Atlas are claimed
   retired (\texttt{docs/MEGA\_ATLAS\_CROSSWALK.md}).
 \end{enumerate}

@@ -27,7 +27,7 @@ See [`CLAIMS.md`](../CLAIMS.md) for the strict 4-tier epistemic boundary table s
 
 ### 5. Why are Eshkol, Moonlab, QGTL, QRNG, NASM, C11, C++20, Zig, and Rust all included?
 Each engine serves a distinct, non-redundant mathematical role:
-- **Eshkol AD** discovered the exact genus-0 rational parameterization of the `MCISQLS(7)` curve.
+- **Eshkol AD** discovered the exact rational parameterization of our `ℤ_7`-cyclic `MCISQLS(7)` curve (`3a²+b²+c²=1, (a-b)c=a(a+b)`).
 - **Moonlab (`libquantumsim`)** simulates the literal 9-qubit tripartite Choi/QLS state of `MCISQLS(8)` (`8 = 2³`), verifying 1-uniformity (`S(A)=S(B)=S(C)=3.0` bits).
 - **QGTL** computes the projective Fubini-Study metric `g_tt(t) = 4/(2t² - t + 1)²` and geodesic arc length `4π/√7`.
 - **QRNG** runs a CHSH Bell-certified statistical generator (`S > 2.8`) driving 10,000 adversarial mutations against `MCISQLS(7)`.

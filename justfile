@@ -7,7 +7,7 @@ set shell := ["pwsh", "-NoProfile", "-Command"]
 # Clean-clone full end-to-end reproduction pipeline (B01)
 reproduce: verify-lean verify-rust verify-zig verify-python lint
 
-# Build and verify all 15 Lean 4.35.0 headline theorems + axiom audit + 6-kernel comparator
+# Build and verify all 17 Lean 4.35.0 headline theorems + axiom audit + 6-kernel comparator
 verify-lean:
     cd lean && lake build --wfail && lake env lean VerifyAxioms.lean && lake env leanchecker --fresh Solution && lake comparator --config comparator.json --paranoid --inadvisably-no-sandbox
 

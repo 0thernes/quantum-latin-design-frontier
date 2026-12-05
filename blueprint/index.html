@@ -167,12 +167,13 @@
     </section>
 
     <section aria-labelledby="sec-explorer">
-      <h2 id="sec-explorer">2. Interactive Genus-0 MCISQLS(7) Curve &amp; QGTL Fubini–Study Explorer</h2>
+      <h2 id="sec-explorer">2. Interactive Rational Z<sub>7</sub>-Cyclic MCISQLS(7) Curve &amp; QGTL Fubini–Study Explorer</h2>
       <div class="explorer">
         <p style="margin-top:0;color:var(--muted);">
-          Explore the exact genus-0 rational parameterization discovered via Eshkol forward-mode AD:
+          Explore the rational 1-parameter family inside the specified Z<sub>7</sub>-cyclic <code>groupTensor</code> ansatz <code>matM7(a, b, c)</code> along the curve
+          <code>3a² + b² + c² = 1, (a - b)c = a(a + b)</code> (for <code>star t = t</code> and <code>t, t - 1, t + 1, 2t² - t + 1 ≠ 0</code>; integers <code>0, 1, -1</code> excluded):
           <code>(a, b, c) = (t(t-1), t-1, t(t+1)) / (2t² - t + 1)</code> with exact Fubini–Study metric
-          <code>g_tt(t) = 4 / (2t² - t + 1)²</code> and projective geodesic arc length <code>L = 4π/√7 ≈ 4.7496416469</code>.
+          <code>g_tt(t) = 4 / (2t² - t + 1)²</code> and projective geodesic arc length <code>L = 4π/√7 ≈ 4.7496416469</code> (genus 0 via external birational inverse <code>t = a/b</code>).
         </p>
         <div class="controls">
           <label for="t-slider"><strong>Parameter t:</strong> <span id="t-readout">2.00</span></label>
@@ -204,23 +205,23 @@
 
   <script>
     const THEOREMS = [
-      { id: "theorem_qls23_card_528", link: "link1", module: "QLDF.SpectrumHadamard", deps: ["phiHadamard_isQLS", "b23_mono"], field: "Q(sqrt(-23))", desc: "Closes v=23 (c=528, 1/1 Table 6 open) via circulant Bjorck B_23 with transposition (1 2)." },
-      { id: "theorem_qls7_card_41", link: "link1", module: "QLDF.SpectrumHadamard", deps: ["phiHadamard_isQLS"], field: "Q(sqrt(-7))", desc: "Exact QLS(7) of cardinality 41 via Bjorck B_7 Hadamard matrix." },
-      { id: "theorem_qls7_card_45", link: "link1", module: "QLDF.SpectrumHadamard", deps: ["phiHadamard_isQLS"], field: "Q(sqrt(-3))", desc: "Exact QLS(7) of cardinality 45 via Petrescu P_7(1) over Eisenstein integers." },
-      { id: "theorem_d5_card_11", link: "link1", module: "QLDF.SpectrumClosures", deps: ["diagExt_isQLS", "NonVacuity.nonvacuity_d5_card_11"], field: "Q(sqrt(5), b, a, i)", desc: "Exact cyclotomic-5 punctured array D_5(11) + QLS(5) diagonal extension, constructively inhabited by a 4-step quadratic tower." },
-      { id: "theorem_d5_card_20", link: "link1", module: "QLDF.SpectrumClosures", deps: ["cyclicSchurPunctured_isPunctured"], field: "C (80-digit)", desc: "Multiplicative-order Hankel-circulant punctured array D_5(20) closing v=9." },
-      { id: "theorem_qls7_real_o4_and_comp34", link: "link1", module: "QLDF.SpectrumClosures", deps: ["IsONB", "p4Apply"], field: "R / Q(i)", desc: "Real O(4) crystal (c=38,40,42) and Z_4-covariant comp(3,4) crystal (c=37,39) for v=7." },
-      { id: "theorem_bridge_isQLS", link: "link1", module: "QLDF.QuantumLatin", deps: ["IsQLS", "IsPuncturedArray"], field: "Any StarField K", desc: "General (k+1, k) QLS Bridge theorem for all k >= 1 with exact cardinality additivity." },
-      { id: "theorem_spectrum_all_101", link: "link1", module: "QLDF.SpectrumClosures", deps: ["theorem_bridge_isQLS"], field: "Nat arithmetic", desc: "Complete arithmetic closure of all 101 Table 6 open cases (19 + 13 + 68 + 1 = 101)." },
-      { id: "theorem_mcisqls_7_family", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["groupTensor_isMCISQLS"], field: "Any StarField K", desc: "Infinite continuous real MCISQLS(7) curve 3a^2+b^2+c^2=1, (a-b)c=a(a+b)." },
+      { id: "theorem_qls23_card_528", link: "link1", module: "QLDF.SpectrumHadamard", deps: ["phiHadamard_isQLS", "b23_mono"], field: "Q(sqrt(-23))", desc: "Closes v=23 (c=528, 1/1 Table 6 open) via circulant Bjorck B_23 with unstarred second factor B_23(sigma(r), j), sigma = (1 2)." },
+      { id: "theorem_qls7_card_41", link: "link1", module: "QLDF.SpectrumHadamard", deps: ["phiHadamard_isQLS"], field: "Q(sqrt(-7))", desc: "Exact QLS(7) of cardinality 41 via Bjorck B_7 Hadamard matrix (starred second factor)." },
+      { id: "theorem_qls7_card_45", link: "link1", module: "QLDF.SpectrumHadamard", deps: ["phiHadamard_isQLS"], field: "Q(sqrt(-3))", desc: "Exact QLS(7) of cardinality 45 via Petrescu P_7(1) over Eisenstein integers (starred second factor)." },
+      { id: "theorem_d5_card_11", link: "link1", module: "QLDF.SpectrumClosures", deps: ["diagExt_isQLS", "NonVacuity.nonvacuity_d5_card_11"], field: "Q(zeta_5, 5^(-1/4), i)", desc: "Punctured array D_5(11) + QLS(5) diagonal extension, constructively inhabited by degree-16 4-step quadratic tower Q5baI = Q(sqrt(5), b, a, i) (zeta_5 supplies phase; b = 5^(-1/4) not in Q(zeta_5))." },
+      { id: "theorem_d5_card_20", link: "link1", module: "QLDF.SpectrumClosures", deps: ["cyclicSchurPunctured_isPunctured"], field: "C (exact radical + 100-digit)", desc: "IsPuncturedArray for Hankel-circulant D_5(20) conditional on unit-modulus (h, hd) with phase-shifted inverse DFTs; 20 distinct rays proved outside Lean via exact radical witness (|<u|v>|^2 in {0, 1/3})." },
+      { id: "theorem_qls7_real_o4_and_comp34", link: "link1", module: "QLDF.SpectrumClosures", deps: ["IsONB", "p4Apply"], field: "R / Q(i)", desc: "IsONB for realO4_V (requiring balance equation r0^2 c3^2 + r1^2 c1^2 = r0^2 s3^2 + r1^2 s1^2) and IsQLS for comp34QLS7 (given prescribed 2- and 5-vector ONB inputs); cardinalities {37..40,42} outside Lean." },
+      { id: "theorem_bridge_isQLS", link: "link1", module: "QLDF.QuantumLatin", deps: ["IsQLS", "IsPuncturedArray"], field: "Any StarField K", desc: "General (k+1, k) QLS Bridge IsQLS requiring phase matching B(i,k) = ph(i) A(k,i) (C upper-left V2, truncated A/B in V1, matched diagonal in V1, punctured D off-diagonal lower-right V2); additivity separate." },
+      { id: "theorem_spectrum_all_101", link: "link1", module: "QLDF.SpectrumClosures", deps: ["theorem_bridge_isQLS"], field: "Nat arithmetic", desc: "Finite arithmetic covering lemma for all 101 Table 6 open values (19 + 13 + 68 + 1 = 101) over cited literature base squares." },
+      { id: "theorem_mcisqls_7_family", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["groupTensor_isMCISQLS"], field: "Any StarField K", desc: "1-parameter algebraic curve 3a^2+b^2+c^2=1, (a-b)c=a(a+b) inside the specified Z_7-cyclic groupTensor ansatz matM7." },
       { id: "theorem_mcisqls_7_ratK", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["theorem_mcisqls_7_family"], field: "Q = RatK (0 hyps)", desc: "Concrete zero-hypothesis rational MCISQLS(7) at (2/7, 1/7, 6/7) over Q." },
-      { id: "theorem_mcisqls_7_genus0_curve", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["theorem_mcisqls_7_family"], field: "Any StarField K", desc: "Eshkol-discovered genus-0 rational parameterization (t(t-1), t-1, t(t+1))/(2t^2-t+1)." },
-      { id: "theorem_mcisqls_8_complex", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["groupTensor_isMCISQLS"], field: "Q(sqrt(5),sqrt(6),i)", desc: "First-ever MCISQLS(n) for n = 0 mod 4 (n=8, 9-qubit 1-uniform S=3 bits in Moonlab)." },
+      { id: "theorem_mcisqls_7_genus0_curve", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["theorem_mcisqls_7_family"], field: "Any StarField K", desc: "Rational 1-parameter Z_7-cyclic family (t(t-1), t-1, t(t+1))/(2t^2-t+1) for star t = t, t, t-1, t+1, 2t^2-t+1 != 0 (excludes t in {0, 1, -1}; genus 0 external remark via t = a/b)." },
+      { id: "theorem_mcisqls_8_complex", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["groupTensor_isMCISQLS"], field: "Q(sqrt(5),sqrt(6),i)", desc: "Explicit complex MCISQLS(8) for n = 0 mod 4 (9-qubit 1-uniform S=3 bits in Moonlab)." },
       { id: "theorem_mcisqls_9_golden", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["groupTensor_isMCISQLS"], field: "Q(sqrt(5))", desc: "Golden-Ratio real MCISQLS(9) (n = 1 mod 4) on Z_3 x Z_3 in (1/6)Z[sqrt(5)]." },
       { id: "theorem_mcisqls_11_flat", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["groupTensor_isMCISQLS", "m11_orth_int"], field: "Q = RatK (0 hyps)", desc: "Flat pure-rational +-1/3 primitive prime MCISQLS(11) crystal (cardinality 66, zero square roots) over any StarField with 3 != 0 and Q." },
       { id: "theorem_mcisqls_multiplicative_closure", link: "link2", module: "QLDF.MCISQLSCrystals", deps: ["blockTensorMCISQLS_core"], field: "Any StarField K", desc: "Universal parity-free closure MCISQLS(n) x MCISQLS(m) x MCQLS(m) -> MCISQLS(nm)." },
       { id: "theorem_mcoqls_obstructions_and_witnesses", link: "link3", module: "QLDF.MCOQLS", deps: ["zmod_even_no_orthomorphism"], field: "Abelian groups", desc: "Infinite Z_{2k} obstruction, Z_3/Z_2^2/Z_5 UNSAT, and exact optimal F_9 & Z_11 SAT witnesses." },
-      { id: "theorem_mcoqls_nonabelian_frontier", link: "link3", module: "QLDF.MCOQLS", deps: ["aut_isOrthomorphism_iff_fpf", "c32_sat_heis3"], field: "Non-abelian groups", desc: "Universal FPF-automorphism theorem, complete obstruction across all 7 non-abelian groups of order <= 12 + F_21, and first-ever non-abelian witness on Heis(F_3) (|G|=27, span=729)." }
+      { id: "theorem_mcoqls_nonabelian_frontier", link: "link3", module: "QLDF.MCOQLS", deps: ["aut_isOrthomorphism_iff_fpf", "c32_sat_heis3"], field: "Non-abelian groups", desc: "Universal FPF-automorphism theorem, complete obstruction across all 7 non-abelian groups of order <= 12 + F_21, and explicit non-abelian witness on Heis(F_3) (|G|=27, span=729; priority unknown)." }
     ];
 
     const grid = document.getElementById("theorem-grid");

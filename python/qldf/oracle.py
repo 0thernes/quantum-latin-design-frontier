@@ -4,12 +4,12 @@
 
 Independently verifies every headline theorem across all three linked 2026 frontiers:
   1. Chain Link 1 (arXiv:2607.19969v2 Table 6): all 101 remaining open QLS cardinality cases.
-  2. Chain Link 2 (arXiv:2609.24653v1): breaking the n ≡ 2 (mod 4) barrier via exact
-     MCISQLS(7) genus-0 rational curve + Fubini-Study metric g_tt = 4/(2t^2 - t + 1)^2 &
-     geodesic arc length 4*pi/sqrt(7), MCISQLS(8) in (1/6)Z[i,sqrt(5),sqrt(6)] (9-qubit
-     1-uniform state S(A)=S(B)=S(C)=3 bits), MCISQLS(9) in (1/6)Z[sqrt(5)], and parity-free
-     multiplicative closure.
-  3. Chain Link 3 (arXiv:2609.29070v1): MCOQLS Construction 3.2 obstructions & F_9, Z_11 witnesses.
+  2. Chain Link 2 (arXiv:2609.24653v1): breaking the n ≡ 2 (mod 4) barrier via our rational
+     1-parameter MCISQLS(7) family inside the Z_7-cyclic groupTensor ansatz (curve 3a^2+b^2+c^2=1,
+     (a-b)c=a(a+b)) + Fubini-Study metric g_tt = 4/(2t^2 - t + 1)^2 & geodesic arc length 4*pi/sqrt(7),
+     MCISQLS(8) in (1/6)Z[i,sqrt(5),sqrt(6)] (9-qubit 1-uniform state S(A)=S(B)=S(C)=3 bits),
+     MCISQLS(9) in (1/6)Z[sqrt(5)], flat rational +-1/3 MCISQLS(11) over Q, and multiplicative closure.
+  3. Chain Link 3 (arXiv:2609.29070v1): MCOQLS Construction 3.2 obstructions & F_9, Z_11, Heis(F_3) witnesses.
 """
 
 from __future__ import annotations
@@ -40,23 +40,26 @@ def _is_nqr(p: int, x: int) -> bool:
 
 
 def verify_qls23_card528() -> dict[str, Any]:
-    """Exact verification of QLS(23) c=528 via B_23 over Z[sqrt(-23)] (cleared denom 12)."""
+    """Exact verification of QLS(23) c=528 via Lean's unstarred B_23(i, r) * B_23(sigma(r), j) over Z[sqrt(-23)]."""
     p = 23
-    # a = (-11 + sqrt(-23)) / 12, 12*1 = (12,0), 12*a = (-11, 1), 12*a* = (-11, -1)
+    # a = (-11 + sqrt(-23)) / 12 => cleared denominator 12^2 = 144:
+    # 144*1 = (144, 0), 144*a = (-132, 12), 144*a^2 = (98, -22)
     perm = [0, 2, 1] + list(range(3, p))
     exp_tbl = [
-        [[(1 if _is_nqr(p, k - i) else 0) - (1 if _is_nqr(p, j - perm[k]) else 0) for k in range(p)] for j in range(p)]
+        [[(1 if _is_nqr(p, k - i) else 0) + (1 if _is_nqr(p, j - perm[k]) else 0) for k in range(p)] for j in range(p)]
         for i in range(p)
     ]
-    vec_re = [[[12 if exp_tbl[i][j][k] == 0 else -11 for k in range(p)] for j in range(p)] for i in range(p)]
-    vec_im = [[[0 if exp_tbl[i][j][k] == 0 else exp_tbl[i][j][k] for k in range(p)] for j in range(p)] for i in range(p)]
+    re_lut = (144, -132, 98)
+    im_lut = (0, 12, -22)
+    vec_re = [[[re_lut[exp_tbl[i][j][k]] for k in range(p)] for j in range(p)] for i in range(p)]
+    vec_im = [[[im_lut[exp_tbl[i][j][k]] for k in range(p)] for j in range(p)] for i in range(p)]
 
     def qdot(ar: list[int], ai: list[int], br: list[int], bi: list[int]) -> tuple[int, int]:
         re = sum(ar[k] * br[k] + 23 * ai[k] * bi[k] for k in range(p))
         im = sum(ar[k] * bi[k] - ai[k] * br[k] for k in range(p))
         return re, im
 
-    norm = 23 * 144
+    norm = 23 * 144 * 144
     for i in range(p):
         for j1 in range(p):
             for j2 in range(p):
@@ -71,7 +74,13 @@ def verify_qls23_card528() -> dict[str, Any]:
             sig = tuple(exp_tbl[i][j][k] - e0 for k in range(p))
             rays.add(sig)
     assert len(rays) == 528, f"Expected 528 rays, got {len(rays)}"
-    return {"order": 23, "cardinality": 528, "inner_products_checked": 2 * 23 * 23 * 23, "exact": True}
+    return {
+        "order": 23,
+        "cardinality": 528,
+        "second_factor": "unstarred_B23_sigma",
+        "inner_products_checked": 2 * 23 * 23 * 23,
+        "exact": True,
+    }
 
 
 def verify_qls7_hadamards() -> dict[str, Any]:
@@ -124,12 +133,214 @@ def verify_qls7_hadamards() -> dict[str, Any]:
     return {"qls7_b7_card": 41, "qls7_p7_card": 45, "exact": True}
 
 
+def _verify_d5_20_exact_algebra() -> dict[str, Any]:
+    """Exact Fraction-arithmetic proof over Q[s2,s3,s5,u,p,I]/(s2^2-2,s3^2-3,s5^2-5,u^2-2s5,p^2-s5-2,I^2+1) -> C.
+
+    Proves that the explicit closed-form radical witness h = (1, q_g q_a, i q_a q_b, q_g q_b)
+    satisfies all Lean theorem_d5_card_20 hypotheses identically over C and produces 20 strictly
+    pairwise distinct off-diagonal rays with exact squared overlaps |<u|v>|^2 in {0, 1/3}.
+    """
+    Alg = dict[int, Fraction]
+
+    def add(a: Alg, b: Alg) -> Alg:
+        res = dict(a)
+        for k, v in b.items():
+            nv = res.get(k, Fraction(0)) + v
+            if nv:
+                res[k] = nv
+            elif k in res:
+                del res[k]
+        return res
+
+    def scale(a: Alg, c: Fraction) -> Alg:
+        if c == 0:
+            return {}
+        return {k: v * c for k, v in a.items()}
+
+    def mul_basis(i: int, j: int) -> Alg:
+        mask = i ^ j
+        coeff = Fraction(1)
+        if (i & 1) and (j & 1):
+            coeff *= 2
+        if (i & 2) and (j & 2):
+            coeff *= 3
+        if (i & 32) and (j & 32):
+            coeff = -coeff
+        terms: list[tuple[int, Fraction]] = [(mask, coeff)]
+        if (i & 4) and (j & 4):
+            terms = [(m, c * 5) for m, c in terms]
+        if (i & 8) and (j & 8):
+            nt: list[tuple[int, Fraction]] = []
+            for m, c in terms:
+                if m & 4:
+                    nt.append((m ^ 4, c * 10))
+                else:
+                    nt.append((m | 4, c * 2))
+            terms = nt
+        if (i & 16) and (j & 16):
+            nt = []
+            for m, c in terms:
+                nt.append((m, c * 2))
+                if m & 4:
+                    nt.append((m ^ 4, c * 5))
+                else:
+                    nt.append((m | 4, c))
+            terms = nt
+        res: Alg = {}
+        for m, c in terms:
+            nv = res.get(m, Fraction(0)) + c
+            if nv:
+                res[m] = nv
+            elif m in res:
+                del res[m]
+        return res
+
+    mul_tbl = [[mul_basis(i, j) for j in range(64)] for i in range(64)]
+
+    def mul(a: Alg, b: Alg) -> Alg:
+        res: Alg = {}
+        for i, vi in a.items():
+            row = mul_tbl[i]
+            for j, vj in b.items():
+                prod = vi * vj
+                for m, c in row[j].items():
+                    nv = res.get(m, Fraction(0)) + prod * c
+                    if nv:
+                        res[m] = nv
+                    elif m in res:
+                        del res[m]
+        return res
+
+    def conj(a: Alg) -> Alg:
+        return {k: (-v if (k & 32) else v) for k, v in a.items()}
+
+    def pow_alg(a: Alg, n: int) -> Alg:
+        r: Alg = {0: Fraction(1)}
+        for _ in range(n):
+            r = mul(r, a)
+        return r
+
+    one: Alg = {0: Fraction(1)}
+    s2: Alg = {1: Fraction(1)}
+    s3: Alg = {2: Fraction(1)}
+    s5: Alg = {4: Fraction(1)}
+    u_g: Alg = {8: Fraction(1)}
+    p_g: Alg = {16: Fraction(1)}
+    ii: Alg = {32: Fraction(1)}
+    m_g = mul(p_g, add(s5, {0: Fraction(-2)}))  # sqrt(sqrt(5) - 2) = p*(sqrt(5) - 2)
+
+    # Exact primitive 5th root z = exp(2*pi*i/5) = (sqrt(5)-1)/4 + i*u*(p+m)*sqrt(2)/8
+    z = add(
+        scale(add(s5, {0: Fraction(-1)}), Fraction(1, 4)),
+        scale(mul(mul(mul(ii, u_g), add(p_g, m_g)), s2), Fraction(1, 8)),
+    )
+    assert pow_alg(z, 5) == one
+    assert conj(z) == pow_alg(z, 4)
+    assert add(add(add(add(one, z), pow_alg(z, 2)), pow_alg(z, 3)), pow_alg(z, 4)) == {}
+
+    # Three exact unit-modulus factors q_g, q_a, q_b
+    qg = scale(mul(mul(add(p_g, scale(mul(ii, m_g), Fraction(-1))), u_g), s5), Fraction(1, 10))
+    qa = scale(mul(mul(add(add(s2, {0: Fraction(-1)}), mul(ii, add(s2, one))), s2), s3), Fraction(1, 6))
+    qb = scale(
+        mul(mul(add(add(s3, scale(s2, Fraction(-1))), scale(mul(ii, add(s3, s2)), Fraction(-1))), s2), s5),
+        Fraction(1, 10),
+    )
+    for fac in (qg, qa, qb):
+        assert mul(conj(fac), fac) == one
+
+    h_vec = [one, mul(qg, qa), mul(ii, mul(qa, qb)), mul(qg, qb)]
+    for x in h_vec:
+        assert mul(conj(x), x) == one
+
+    mult5 = [1, 2, 4, 3]
+    inv_mult5 = [0, 1, 3, 2]
+
+    # Exact Lean dft4Inv(I, h)[k] = (1/4) * sum_j I^(k*j) * h[j]
+    def dft4_inv(hv: list[Alg]) -> list[Alg]:
+        out: list[Alg] = []
+        for k in range(4):
+            acc: Alg = {}
+            for j in range(4):
+                acc = add(acc, mul(pow_alg(ii, (k * j) % 4), hv[j]))
+            out.append(scale(acc, Fraction(1, 4)))
+        return out
+
+    def dft4_fwd(cv: list[Alg]) -> list[Alg]:
+        neg_i = scale(ii, Fraction(-1))
+        out: list[Alg] = []
+        for j in range(4):
+            acc: Alg = {}
+            for k in range(4):
+                acc = add(acc, mul(pow_alg(neg_i, (j * k) % 4), cv[k]))
+            out.append(acc)
+        return out
+
+    c_vec = dft4_inv(h_vec)
+    cd_vec = [mul(pow_alg(z, 5 - mult5[k]), c_vec[k]) for k in range(4)]
+    hd_vec = dft4_fwd(cd_vec)
+    for x in hd_vec:
+        assert mul(conj(x), x) == one
+    assert dft4_inv(hd_vec) == cd_vec
+
+    # Build exact Lean cyclicSchurPunctured (d5_20_P z) (d5_20_V I h)
+    p_vec = [pow_alg(z, mult5[r]) for r in range(4)]
+    v_mat = [[c_vec[(inv_mult5[d] + r) % 4] for r in range(4)] for d in range(4)]
+    d_arr: dict[tuple[int, int], list[Alg]] = {}
+    for i in range(5):
+        for j in range(5):
+            if i == j:
+                continue
+            d_idx = ((j + 5 - i) % 5) - 1
+            d_arr[(i, j)] = [mul(pow_alg(p_vec[r], i), v_mat[d_idx][r]) for r in range(4)]
+
+    def inner(uv: list[Alg], vv: list[Alg]) -> Alg:
+        acc: Alg = {}
+        for r in range(4):
+            acc = add(acc, mul(conj(uv[r]), vv[r]))
+        return acc
+
+    for i in range(5):
+        for j1 in range(5):
+            if j1 == i:
+                continue
+            for j2 in range(5):
+                if j2 == i:
+                    continue
+                want = one if j1 == j2 else {}
+                assert inner(d_arr[(i, j1)], d_arr[(i, j2)]) == want
+                assert inner(d_arr[(j1, i)], d_arr[(j2, i)]) == want
+
+    keys = sorted(d_arr.keys())
+    assert len(keys) == 20
+    n_orth = 0
+    n_third = 0
+    for a_i in range(20):
+        for b_i in range(a_i + 1, 20):
+            ip = inner(d_arr[keys[a_i]], d_arr[keys[b_i]])
+            sq = mul(conj(ip), ip)
+            if sq == {}:
+                n_orth += 1
+            elif sq == {0: Fraction(1, 3)}:
+                n_third += 1
+            else:
+                raise AssertionError(f"Unexpected D_5(20) exact squared overlap: {sq}")
+    assert n_orth == 70 and n_third == 120
+    return {
+        "exact_symbolic": True,
+        "ray_cardinality": 20,
+        "orthogonal_pairs": n_orth,
+        "overlap_one_third_pairs": n_third,
+        "exact_squared_overlaps": ["0", "1/3"],
+    }
+
+
 def verify_punctured_d5_and_table6() -> dict[str, Any]:
-    """Verify D_5(11), D_5(20) at 80-digit mpmath precision AND Table 6 101-case arithmetic closure."""
-    mp.mp.dps = 80
+    """Verify D_5(11), D_5(20) symbolically and at 100-digit mpmath precision AND Table 6 101-case closure."""
+    mp.mp.dps = 100
     z = mp.exp(2j * mp.pi / 5)
-    # D_5(11): exact cyclotomic-5 punctured array matching QLDF.SpectrumClosures.d5_11
-    # P = [1, z, 1, z^3], a^2 = b^2 * (z + z^4), 2*a^2 + b^2 = 1
+    # D_5(11): exact punctured array matching QLDF.SpectrumClosures.d5_11
+    # Phase z = exp(2*pi*i/5) gives z + z^4 = (sqrt(5)-1)/2; real amplitudes b = 5^(-1/4),
+    # a = sqrt((5-sqrt(5))/10) = 1/(2*sin(2*pi/5)) lie in Q(sqrt(5), b, a) ⊂ R (composite Q(zeta_5, 5^(-1/4), i)).
     b_sq = 1 / mp.sqrt(5)
     a_sq = (1 - b_sq) / 2
     a_val = mp.sqrt(a_sq)
@@ -180,40 +391,74 @@ def verify_punctured_d5_and_table6() -> dict[str, Any]:
             ray_reps.append(vec)
     assert len(ray_reps) == 11, f"Expected 11 rays for D_5(11), got {len(ray_reps)}"
 
-    # Verify exact cyclotomic algebraic identity for D_5(11) symbolically with SymPy:
-    z_sym = sp.exp(2 * sp.pi * sp.I / 5)
-    c_sym = sp.simplify(sp.re(z_sym + z_sym**4))  # (sqrt(5) - 1) / 2
-    b_sym = sp.sqrt(1 / sp.sqrt(5))
-    a_sym = sp.sqrt((1 - 1 / sp.sqrt(5)) / 2)
+    # Verify exact algebraic identities & field-norm obstruction for D_5(11) symbolically with SymPy:
+    s5_sym = sp.sqrt(5)
+    phi_m = (s5_sym - 1) / 2
+    b_sq_sym = 1 / s5_sym
+    a_sq_sym = (1 - b_sq_sym) / 2
+    b_sym = sp.sqrt(b_sq_sym)
+    a_sym = sp.sqrt(a_sq_sym)
     assert sp.simplify(2 * a_sym**2 + b_sym**2 - 1) == 0
-    assert sp.simplify(a_sym**2 - b_sym**2 * c_sym) == 0
+    assert sp.simplify(a_sym**2 - b_sym**2 * phi_m) == 0
+    # Norm of b^2 = 1/sqrt(5) from Q(sqrt(5)) to Q is -1/5 < 0, proving b not in Q(zeta_5) under complex conjugation:
+    norm_b_sq = sp.simplify(b_sq_sym * (-b_sq_sym))
+    assert norm_b_sq == sp.Rational(-1, 5)
 
-    # Verify D_5(20) Hankel-circulant exact phase equation at 80-digit precision
-    # In Z_5*, powers of 2: [1, 2, 4, 3]; mult5 = [1, 2, 4, 3].
-    # Check existence of unimodular h, hd with z^(5 - mult5[k]) * DFT4^{-1}(h)[k] = DFT4^{-1}(hd)[k]
+    # Verify D_5(20) exact closed-form algebraic witness (Fraction tower -> C) AND 100-digit mpmath check
+    d5_20_exact = _verify_d5_20_exact_algebra()
     mult5 = [1, 2, 4, 3]
-    # Exact closed-form unimodular solution via numerical polish to 80 digits (or direct check of |DFT4(diag(z^{-m}) DFT4^{-1} h)| = 1)
-    # Wait: for h = [1, 1, 1, -1] (flat magnitude 1/2 in DFT4!), DFT4^{-1}(h) has equal moduli 1/2!
-    # Check: DFT4(z^{-m} * DFT4^{-1}(h)) -> test explicit unimodular h = [1, 1, 1, -1] or search!
+    inv_mult5 = [0, 1, 3, 2]
     i_u = mp.mpc(0, 1)
-    dft4 = [[i_u ** ((r * c) % 4) / 2 for c in range(4)] for r in range(4)]
-    idft4 = [[(-i_u) ** ((r * c) % 4) / 2 for c in range(4)] for r in range(4)]
-    # Exact analytical solution for unimodular 4-vector h whose image under D = diag(z^(5-m)) has unimodular DFT4:
-    # Since h = [1, e^{i a}, e^{i b}, e^{i c}], solve with mpmath findroot to 60 digits!
-    def res_fn(t1: mp.mpf, t2: mp.mpf, t3: mp.mpf) -> tuple[mp.mpf, mp.mpf, mp.mpf]:
-        hv = [mp.mpc(1), mp.exp(1j * t1), mp.exp(1j * t2), mp.exp(1j * t3)]
-        u = [sum(idft4[k][m] * hv[m] for m in range(4)) for k in range(4)]
-        du = [z ** (5 - mult5[k]) * u[k] for k in range(4)]
-        hd = [sum(dft4[k][m] * du[m] for m in range(4)) for k in range(4)]
-        return (abs(hd[0]) ** 2 - 1, abs(hd[1]) ** 2 - 1, abs(hd[2]) ** 2 - 1)
+    s2m, s3m, s5m = mp.sqrt(2), mp.sqrt(3), mp.sqrt(5)
+    qgm = (mp.sqrt(s5m + 2) - i_u * mp.sqrt(s5m - 2)) / mp.sqrt(2 * s5m)
+    qam = ((s2m - 1) + i_u * (s2m + 1)) / mp.sqrt(6)
+    qbm = ((s3m - s2m) - i_u * (s3m + s2m)) / mp.sqrt(10)
+    hv = [mp.mpc(1), qgm * qam, i_u * qam * qbm, qgm * qbm]
+    # Exact Lean dft4Inv(I, h)[k] = (1/4) * sum_j I^(k*j) * h[j]
+    c_mp = [sum((i_u ** ((k * j) % 4)) * hv[j] for j in range(4)) / 4 for k in range(4)]
+    cd_mp = [z ** (5 - mult5[k]) * c_mp[k] for k in range(4)]
+    hd_mp = [sum(((-i_u) ** ((j * k) % 4)) * cd_mp[k] for k in range(4)) for j in range(4)]
+    d5_20_unimod_err = max(max(abs(abs(x) - 1) for x in hv), max(abs(abs(x) - 1) for x in hd_mp))
+    assert d5_20_unimod_err < mp.mpf("1e-90"), f"D_5(20) unimodular err too high: {d5_20_unimod_err}"
 
-    sol = mp.findroot(res_fn, (mp.mpf("0.7"), mp.mpf("1.9"), mp.mpf("4.1")))
-    hv = [mp.mpc(1), mp.exp(1j * sol[0]), mp.exp(1j * sol[1]), mp.exp(1j * sol[2])]
-    u = [sum(idft4[k][m] * hv[m] for m in range(4)) for k in range(4)]
-    du = [z ** (5 - mult5[k]) * u[k] for k in range(4)]
-    hd = [sum(dft4[k][m] * du[m] for m in range(4)) for k in range(4)]
-    d5_20_max_err = max(abs(abs(x) - 1) for x in hd)
-    assert d5_20_max_err < mp.mpf("1e-50"), f"D_5(20) precision too low: {d5_20_max_err}"
+    # Build exact Lean cyclicSchurPunctured (d5_20_P z) (d5_20_V I h) at 100 digits and check orthonormality + 20 rays
+    p20 = [z ** mult5[r] for r in range(4)]
+    v20 = [[c_mp[(inv_mult5[d] + r) % 4] for r in range(4)] for d in range(4)]
+    d5_20: list[list[list[mp.mpc] | None]] = [[None for _ in range(5)] for _ in range(5)]
+    for i in range(5):
+        for j in range(5):
+            if i == j:
+                continue
+            d_idx = ((j + 5 - i) % 5) - 1
+            d5_20[i][j] = [(p20[r] ** i) * v20[d_idx][r] for r in range(4)]
+    d5_20_orth_err = mp.mpf(0)
+    for i in range(5):
+        for j1 in range(5):
+            if j1 == i:
+                continue
+            for j2 in range(5):
+                if j2 == i:
+                    continue
+                ur, vr = d5_20[i][j1], d5_20[i][j2]
+                uc, vc = d5_20[j1][i], d5_20[j2][i]
+                assert ur is not None and vr is not None and uc is not None and vc is not None
+                ipr = sum(mp.conj(ur[r]) * vr[r] for r in range(4))
+                ipc = sum(mp.conj(uc[r]) * vc[r] for r in range(4))
+                d5_20_orth_err = max(d5_20_orth_err, abs(ipr - (1 if j1 == j2 else 0)), abs(ipc - (1 if j1 == j2 else 0)))
+    assert d5_20_orth_err < mp.mpf("1e-90"), f"D_5(20) orth err too high: {d5_20_orth_err}"
+
+    d5_20_vecs = [d5_20[i][j] for i in range(5) for j in range(5) if i != j]
+    max_ov20 = mp.mpf(0)
+    for a_i in range(20):
+        va = d5_20_vecs[a_i]
+        assert va is not None
+        for b_i in range(a_i + 1, 20):
+            vb = d5_20_vecs[b_i]
+            assert vb is not None
+            ov = abs(sum(mp.conj(va[r]) * vb[r] for r in range(4)))
+            max_ov20 = max(max_ov20, ov)
+    min_sep20 = 1 - max_ov20
+    assert abs(max_ov20 - 1 / mp.sqrt(3)) < mp.mpf("1e-90")
 
     # Verify Table 6 arithmetic closure: 19 (v=7) + 13 (v=9) + 68 (v=11) + 1 (v=23) = 101
     v7_open = list(range(24, 28)) + list(range(29, 43)) + [45]
@@ -240,9 +485,16 @@ def verify_punctured_d5_and_table6() -> dict[str, Any]:
 
     return {
         "d5_11_symbolic_exact": True,
-        "d5_11_orth_err_80dps": float(d5_11_max_err),
+        "d5_11_coefficient_field": "Q(zeta_5, 5^(-1/4), i) = Q(sqrt(5), b, a, i)",
+        "d5_11_norm_b_sq_over_Q": "-1/5",
+        "d5_11_orth_err_100dps": float(d5_11_max_err),
         "d5_11_ray_cardinality": len(ray_reps),
-        "d5_20_unimodular_err_80dps": float(d5_20_max_err),
+        "d5_20_exact_algebra": d5_20_exact,
+        "d5_20_unimodular_err_100dps": float(d5_20_unimod_err),
+        "d5_20_orth_err_100dps": float(d5_20_orth_err),
+        "d5_20_ray_cardinality": 20,
+        "d5_20_max_pairwise_overlap": float(max_ov20),
+        "d5_20_min_projective_separation": float(min_sep20),
         "table6_closed": {"v7": 19, "v9": 13, "v11": 68, "v23": 1, "total": 101},
     }
 

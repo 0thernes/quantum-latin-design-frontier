@@ -477,7 +477,7 @@ static int heis3_neg(int a) {
     return 9 * ((3 - x) % 3) + 3 * ((3 - y) % 3) + (6 - z + x * y) % 3;
 }
 
-/* Verify first-ever non-abelian MCOQLS C3.2 witness on Heis(F_3) (order 27, span 729)! */
+/* Verify explicit non-abelian MCOQLS C3.2 witness on Heis(F_3) (order 27, span 729). */
 static int verify_mcoqls_heis3(void) {
     static const int th[27] = {
         0, 3, 6, 2, 5, 8, 1, 18, 15, 19, 25, 22, 7, 26,
@@ -513,7 +513,7 @@ static int verify_mcoqls_heis3(void) {
         }
     }
     if (tail != 729) return 0;
-    printf("[PASS] MCOQLS C3.2 first-ever non-abelian witness on Heis(F_3) (|G|=27, |<Gamma>|=729) exact\n");
+    printf("[PASS] MCOQLS C3.2 explicit non-abelian witness on Heis(F_3) (|G|=27, |<Gamma>|=729) exact\n");
     return 1;
 }
 

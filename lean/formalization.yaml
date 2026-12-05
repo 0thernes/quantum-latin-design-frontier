@@ -7,25 +7,39 @@ project:
   name: "Closing the Quantum Latin Square Cardinality Spectrum and Breaking Parity Obstructions for MCISQLS and MCOQLS"
   description: >-
     Zero-Mathlib Lean 4.35.0 formalization (17 Palomar Comparator headline theorems,
-    8 constructive algebraic-field NonVacuity witnesses including the 4-step quadratic
-    StarField tower Q5baI for D_5(11) and RatK = Q, and 3 AdversarialTests refutations
-    = 28 audited declarations strictly within [propext, Classical.choice, Quot.sound])
-    supporting three linked 2026 frontiers in Quantum Combinatorial Design Theory:
+    8 constructive algebraic-field NonVacuity witnesses including the degree-16
+    4-step quadratic StarField tower Q5baI = Q(sqrt(5), b, a, i) = Q(zeta_5, 5^(-1/4), i)
+    for D_5(11) and RatK = Q, and 3 AdversarialTests refutations = 28 audited
+    declarations strictly within [propext, Classical.choice, Quot.sound]) supporting
+    three linked 2026 frontiers in Quantum Combinatorial Design Theory:
     (1) QLS cardinality constructions and arithmetic assembly addressing the 101 open
     Table 6 values across v in {7, 9, 11, 23} (arXiv:2607.19969v2; building on
-    arXiv:2608.12607v1), proving IsQLS and HasCardinality for Bjorck B_23 (c=528),
-    Bjorck B_7 (c=41), and Petrescu P_7(1) (c=45) over any StarField satisfying the
-    stated root equations, IsPuncturedArray + IsQLS(diagExt) for D_5(11) and
-    IsPuncturedArray for D_5(20) (their specific cardinalities 11 and 20 and D_5(20)
-    complex inhabitation are established outside the compared Lean declarations in the
-    paper and 80-digit mpmath oracle), IsONB / IsQLS for the real O(4) and Z_4-covariant
-    comp(3,4) constructions (cardinalities {37,38,39,40,42} remain paper/oracle results),
-    the general (k+1, k) QLS Bridge IsQLS theorem (cardinality additivity is proved
-    separately in QLDF/QuantumLatin.lean), and the finite Nat arithmetic covering lemma
-    theorem_spectrum_all_101 over cited literature base squares;
+    arXiv:2608.12607v1), proving IsQLS and HasCardinality for unstarred Bjorck B_23
+    (B_23(sigma(r), j), c=528), starred Bjorck B_7 (c=41), and starred Petrescu P_7(1)
+    (c=45) over any StarField satisfying the stated root equations, IsPuncturedArray +
+    IsQLS(diagExt) for D_5(11) (phase zeta_5; real amplitudes b = 5^(-1/4),
+    a = sqrt((5-sqrt(5))/10) outside Q(zeta_5) since N_{Q(sqrt(5))/Q}(+-1/sqrt(5)) = -1/5 < 0)
+    and IsPuncturedArray for D_5(20) conditional on two unit-modulus 4-tuples (h, hd)
+    whose inverse DFTs satisfy z^(5 - mult5 k) * dft4Inv I h k = dft4Inv I hd k (Lean
+    alone admits degenerate 4-ray solutions such as h=1, hd=z^4; the 20 distinct rays
+    for v=9 closure are proved outside Lean via an exact closed-form complex radical
+    witness with |<u|v>|^2 in {0, 1/3} and 100-digit mpmath checks), IsONB for realO4_V
+    (requiring the balance equation r0^2 c3^2 + r1^2 c1^2 = r0^2 s3^2 + r1^2 s1^2 and
+    unit-circle/self-conjugacy equations) and IsQLS for comp34QLS7 (given input vectors
+    already satisfying the prescribed 2- and 5-vector ONB hypotheses; cardinalities
+    {37,38,39,40,42} remain paper/oracle results), the general (k+1, k) QLS Bridge
+    IsQLS theorem (requiring entrywise phase-matching B(i,k) = ph(i) A(k,i) with
+    star(ph(i))*ph(i) = 1 and placing C upper-left in V2, truncated A/B in V1, matched
+    A(k,c-k) on lower-right diagonal in V1, and punctured D off-diagonal in lower-right
+    V2; cardinality additivity is proved separately in QLDF/QuantumLatin.lean), and the
+    finite Nat arithmetic covering lemma theorem_spectrum_all_101 over cited literature
+    base squares;
     (2) parity-free MCISQLS(n) constructions across all congruence classes mod 4
-    (arXiv:2609.24653v1), proving IsMCISQLS at n=7 (1-parameter algebraic curve,
-    genus-0 rational parameterization, and concrete RatK = Q witness), n=8
+    (arXiv:2609.24653v1), proving IsMCISQLS for a rational 1-parameter family inside
+    the specified Z_7-cyclic groupTensor ansatz matM7(a,b,c) at n=7 along the curve
+    3a^2 + b^2 + c^2 = 1, (a-b)c = a(a+b) (for star t = t and t, t-1, t+1, 2t^2-t+1 != 0,
+    excluding integers 0, 1, -1; genus 0 is an external algebraic-geometry remark via
+    birational inverse t = a/b; concrete RatK = Q witness at t=2), n=8
     ((1/6)Z[i,sqrt(5),sqrt(6)]), n=9 ((1/6)Z[sqrt(5)] on Z_3 x Z_3), flat pure-rational
     +-1/3 n=11 over RatK = Q, and universal multiplicative closure
     MCISQLS(n) x MCISQLS(m) x MCQLS(m) -> MCISQLS(n*m); and
@@ -33,10 +47,12 @@ project:
     (arXiv:2609.29070v1 Construction 3.2): universal even-cyclic Z_{2k} nonexistence,
     Lean-checked nonexistence on Z_3, Z_2 x Z_2, Z_5, all 7 non-abelian groups of
     order <= 12 (S_3, D_4, Q_8, D_5, A_4, D_6, Dic_3) plus F_21, universal two-sided
-    FPF-automorphism equivalence, and exact Construction 3.2 witnesses on F_9 = Z_3 x Z_3,
-    Z_11, and non-abelian Heis(F_3) of order 27 (linking IsConstruction32Pair to MCOQLS(n)
-    cites arXiv:2609.29070v1; Z_7, Z_2 x Z_4, and Z_2^3 obstructions are certified by
-    CaDiCaL DRAT proofs checked in Safe Rust outside Lean).
+    FPF-automorphism equivalence, and explicit Construction 3.2 witnesses on F_9 = Z_3 x Z_3,
+    Z_11, and non-abelian Heis(F_3) of order 27 (priority of the Heis(F_3) witness
+    relative to prior literature on non-abelian orthomorphisms / equivalent formulations
+    is unknown; linking IsConstruction32Pair to MCOQLS(n) cites arXiv:2609.29070v1;
+    Z_7, Z_2 x Z_4, and Z_2^3 obstructions are certified by CaDiCaL DRAT proofs checked
+    in Safe Rust outside Lean).
   authors:
     - name: "Alexander Stephen Donahue"
       github: "0thernes"
@@ -70,10 +86,12 @@ sources:
     author_endorsement: "participated"
     note: >-
       Author's independent research preprint (v1.1.0, paper/main.tex) accompanying this
-      formalization. Original results formalized here are the QLS bridge/crystal theorems
-      (building on classical Hadamard matrices B_7, B_23, P_7(1)), parity-free MCISQLS
-      crystals and genus-0 rational curve (n=7, 8, 9, 11 and multiplicative closure), and
-      the abelian/non-abelian MCOQLS Construction 3.2 obstructions and witnesses.
+      formalization. Formalized results cover the QLS bridge/crystal theorems (building
+      on classical Hadamard matrices B_7, B_23, P_7(1)), parity-free MCISQLS crystals
+      and rational 1-parameter Z_7-cyclic family (n=7, 8, 9, 11 and multiplicative
+      closure), and abelian/non-abelian MCOQLS Construction 3.2 obstructions and explicit
+      witnesses (priority of the Heis(F_3) witness relative to prior non-abelian
+      orthomorphism literature is unknown).
   - title: "Quantum Latin squares and unitary error bases"
     authors:
       - "Benjamin Musto"
@@ -146,25 +164,42 @@ status:
     strictly within [propext, Classical.choice, Quot.sound]). Explicit formalization
     boundaries preserved from LIMITATIONS.md and docs/STATEMENT_FIDELITY.md: (1)
     theorem_spectrum_all_101 is a pure finite Nat/list arithmetic covering lemma, while
-    theorem_bridge_isQLS proves IsQLS (bridgeQLS A B C D) (cardinality additivity
+    theorem_bridge_isQLS proves IsQLS (bridgeQLS A B C D) under the entrywise
+    phase-matching condition B(i,k) = ph(i) A(k,i) (star(ph(i))*ph(i) = 1) with C
+    upper-left in V2, truncated A/B in V1, matched diagonal A(k,c-k) in V1, and
+    punctured D off-diagonal in lower-right V2 (cardinality additivity
     bridgeQLS_card_additive is proved separately in QLDF/QuantumLatin.lean) and
     previously published literature base squares (Spec(QLS(5)), D_6 from
     arXiv:2607.19969v2; QLS(6) c=29 from arXiv:2608.12607v1) are cited rather than
     re-constructed inside Lean; (2) theorem_d5_card_11 proves IsPuncturedArray and
-    IsQLS(diagExt) (with constructive StarField witness Q5baI in NonVacuity.lean) and
-    theorem_d5_card_20 proves IsPuncturedArray conditional on the stated StarField
-    hypotheses, while their specific cardinalities 11 and 20 and complex inhabitation
-    of D_5(20) are verified outside the compared Lean declarations in the paper and
-    80-digit mpmath oracle; (3) theorem_qls7_real_o4_and_comp34 proves IsONB and IsQLS
-    conditional on its hypotheses without proving HasCardinality for {37,38,39,40,42}
-    in the compared statement; (4) parametric StarField theorems (qls23, qls7, mcisqls7
-    family/curve, mcisqls8, mcisqls9) are proved over abstract StarField K with
-    algebraic witnesses in NonVacuity.lean (only mcisqls_7_ratK and mcisqls_11_flat
-    are concrete zero-hypothesis RatK proofs inside the 17 compared targets); (5)
-    linking IsConstruction32Pair to MCOQLS(n) cites arXiv:2609.29070v1, and obstructions
-    for Z_7, Z_2 x Z_4, and Z_2^3 are certified by CaDiCaL 1.9.5 DRAT proofs checked in
-    Safe Rust rather than replayed in Lean; (6) primitive prime MCISQLS(p) for p >= 13
-    and non-abelian MCOQLS groups of order 14..26 remain open.
+    IsQLS(diagExt) (inhabited in NonVacuity.lean by the degree-16 StarField tower
+    Q5baI = Q(sqrt(5), b, a, i) = Q(zeta_5, 5^(-1/4), i), where zeta_5 supplies the
+    phase and real amplitudes (a, b) lie outside Q(zeta_5) since N(b^2) = -1/5 < 0) and
+    theorem_d5_card_20 proves IsPuncturedArray conditional on two unit-modulus 4-tuples
+    (h, hd) satisfying z^(5 - mult5 k) * dft4Inv I h k = dft4Inv I hd k (which alone
+    admits degenerate 4-ray solutions such as h=1, hd=z^4); their specific cardinalities
+    11 and 20 and the explicit closed-form complex radical witness proving 20 distinct
+    off-diagonal rays for D_5(20) (|<u|v>|^2 in {0, 1/3}) are verified outside Lean in
+    the paper and python/qldf/oracle.py; (3) theorem_qls7_real_o4_and_comp34 proves
+    IsONB for realO4_V (requiring the balance equation r0^2 c3^2 + r1^2 c1^2 =
+    r0^2 s3^2 + r1^2 s1^2 plus unit-circle/self-conjugacy conditions) and IsQLS for
+    comp34QLS7 (assuming input vectors already satisfying the prescribed 2- and 5-vector
+    ONB hypotheses with P_4 = diag(1, I, -1, -I, 1)) without proving HasCardinality for
+    {37,38,39,40,42} in the compared statement; (4) theorem_qls23_card_528 uses the
+    unstarred second factor B_23(sigma(r), j) (whereas B_7 and P_7(1) use starred second
+    factors); (5) theorem_mcisqls_7_family and theorem_mcisqls_7_genus0_curve describe a
+    rational 1-parameter family inside the specified Z_7-cyclic groupTensor ansatz
+    matM7(a,b,c) (requiring star t = t and t, t-1, t+1, 2t^2-t+1 != 0, excluding
+    integers 0, 1, -1; genus-0 classification via birational inverse t = a/b is an
+    external algebraic-geometry remark); parametric StarField theorems (qls23, qls7,
+    mcisqls7 family/curve, mcisqls8, mcisqls9) are proved over abstract StarField K with
+    algebraic witnesses in NonVacuity.lean (only mcisqls_7_ratK and mcisqls_11_flat are
+    concrete zero-hypothesis RatK proofs inside the 17 compared targets); (6) linking
+    IsConstruction32Pair to MCOQLS(n) cites arXiv:2609.29070v1, priority of the explicit
+    Heis(F_3) witness relative to prior non-abelian orthomorphism literature is unknown,
+    and obstructions for Z_7, Z_2 x Z_4, and Z_2^3 are certified by CaDiCaL 1.9.5 DRAT
+    proofs checked in Safe Rust rather than replayed in Lean; (7) primitive prime
+    MCISQLS(p) for p >= 13 and non-abelian MCOQLS groups of order 14..26 remain open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:

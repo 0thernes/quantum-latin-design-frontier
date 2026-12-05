@@ -22,11 +22,11 @@ September 21, 2026), which established `MCISQLS(n)` only for `n ≡ 2 (mod 4), n
    For ANY `n ≥ 1, m ≥ 1` (all parities!), `MCISQLS(n) × MCISQLS(m) × MCQLS(m) → MCISQLS(n * m)`.
 4. **Three Exact Primitive Crystals Breaking All Three Previously Open Residue Classes mod 4:**
    - **Crystal 1 (`n = 7 ≡ 3 mod 4`, `ℤ_7`):**
-     - `mcisqls_7_family`: infinite 1-parameter continuous real algebraic manifold
-       `3a² + b² + c² = 1, (a - b)c = a(a + b)` (`a, b, c ≠ 0`);
+     - `mcisqls_7_family`: 1-parameter algebraic curve `3a² + b² + c² = 1, (a - b)c = a(a + b)`
+       (`a, b, c ≠ 0`) inside the specified `ℤ_7`-cyclic `groupTensor` ansatz `matM7(a, b, c)`;
      - `mcisqls_7_rational` & `mcisqls_7_ratK`: pure rational specialization `(2/7, 1/7, 6/7)` over `ℚ`!
    - **Crystal 2 (`n = 8 ≡ 0 mod 4`, `ℤ_8`):**
-     - `mcisqls_8_complex`: exact complex crystal in `(1/6)ℤ[i, √5, √6]` — first-ever `n ≡ 0 (mod 4)`!
+     - `mcisqls_8_complex`: explicit complex crystal in `(1/6)ℤ[i, √5, √6]` (`n ≡ 0 (mod 4)`)!
    - **Crystal 3 (`n = 9 ≡ 1 mod 4`, `ℤ_3 × ℤ_3`):**
      - `mcisqls_9_golden`: exact real Golden-Ratio crystal in `(1/6)ℤ[√5]`!
 -/
@@ -1094,10 +1094,12 @@ theorem mcisqls_7_ratK :
   mcisqls_7_rational (RatK.ofNatK_ne_zero (by decide))
     (RatK.ofNatK_ne_zero (by decide)) (RatK.ofNatK_ne_zero (by decide))
 
-/-- **CRYSTAL 1 GENUS-0 RATIONAL PARAMETERIZATION (DISCOVERED VIA ESHKOL AD & QGTL):**
-    The algebraic curve `3a² + b² + c² = 1, (a - b)c = a(a + b)` has genus 0 and exact
-    rational parameterization `(a, b, c) = (t(t - 1), t - 1, t(t + 1)) / (2t² - t + 1)`
-    over ANY `StarField K` for every real `t ∈ K` with `t, t - 1, t + 1, 2t² - t + 1 ≠ 0`! -/
+/-- **CRYSTAL 1 RATIONAL 1-PARAMETER `ℤ_7`-CYCLIC PARAMETERIZATION (DISCOVERED VIA ESHKOL AD & QGTL):**
+    Inside the specified `ℤ_7`-cyclic `groupTensor` ansatz `matM7(a, b, c)`, the algebraic curve
+    `3a² + b² + c² = 1, (a - b)c = a(a + b)` admits the rational parameterization
+    `(a, b, c) = (t(t - 1), t - 1, t(t + 1)) / (2t² - t + 1)` over ANY `StarField K` for every
+    self-conjugate `t ∈ K` (`star t = t`) with `t, t - 1, t + 1, 2t² - t + 1 ≠ 0` (excluding
+    integers `0, 1, -1`; genus 0 is an external algebraic-geometry remark via inverse `t = a/b`). -/
 theorem mcisqls_7_genus0_curve (t : K)
     (ht_real : StarRing.star t = t)
     (ht0 : t ≠ 0) (ht1 : t - 1 ≠ 0) (htp1 : t + 1 ≠ 0)
@@ -1424,7 +1426,7 @@ end EvalR8Proofs
 def matM8 {K : Type} [StarField K] (I s5 s6 : K) : Fin 8 → Fin 8 → K :=
   fun a b => StarField.inv (ofNatK 6) * evalR8 I s5 s6 (m8Table a b)
 
-/-- **CRYSTAL 2 (FIRST-EVER `MCISQLS(n)` FOR `n ≡ 0 mod 4` — ORDER `n = 8` ON `ℤ_8`):**
+/-- **CRYSTAL 2 (EXPLICIT `MCISQLS(n)` FOR `n ≡ 0 mod 4` — ORDER `n = 8` ON `ℤ_8`):**
     Over ANY star-field `K` containing `I` (`I² = -1, star I = -I`), `s5` (`s5² = 5, star s5 = s5`),
     `s6` (`s6² = 6, star s6 = s6`) with `6 ≠ 0`, `groupTensor (cyclic 8) (matM8 I s5 s6)` is a
     literal `MCISQLS(8)` of maximal cardinality `36`! -/

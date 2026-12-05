@@ -3,7 +3,7 @@
 # Project manifest for the Build Standard for LLMs v1.2.0.
 standard: "1.2.0"
 name: "quantum-latin-design-frontier"
-description: "Machine-verified closure of 101 QLS cardinality cases (arXiv:2607.19969v2), parity-free MCISQLS crystals (n=7,8,9,11) & genus-0 Fubini-Study manifold (arXiv:2609.24653v1), and abelian + non-abelian MCOQLS frontiers incl. Heis(F_3) (arXiv:2609.29070v1)."
+description: "Machine-verified closure of 101 QLS cardinality cases (arXiv:2607.19969v2), parity-free MCISQLS crystals (n=7,8,9,11) & rational 1-parameter Z_7-cyclic MCISQLS(7) family (arXiv:2609.24653v1), and abelian + non-abelian MCOQLS frontiers incl. Heis(F_3) (arXiv:2609.29070v1)."
 owner: "Alexander Stephen Donahue"
 year: 2026
 project_type: research

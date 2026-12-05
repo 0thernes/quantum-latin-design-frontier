@@ -17,23 +17,21 @@ defining the exact propositions proved in `Solution.lean` across all three linke
 quantum combinatorial design frontiers:
 
 1. **Chain Link 1 — QLS Cardinality Spectrum (`arXiv:2607.19969v2`, Table 6):**
-   - `Stmt_QLS23_Card528`: Complete closure of order `v = 23` (`c = 528`, 1/1 open) via `Φ(B_23, (1 2) B_23)`.
-   - `Stmt_QLS7_Card41` & `Stmt_QLS7_Card45`: Exact Björck `B_7` (`c = 41`) and Petrescu `P_7(1)` (`c = 45`).
-   - `Stmt_D5_Card11` & `Stmt_D5_Card20`: Exact punctured crystals `D_5(11)` and `D_5(20)` closing order `v = 9`.
-   - `Stmt_QLS7_RealO4` & `Stmt_QLS7_CubicComp34`: Exact Real `O(4)` (`c = 38, 40, 42`) and `ℤ_4`-covariant
-     `comp(3,4)` cubic crystal (`c = 37, 39`) for order `v = 7`.
-   - `Stmt_Bridge_IsQLS` & `Stmt_Bridge_Additive`: General `(k + 1, k)` QLS Bridge & additive cardinality theorem.
-   - `Stmt_Spectrum_V7_V9_V11_All101`: Complete arithmetic closure of all 101 open cases (`v = 7, 9, 11, 23`).
+   - `Stmt_QLS23_Card528`: Order `v = 23` (`c = 528`, 1/1 open) via unstarred `Φ(B_23, P_{(1 2)} B_23)`.
+   - `Stmt_QLS7_Card41` & `Stmt_QLS7_Card45`: Starred Björck `B_7` (`c = 41`) and Petrescu `P_7(1)` (`c = 45`).
+   - `Stmt_D5_Card11` & `Stmt_D5_Card20`: Punctured arrays `D_5(11)` (`IsPuncturedArray ∧ IsQLS (diagExt ...)`, inhabited in `NonVacuity.lean` over `Q5baI = ℚ(√5, b, a, i) = ℚ(ζ_5, 5^{-1/4}, i)`) and `D_5(20)` (`IsPuncturedArray` conditional on unit-modulus `(h, hd)` with phase-shifted inverse DFTs; 20 distinct rays verified outside Lean).
+   - `Stmt_QLS7_RealO4_And_Comp34`: Real `O(4)` `IsONB` (with balance equation `(r₀²)c₃² + (r₁²)c₁² = (r₀²)s₃² + (r₁²)s₁²`) and `ℤ_4`-covariant `comp(3,4)` `IsQLS` (assuming prescribed 2- and 5-vector ONB inputs).
+   - `Stmt_Bridge_IsQLS`: General `(k + 1, k)` QLS Bridge `IsQLS` requiring entrywise phase matching `B i k = ph i • A k i` (`bridgeQLS_card_additive` proved separately in `QLDF/QuantumLatin.lean`).
+   - `Stmt_Spectrum_All101`: Finite `Nat`/list arithmetic covering lemma for the 101 Table 6 values over cited literature base squares.
 2. **Chain Link 2 — Breaking the `n ≡ 2 (mod 4)` Barrier for `MCISQLS(n)` (`arXiv:2609.24653v1`):**
-   - `Stmt_MCISQLS_7_Family` & `Stmt_MCISQLS_7_RatK`: Infinite 1-parameter continuous real `MCISQLS(7)` family
-     and concrete pure-rational instantiation over `ℚ = RatK`.
-   - `Stmt_MCISQLS_8_Complex`: First-ever `MCISQLS(n)` with `n ≡ 0 (mod 4)` (`n = 8`, `(1/6)ℤ[i,√5,√6]`).
-   - `Stmt_MCISQLS_9_Golden`: Exact real Golden-Ratio `MCISQLS(9)` (`n ≡ 1 (mod 4)`, `(1/6)ℤ[√5]` on `ℤ_3 × ℤ_3`).
+   - `Stmt_MCISQLS_7_Family`, `Stmt_MCISQLS_7_RatK`, & `Stmt_MCISQLS_7_Genus0_Curve`: Rational 1-parameter family inside the specified `ℤ_7`-cyclic `groupTensor` ansatz `matM7(a, b, c)` along `3a² + b² + c² = 1, (a - b)c = a(a + b)` (for `star t = t` and `t, t - 1, t + 1, 2t² - t + 1 ≠ 0`, excluding `t ∈ {0, 1, -1}` over `ℚ`) and concrete `RatK` witness at `t = 2`.
+   - `Stmt_MCISQLS_8_Complex`: Explicit complex `MCISQLS(8)` (`n ≡ 0 (mod 4)`, `(1/6)ℤ[i,√5,√6]`).
+   - `Stmt_MCISQLS_9_Golden`: Real Golden-Ratio `MCISQLS(9)` (`n ≡ 1 (mod 4)`, `(1/6)ℤ[√5]` on `ℤ_3 × ℤ_3`).
+   - `Stmt_MCISQLS_11_Flat`: Flat pure-rational `±1/3` `MCISQLS(11)` (`n ≡ 3 (mod 4)`, `card = 66`) over `ℚ = RatK`.
    - `Stmt_MCISQLS_MultiplicativeClosure`: Universal parity-free closure `MCISQLS(n) × MCISQLS(m) × MCQLS(m) → MCISQLS(n * m)`.
-3. **Chain Link 3 — Exact Obstructions & Threshold Witnesses for `MCOQLS(n)` (`arXiv:2609.29070v1`):**
-   - `Stmt_MCOQLS_ZModEven_UNSAT`: Infinite obstruction for ALL even cyclic groups `ℤ_{2k}` (`k ≥ 1`).
-   - `Stmt_MCOQLS_Small_UNSAT`: Kernel-checked Construction 3.2 UNSAT on `ℤ_3`, `ℤ_2 × ℤ_2`, and `ℤ_5`.
-   - `Stmt_MCOQLS_F9_Z11_SAT`: Kernel-checked exact Construction 3.2 SAT witnesses on `𝔽_9 = ℤ_3 × ℤ_3` and `ℤ_11`.
+3. **Chain Link 3 — Exact Obstructions & Witnesses for `MCOQLS(n)` Construction 3.2 (`arXiv:2609.29070v1`):**
+   - `Stmt_MCOQLS_Obstructions_And_Witnesses`: Infinite `ℤ_{2k}` UNSAT, kernel-checked UNSAT on `ℤ_3, ℤ_2 × ℤ_2, ℤ_5`, and SAT witnesses on `𝔽_9 = ℤ_3 × ℤ_3` and `ℤ_11`.
+   - `Stmt_MCOQLS_NonAbelian_Frontier`: Universal FPF-automorphism equivalence, UNSAT on all 7 non-abelian groups of order `≤ 12` plus `F_21`, and explicit non-abelian witness on `Heis(𝔽_3)` (`|G| = 27`; priority unknown).
 -/
 
 namespace Challenge

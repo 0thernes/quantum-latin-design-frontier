@@ -1361,9 +1361,10 @@ private theorem etaHeis3_hom : ∀ a b : Fin 27,
     ⟨a.val / 9, Nat.div_lt_of_lt_mul (by omega)⟩ ⟨(a.val / 3) % 3, Nat.mod_lt _ (by decide)⟩ ⟨a.val % 3, Nat.mod_lt _ (by decide)⟩
     ⟨b.val / 9, Nat.div_lt_of_lt_mul (by omega)⟩ ⟨(b.val / 3) % 3, Nat.mod_lt _ (by decide)⟩ ⟨b.val % 3, Nat.mod_lt _ (by decide)⟩
 
-/-- **FIRST-EVER NON-ABELIAN `MCOQLS` CONSTRUCTION 3.2 WITNESS (`Heis(𝔽_3)`, ORDER `27`):**
+/-- **EXPLICIT NON-ABELIAN `MCOQLS` CONSTRUCTION 3.2 WITNESS (`Heis(𝔽_3)`, ORDER `27`):**
     `(thetaHeis3, etaHeis3)` literally satisfies ALL Construction 3.2 axioms on the
-    non-abelian Heisenberg group `Heis(𝔽_3)`! -/
+    non-abelian Heisenberg group `Heis(𝔽_3)` (priority relative to prior non-abelian
+    orthomorphism literature is unknown). -/
 theorem c32_sat_heis3 : IsConstruction32Pair Heis3Group (by decide) thetaHeis3 etaHeis3 := by
   have h2 : IsTwoSidedGroup Heis3Group := ⟨heis3_add_zero, by decide⟩
   have hAut : IsGroupAut Heis3Group etaHeis3 :=

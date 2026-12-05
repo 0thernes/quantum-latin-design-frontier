@@ -30,6 +30,7 @@ def test_qls23_card528_exact() -> None:
     res = verify_qls23_card528()
     assert res["order"] == 23
     assert res["cardinality"] == 528
+    assert res["second_factor"] == "unstarred_B23_sigma"
     assert res["exact"] is True
 
 
@@ -42,8 +43,59 @@ def test_qls7_hadamards_exact() -> None:
 def test_punctured_d5_and_table6_101() -> None:
     res = verify_punctured_d5_and_table6()
     assert res["d5_11_symbolic_exact"] is True
-    assert res["d5_20_unimodular_err_80dps"] < 1e-50
+    assert res["d5_11_norm_b_sq_over_Q"] == "-1/5"
+    assert res["d5_11_ray_cardinality"] == 11
+    assert res["d5_20_exact_algebra"]["exact_symbolic"] is True
+    assert res["d5_20_exact_algebra"]["ray_cardinality"] == 20
+    assert res["d5_20_exact_algebra"]["orthogonal_pairs"] == 70
+    assert res["d5_20_exact_algebra"]["overlap_one_third_pairs"] == 120
+    assert res["d5_20_unimodular_err_100dps"] < 1e-90
+    assert res["d5_20_orth_err_100dps"] < 1e-90
+    assert res["d5_20_ray_cardinality"] == 20
+    assert res["d5_20_min_projective_separation"] > 0.4226
     assert res["table6_closed"]["total"] == 101
+
+
+def test_d5_20_degenerate_4ray_boundary_case() -> None:
+    """Confirm that Lean's theorem_d5_card_20 phase hypotheses alone admit a 4-ray degenerate solution (h=1, hd=z^4)."""
+    import cmath
+
+    z = cmath.exp(2j * cmath.pi / 5)
+    mult5 = [1, 2, 4, 3]
+    inv_mult5 = [0, 1, 3, 2]
+    h = [1 + 0j] * 4
+    hd = [z**4] * 4
+    c_h = [sum((1j ** ((k * j) % 4)) * h[j] for j in range(4)) / 4 for k in range(4)]
+    c_hd = [sum((1j ** ((k * j) % 4)) * hd[j] for j in range(4)) / 4 for k in range(4)]
+    for k in range(4):
+        assert abs(z ** (5 - mult5[k]) * c_h[k] - c_hd[k]) < 1e-14
+    p_vec = [z ** mult5[r] for r in range(4)]
+    v_mat = [[c_h[(inv_mult5[d] + r) % 4] for r in range(4)] for d in range(4)]
+    vecs = [
+        [(p_vec[r] ** i) * v_mat[((j + 5 - i) % 5) - 1][r] for r in range(4)]
+        for i in range(5)
+        for j in range(5)
+        if i != j
+    ]
+    reps: list[list[complex]] = []
+    for vec in vecs:
+        if not any(abs(abs(sum(rep[r].conjugate() * vec[r] for r in range(4))) - 1.0) < 1e-12 for rep in reps):
+            reps.append(vec)
+    assert len(reps) == 4
+
+
+def test_mcisqls7_quick_example_rejects_excluded_integers() -> None:
+    """Confirm integer exclusions t in {0, 1, -1} are enforced in examples/quick_verify_mcisqls7.py."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("quick_verify_mcisqls7", ROOT / "examples" / "quick_verify_mcisqls7.py")
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    for bad in (0, 1, -1):
+        with pytest.raises(ValueError):
+            mod.verify_mcisqls7_at(Fraction(bad))
+    mod.verify_mcisqls7_at(Fraction(3))
 
 
 def test_mcisqls7_genus0_and_qgtl_exact() -> None:
